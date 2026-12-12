@@ -1,0 +1,24 @@
+Backup/restore drill summary (isolated PostgreSQL 55433).
+
+Drill executed by .runtime-tmp/qual-3.4/prod/scripts/backup-restore.ps1 at 2026-12-06T12:35:13.2296079+08:00 (UTC stamp 20261206T043513Z) ==.
+gpg is not installed on this host, so backup.sh/restore.sh gpg semantics were rehearsed with openssl enc -aes-256-cbc -pbkdf2; file names are *.dump.enc (not *.dump.gpg). This is an equivalent two-step envelope, not a gpg run.
+
+Observed drill lines:
+  encrypted_snapshot=fa-fitnessanalyzer-20261206T043513Z.dump.enc bytes=36944 sha256=1da16edad69c994f48074eeaa3b5c80b9d438ad14a78e23e2ccbcaf4c6858c45
+  encrypted_snapshot=fa-keycloak-20261206T043513Z.dump.enc bytes=253440 sha256=f2cb362bfa9c71358963dcb090665d34142df330f6d0fe05d1ad3ad04bbe72cb
+  checksum OK
+  DB=fitnessanalyzer tables_source=12 tables_restore=12 total_rows=4 row_mismatches=0
+  checksum OK
+  DB=keycloak tables_source=101 tables_restore=101 total_rows=1334 row_mismatches=0
+  tamper_detected=True (expected True)
+
+At restore time (source frozen between pg_dump snapshot and compare) both databases had 0 row mismatches and equal table counts:
+  fitnessanalyzer: 12/12 tables, 4 rows, 0 mismatches
+  keycloak: 101/101 tables, 1334 rows, 0 mismatches
+
+A later re-count at 2026-12-06T04:46:30.872Z shows expected post-snapshot drift on Keycloak runtime tables only (the live Keycloak kept writing after the dump):
+  public.event_entity source=8 restore=2
+  public.offline_client_session source=4 restore=1
+  public.offline_user_session source=4 restore=1
+  public.server_config source=4 restore=2
+These tables are Keycloak volatile/runtime state (event_entity, offline_*_session, server_config), not application schema restored incorrectly. The restored copy equals the dump snapshot, which is the property restore.sh provides.

@@ -1,0 +1,29 @@
+﻿== backup start 2026-12-06T12:35:13.2296079+08:00 (UTC stamp 20261206T043513Z) ==
+== pg_dump -Fc fitnessanalyzer ==
+plain_dump_bytes=36924
+encrypted_snapshot=fa-fitnessanalyzer-20261206T043513Z.dump.enc bytes=36944 sha256=1da16edad69c994f48074eeaa3b5c80b9d438ad14a78e23e2ccbcaf4c6858c45
+== pg_dump -Fc keycloak ==
+plain_dump_bytes=253415
+encrypted_snapshot=fa-keycloak-20261206T043513Z.dump.enc bytes=253440 sha256=f2cb362bfa9c71358963dcb090665d34142df330f6d0fe05d1ad3ad04bbe72cb
+last-success.txt written
+== restore fa-fitnessanalyzer-20261206T043513Z.dump.enc -> fa_restore_fitnessanalyzer ==
+checksum OK
+DB=fitnessanalyzer tables_source=12 tables_restore=12 total_rows=4 row_mismatches=0
+== restore fa-keycloak-20261206T043513Z.dump.enc -> fa_restore_keycloak ==
+checksum OK
+DB=keycloak tables_source=101 tables_restore=101 total_rows=1334 row_mismatches=0
+== checksum tamper gate ==
+tamper_detected=True (expected True)
+== artifacts ==
+
+Name                                                Length
+----                                                ------
+fa-fitnessanalyzer-20261206T043513Z.dump.enc         36944
+fa-fitnessanalyzer-20261206T043513Z.dump.enc.sha256    112
+fa-keycloak-20261206T043513Z.dump.enc               253440
+fa-keycloak-20261206T043513Z.dump.enc.sha256           105
+last-success.txt                                        22
+
+
+
+backup/restore rehearsal complete

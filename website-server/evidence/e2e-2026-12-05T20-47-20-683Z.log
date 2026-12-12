@@ -1,0 +1,80 @@
+=== FitnessAnalyzer website BFF E2E ===
+time=2026-12-05T20:47:20.683Z
+bff=http://127.0.0.1:8090 keycloak=http://127.0.0.1:8180 mailhog=http://127.0.0.1:8025 cloud=http://127.0.0.1:8081
+account=fa.web.e2e.mxavvsrv-1v5jh***@fitnessanalyzer.example clientWorkspaceId=web-e2e-mxavvsrv-1v5jh
+PASS BFF healthz reachable
+PASS OIDC client secret configured
+PASS anonymous /api/session is unauthenticated
+--- registration + email verification ---
+PASS register reaches Keycloak registration page
+PASS registration flow completed without error
+PASS MailHog received a message for the new account :: messages=1
+PASS BFF session is authenticated after login
+PASS session cookie present
+PASS session cookie value is opaque (not a JWT)
+PASS session cookie is HttpOnly
+PASS session cookie is SameSite=Lax
+PASS session cookie is not Secure on local HTTP :: FA_WEB_COOKIE_SECURE=0
+PASS authenticated /api/session
+PASS no token in /api/session
+PASS account page returns 200
+PASS account page does not embed tokens
+PASS account page uses a safe Referrer-Policy
+PASS no token in /account
+PASS homepage keeps account navigation
+PASS frontend script has no localStorage/sessionStorage token persistence
+PASS served pages/scripts do not contain the OIDC client secret
+--- account profile ---
+PASS /api/me returns account :: status=200
+PASS account status is ACTIVE
+PASS no token in /api/me
+PASS PATCH /api/me updates profile
+PASS profile update persisted
+--- workspace binding ---
+PASS /api/workspaces returns a list
+PASS POST /api/workspaces binds a workspace :: status=201
+PASS workspace list contains the binding
+--- devices ---
+PASS /api/devices is usable before device registration
+PASS POST /api/devices registers a device :: status=201
+PASS device list contains ACTIVE device
+PASS device registration created an IdP-backed session
+PASS DELETE /api/devices revokes the device
+PASS revoked device session can no longer list devices
+PASS re-registering a revoked device session is rejected
+--- security checks ---
+PASS unauthenticated /api/me returns 401
+PASS no token in 401 response
+PASS tampered callback state is rejected
+PASS tampered callback sets no session
+PASS no token in tampered callback response
+PASS login start returns a Keycloak redirect with state
+PASS callback state must be bound to the browser cookie (login CSRF)
+PASS cross-site logout is rejected by the Origin check
+--- logout ---
+PASS POST /api/logout succeeds
+PASS refresh token revocation reported :: refresh=ok access=ok
+PASS /api/session is unauthenticated after logout
+PASS replayed session cookie is rejected
+PASS logout redirects to the account page
+PASS logout redirect does not leak tokens
+PASS account page renders after logout
+--- login with verified account ---
+PASS login flow completed without error
+PASS login submitted the Keycloak credential form
+PASS verified account logs in
+PASS login resolves the same account email
+PASS form logout with browser Origin:null (Sec-Fetch-Site:same-origin) is accepted
+PASS form logout redirects to the account page
+PASS form logout clears the session cookie
+PASS form logout clears the server session
+PASS account page renders after form logout
+--- service unavailable state ---
+PASS degraded BFF starts without Keycloak
+PASS login page shows service-unavailable state when IdP is down
+PASS no token in service-unavailable page
+PASS BFF log records refresh-token revocation ok :: event=logout
+=== summary ===
+total=64 passed=64 failed=0
+E2E_RESULT=PASS
+account=fa.web.e2e.mxavvsrv-1v5jh***@fitnessanalyzer.example workspace=e3053107-2d3b-4d80-acff-b1c5d45447e6 device=f784bd7b-2712-47e8-a8d1-bb85b8a0834a

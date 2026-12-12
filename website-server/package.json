@@ -1,0 +1,15 @@
+{
+  "name": "fitnessanalyzer-website-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local website BFF for FitnessAnalyzer unified account experience (Authorization Code + PKCE, no external dependencies).",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "e2e": "node e2e/website-account-e2e.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

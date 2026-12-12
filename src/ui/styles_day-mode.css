@@ -1,0 +1,164 @@
+/* 白昼模式风格 - 明亮清爽 */
+
+/* 根节点样式 */
+.root {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-background-color: #ffffff;
+}
+
+/* 标题栏样式 */
+.title-header {
+    -fx-background-color: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #667eea 0%, #764ba2 100%);
+}
+
+.sidebar-label {
+    -fx-text-fill: white;
+}
+
+.sidebar-button {
+    -fx-text-fill: white;
+}
+
+/* 底部面板样式 */
+.bottom-panel {
+    -fx-background-color: linear-gradient(to top, #667eea 0%, #764ba2 100%);
+}
+
+.bottom-toggle-button {
+    -fx-background-color: linear-gradient(to bottom, #667eea 0%, #764ba2 100%);
+    -fx-text-fill: white;
+}
+
+.bottom-toggle-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #7a8ef4 0%, #8a5fb8 100%);
+}
+
+.bottom-toggle-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #5568d3 0%, #6a3d8f 100%);
+}
+
+/* 表格样式 */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%);
+}
+
+.dialog-pane .table-view .column-header-background,
+.panel .table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%);
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f8f9fa;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    -fx-text-background-color: white;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #e3f2fd;
+}
+
+/* 标签页选中样式 */
+.tab-pane .tab:selected {
+    -fx-background-color: linear-gradient(to bottom, #4facfe, #00f2fe);
+}
+
+.tab-pane .tab:selected:hover {
+    -fx-background-color: linear-gradient(to bottom, #3d9bfe, #00e3fe);
+}
+
+/* 对话框标题栏 */
+.dialog-pane .header-panel {
+    -fx-background-color: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+}
+
+.alert .header-panel {
+    -fx-background-color: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+}
+
+/* 按钮默认样式 */
+.dialog-pane .button.default {
+    -fx-background-color: linear-gradient(to right, #4facfe, #00f2fe);
+}
+
+.dialog-pane .button.default:hover {
+    -fx-background-color: linear-gradient(to right, #3d9bfe, #00e3fe);
+}
+
+/* 列表选中样式 */
+.list-cell:selected {
+    -fx-background-color: linear-gradient(to right, #4facfe, #00f2fe);
+}
+
+/* 文本区域 */
+.text-area {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+}
+
+/* 输入框聚焦 */
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #4facfe;
+}
+
+.dialog-combo-box:focused,
+.dialog-text-field:focused {
+    -fx-border-color: #4facfe;
+}
+
+/* 疲劳热力图图例样式 */
+.fatigue-heatmap-legend {
+    -fx-background-color: transparent;
+}
+
+.fatigue-heatmap-legend-color {
+    -fx-text-fill: transparent !important;
+    -fx-border-color: transparent;
+}
+
+.fatigue-heatmap-legend-label {
+    -fx-text-fill: #333333 !important;
+    -fx-font-size: 12px;
+}
+
+/* 白昼模式：中性干净配色 */
+.root { -fx-background-color: #f7f9fc; }
+.tab-pane .tab-header-background, .tab-pane .tab-header-area { -fx-background-color: #eef2f7; }
+.tab-pane .tab { -fx-background-color: #e2e8f0; }
+.tab-pane .tab .text { -fx-fill: #45536b; }
+.tab-pane .tab:selected { -fx-background-color: #ffffff; }
+.tab-pane .tab:selected .text { -fx-fill: #1f2d3d; }
+.tab-content-area { -fx-background-color: #f7f9fc; }
+.table-view { -fx-background-color: #ffffff; }
+.table-view .column-header-background { -fx-background-color: #3b9edb; }
+.table-row-cell { -fx-background-color: #ffffff; }
+.table-row-cell:odd { -fx-background-color: #f7fafc; }
+.table-row-cell:hover { -fx-background-color: #eaf5fd; }
+.table-row-cell:selected { -fx-background-color: #d8ecfa; -fx-text-background-color: #1f2d3d; }
+
+.tab-pane .tab-content-area {
+    -fx-background-color: #f7f9fc;
+}
+
+/* 白昼模式：对话框按钮配色 */
+.dialog-pane .button.default {
+    -fx-background-color: linear-gradient(to right, #4facfe 0%, #00c6fb 100%);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: transparent;
+}

@@ -1,0 +1,12 @@
+Tool availability probes on the rehearsal host (2026-12-06).
+
+docker: not installed (where.exe exit 1)
+podman: not installed (where.exe exit 1)
+nerdctl: not installed (where.exe exit 1)
+wsl.exe: present at C:\Windows\System32\wsl.exe, but no Linux distribution is installed:
+  wsl -l -q -> exit 1, message indicates WSL is not installed / no distributions (未安装用于 Linux 的 Windows 子系统)
+nginx: not installed (where.exe exit 1); nothing listens on 443 or 8443
+gpg: not installed (where.exe exit 1); used openssl enc -aes-256-cbc -pbkdf2 for the backup envelope drill
+psql/pg_dump/pg_restore: not on PATH; used the isolated tools under .runtime-tmp/qual-3.4/prod/pgsql-client/pgsql/bin
+
+Conclusion: no container runtime and no nginx, therefore docker compose was not executed and the reverse proxy served no traffic.

@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "kind":  "d4-msi-artifacts",
+    "generatedAt":  "2026-12-06T12:52:02.3093326+08:00",
+    "baselineHead":  "17cedf7",
+    "from":  {
+                 "msiPath":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc1\\FitnessAnalyzer-3.4.1-rc1-user.msi",
+                 "msiBytes":  84746240,
+                 "msiSha256":  "260952ee2d78ed8b3d62f9a3012ff7fb22a1514f6549e50151301c6be1c1f008",
+                 "productName":  "FitnessAnalyzer",
+                 "productVersion":  "3.4.1",
+                 "productCode":  "{90A9897C-280B-4C06-9961-F7719F8F427E}",
+                 "upgradeCode":  "{8B4E1D3C-7A92-4F6B-BE21-5C9D8E7A2F43}",
+                 "manufacturer":  "FitnessAnalyzer Team",
+                 "releaseJarPath":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc1\\FitnessAnalyzer-3.4.1-rc1.jar",
+                 "releaseJarBytes":  19415201,
+                 "releaseJarSha256":  "cc14831037d7bafb16c7cebb0d754aed1cded1714a853932809bf696c8ed06c1",
+                 "buildInfo":  {
+                                   "buildFinishedAt":  "2026-12-06T05:25:07.9302554+08:00",
+                                   "buildCommand":  "mvn -B -s D:\\Java\\_m2settings.xml clean package -Pexe -Dapp.version=3.4.1 -DskipTests -Djacoco.skip=true",
+                                   "displayVersion":  "3.4.1-rc1",
+                                   "gitHead":  "c46e16a5f6bb0fd220ffd92e7b3fe79522377b7c",
+                                   "exeFileVersion":  "3.4.1"
+                               }
+             },
+    "to":  {
+               "msiPath":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc2\\FitnessAnalyzer-3.4.2-rc2-user.msi",
+               "msiBytes":  84754432,
+               "msiSha256":  "ce5338856500fff23f8bc682f611e7a2a5f4439acad1c545feec84db5aa85729",
+               "productName":  "FitnessAnalyzer",
+               "productVersion":  "3.4.2",
+               "productCode":  "{33239022-0637-49B8-A2FC-218287809BD8}",
+               "upgradeCode":  "{8B4E1D3C-7A92-4F6B-BE21-5C9D8E7A2F43}",
+               "manufacturer":  "FitnessAnalyzer Team",
+               "releaseJarPath":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc2\\FitnessAnalyzer-3.4.2-rc2.jar",
+               "releaseJarBytes":  19422706,
+               "releaseJarSha256":  "916b0bc1195160998294b8fb187b2dc4b290992e4d0ff850ff072aeaf59e9ba0",
+               "buildInfo":  {
+                                 "buildFinishedAt":  "2026-12-06T11:04:31.8029569+08:00",
+                                 "buildCommand":  "mvn -B -s D:\\Java\\_m2settings.xml clean package -Pexe -Dapp.version=3.4.2 -DskipTests -Djacoco.skip=true",
+                                 "displayVersion":  "3.4.2-rc2",
+                                 "gitHead":  "18c9fabf04b87edfd78b6abc44dd38c4d967034c",
+                                 "exeFileVersion":  "3.4.2"
+                             }
+           },
+    "hashChecks":  {
+                       "fromMsiHashMatchesSums":  true,
+                       "toMsiHashMatchesSums":  true,
+                       "releaseJarHashMatchesSums":  true,
+                       "releaseJarNameMatchesMsi":  true,
+                       "releaseJarShaDiffers":  true,
+                       "sameUpgradeCode":  true,
+                       "productCodeChanged":  true,
+                       "toVersionIsGreater":  true
+                   },
+    "installedJarChecks":  {
+                               "fromInstalledJarSha256":  "cc14831037d7bafb16c7cebb0d754aed1cded1714a853932809bf696c8ed06c1",
+                               "fromReleaseJarSha256":  "cc14831037d7bafb16c7cebb0d754aed1cded1714a853932809bf696c8ed06c1",
+                               "fromJarMatchesRelease":  true,
+                               "toInstalledJarSha256":  "916b0bc1195160998294b8fb187b2dc4b290992e4d0ff850ff072aeaf59e9ba0",
+                               "toReleaseJarSha256":  "916b0bc1195160998294b8fb187b2dc4b290992e4d0ff850ff072aeaf59e9ba0",
+                               "toJarMatchesRelease":  true,
+                               "jarPayloadChanged":  true
+                           }
+}

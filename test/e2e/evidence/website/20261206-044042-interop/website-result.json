@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "nodeVersion": "v24.4.1",
+  "browser": {
+    "product": "Chrome/158.0.8127.37",
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "pid": 31516,
+    "headless": true
+  },
+  "stages": {
+    "loginPageLoaded": true,
+    "loginSubmitted": true,
+    "accountPageReached": true,
+    "sessionAuthenticated": true,
+    "httpOnlySessionCookie": true,
+    "sameSiteLax": true,
+    "jsCookieHidden": true,
+    "noTokenInStorage": true,
+    "noTokenInHtml": true,
+    "meStatus": 200,
+    "sameCloudAccount": true,
+    "loggedOut": true,
+    "backToLogin": true,
+    "logoutApiStatus": 200,
+    "logoutFormStatus": 0,
+    "logoutOrigin": null,
+    "logoutSecFetchSite": null,
+    "logoutRedirectTarget": null,
+    "urlAfterLogout": "http://127.0.0.1:8090/account",
+    "sessionAfterLogoutAuthenticated": false
+  },
+  "website": {
+    "base": "http://127.0.0.1:8090",
+    "accountId": "15a67fc1-11d3-41e5-804f-5d77803434ad",
+    "maskedEmail": "f***@fitnessanalyzer.example"
+  },
+  "screenshots": {
+    "login": "D:\\Programs\\FitnessAnalyzer\\test\\e2e\\evidence\\website\\20261206-044042-interop\\website-keycloak-login.png",
+    "account": "D:\\Programs\\FitnessAnalyzer\\test\\e2e\\evidence\\website\\20261206-044042-interop\\website-account.png",
+    "loginAfterLogout": "D:\\Programs\\FitnessAnalyzer\\test\\e2e\\evidence\\website\\20261206-044042-interop\\website-login-after-logout.png"
+  },
+  "durationMs": 19232,
+  "error": null
+}

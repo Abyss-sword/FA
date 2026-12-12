@@ -1,0 +1,81 @@
+﻿pgdata already initialised
+postgres already running
+postgres ready on 127.0.0.1:55433 (TLS verify-full)
+roles/databases already present
+== verification ==
+== roles ==
+     rolname     | rolcanlogin | rolsuper | rolcreatedb | rolcreaterole | rolbypassrls 
+-----------------+-------------+----------+-------------+---------------+--------------
+ fitnessanalyzer | t           | f        | f           | f             | f
+ keycloak        | t           | f        | f           | f             | f
+ postgres        | t           | t        | t           | t             | t
+(3 rows)
+
+== databases ==
+     datname     |      owner      |                datacl                 
+-----------------+-----------------+---------------------------------------
+ fitnessanalyzer | fitnessanalyzer | {fitnessanalyzer=CTc/fitnessanalyzer}
+ keycloak        | keycloak        | {keycloak=CTc/keycloak}
+(2 rows)
+
+== server settings ==
+ port  
+-------
+ 55433
+(1 row)
+
+ ssl 
+-----
+ on
+(1 row)
+
+ password_encryption 
+---------------------
+ scram-sha-256
+(1 row)
+
+                                ssl_cert_file                                
+-----------------------------------------------------------------------------
+ D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/postgres.crt
+(1 row)
+
+                                ssl_key_file                                 
+-----------------------------------------------------------------------------
+ D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/postgres.key
+(1 row)
+
+ ssl_min_protocol_version 
+--------------------------
+ TLSv1.2
+(1 row)
+
+== current backend TLS ==
+ ssl | version |         cipher         | bits 
+-----+---------+------------------------+------
+ t   | TLSv1.3 | TLS_AES_256_GCM_SHA384 |  256
+(1 row)
+
+== fitnessanalyzer role TLS connection ==
+fitnessanalyzer|fitnessanalyzer|true
+APP_TLS_EXIT=0
+== negative: plaintext (sslmode=disable) must be rejected ==
+psql.exe : psql: error: connection to server at "127.0.0.1", port 55433 failed: FATAL:  pg_hba.conf rejects connection 
+for host "127.0.0.1", user "fitnessanalyzer", database "fitnessanalyzer", no encryption
+At D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\scripts\setup-postgres.ps1:96 char:1
++ & $psql -w -Atqc "SELECT 1" "host=127.0.0.1 port=55433 dbname=fitness ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql: error: co..., no encryption:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PLAINTEXT_EXIT=2 (non-zero expected)
+== pg_hba.conf ==
+# qual-3.4 isolated PostgreSQL: TLS is mandatory; no trust/local rule.
+# TYPE     DATABASE  USER  ADDRESS        METHOD
+hostssl    all       all   127.0.0.1/32   scram-sha-256
+hostssl    all       all   ::1/128        scram-sha-256
+host       all       all   127.0.0.1/32   reject
+host       all       all   ::1/128        reject
+== pg_ctl status ==
+pg_ctl: server is running (PID: 45264)
+D:/Programs/FitnessAnalyzer/.local-cloud/bin/pgsql/bin/postgres.exe "-D" ".runtime-tmp/qual-3.4/prod/pgdata"
+setup complete

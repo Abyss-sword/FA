@@ -1,0 +1,5 @@
+GET /healthz HTTP=200 {"status":"UP","service":"website-bff","version":"0.1.0-local","configured":true,"oidc":{"issuer":"https://localhost:8543/realms/fitnessanalyzer","discovered":true},"cloud":{"base":"https://localhost:9443"},"sessionStore":"memory","sessionCount":0,"uptimeSeconds":853}
+GET /login HTTP=302
+Set-Cookie: fa_web_oauth=ckOvp1lFFLtPZjSrM0XMVEm0vjfBdlSqgh9oikUvgBA; Max-Age=600; Path=/; HttpOnly; Secure; SameSite=Lax
+Location: https://localhost:8543/realms/fitnessanalyzer/protocol/openid-connect/auth?client_id=fitnessanalyzer-web&redirect_uri=https%3A%2F%2Fsite.qual-test.example%2Fauth%2Fcallback&response_type=code&scope=openid+profile+email&state=ckOvp1lFFLtPZjSrM0XMVEm0vjfBdlSqgh9oikUvgBA&nonce=j_poeT6LSRSJOU0IeYTn3PFKJockROA3pxUrO_cWYC4&code_challenge=zq1xOkND99vya70aLxZ2qJ1rRAujdFIRGSOoBwj-Ozw&code_challenge_method=S256
+GET /api/me (no session) HTTP=401 {"code":"unauthenticated","message":"请先登录","requestId":"4a2b3d17-4c15-4d28-b606-adf9c2514ea9","details":{"loginUrl":"/login?returnTo=/account"}}

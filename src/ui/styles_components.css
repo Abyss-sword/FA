@@ -1,0 +1,245 @@
+/*
+ * FitnessAnalyzer 3.0 · 基础组件样式（M1-02）
+ *
+ * 只新增 .fa-* 组件类，不修改任何现有选择器；颜色全部引用 styles_tokens.css 的
+ * -fa-* looked-up colors，四套主题自动跟随。间距/圆角/字号取自 ThemeTokens 的刻度：
+ *   间距 4/8/12/16/24/32   圆角 6/8/12/16   字号 24/20/16/14/12
+ * 加载顺序在 UIStyleManager 中位于 styles_tokens.css 之后。
+ */
+
+/* ==================== PageHeader：标题 / 副标题 / 右侧操作区 ==================== */
+.fa-page-header {
+    -fx-spacing: 16;
+    -fx-padding: 0 0 12 0;
+    -fx-alignment: center-left;
+}
+
+.fa-page-header .fa-page-header-text {
+    -fx-spacing: 4;
+}
+
+.fa-page-header-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fa-text;
+}
+
+.fa-page-header-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: -fa-text-muted;
+}
+
+.fa-page-header-actions {
+    -fx-spacing: 8;
+    -fx-alignment: center-right;
+}
+
+/* ==================== MetricCard：标签 / 数值 / 单位 / 提示 / 强调色 ==================== */
+.fa-metric-card {
+    -fx-background-color: -fa-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -fa-border;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 12 16 16 16;
+    -fx-spacing: 4;
+    -fx-effect: none;
+}
+
+.fa-metric-card-accent {
+    -fx-min-height: 3;
+    -fx-pref-height: 3;
+    -fx-max-height: 3;
+    -fx-background-radius: 2;
+    -fx-background-color: -fa-border;
+}
+
+.fa-metric-card-accent-primary { -fx-background-color: -fa-primary; }
+.fa-metric-card-accent-success { -fx-background-color: -fa-success; }
+.fa-metric-card-accent-warning { -fx-background-color: -fa-warning; }
+.fa-metric-card-accent-danger { -fx-background-color: -fa-danger; }
+.fa-metric-card-accent-info { -fx-background-color: -fa-info; }
+
+.fa-metric-card-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fa-text-muted;
+    -fx-padding: 6 0 0 0;
+}
+
+.fa-metric-card-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fa-text;
+}
+
+.fa-metric-card-unit {
+    -fx-font-size: 14px;
+    -fx-text-fill: -fa-text-muted;
+}
+
+.fa-metric-card-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: -fa-text-muted;
+}
+
+/* ==================== SectionHeader：小标题 + 可选操作 ==================== */
+.fa-section-header {
+    -fx-spacing: 8;
+    -fx-padding: 4 0 4 0;
+    -fx-alignment: center-left;
+}
+
+.fa-section-header-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fa-text-muted;
+}
+
+.fa-section-header-actions {
+    -fx-spacing: 8;
+    -fx-alignment: center-right;
+}
+
+/* ==================== EmptyState：标题 / 说明 / 可选操作按钮 ==================== */
+.fa-empty-state {
+    -fx-background-color: -fa-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -fa-border;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 32;
+    -fx-spacing: 8;
+    -fx-alignment: center;
+}
+
+.fa-empty-state-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fa-text;
+    -fx-text-alignment: center;
+}
+
+.fa-empty-state-description {
+    -fx-font-size: 14px;
+    -fx-text-fill: -fa-text-muted;
+    -fx-text-alignment: center;
+}
+
+.fa-empty-state-actions {
+    -fx-spacing: 8;
+    -fx-alignment: center;
+    -fx-padding: 8 0 0 0;
+}
+
+/* ==================== InlineError：错误文案 / 可选重试按钮 ==================== */
+.fa-inline-error {
+    -fx-background-color: -fa-danger-soft;
+    -fx-background-radius: 8;
+    -fx-border-color: -fa-danger;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 10 12;
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+
+.fa-inline-error-bar {
+    -fx-min-width: 3;
+    -fx-pref-width: 3;
+    -fx-max-width: 3;
+    -fx-min-height: 16;
+    -fx-background-color: -fa-danger;
+    -fx-background-radius: 2;
+}
+
+.fa-inline-error-message {
+    -fx-font-size: 14px;
+    -fx-text-fill: -fa-text;
+}
+
+.fa-inline-error-retry {
+    -fx-background-color: -fa-surface;
+    -fx-text-fill: -fa-text;
+    -fx-border-color: -fa-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 4 10;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.fa-inline-error-retry:hover {
+    -fx-background-color: -fa-hover;
+}
+
+.fa-inline-error-retry:focused {
+    -fx-border-color: -fa-focus;
+}
+
+/* ==================== ConfirmDialog：确认/危险操作 ==================== */
+.fa-confirm-dialog .fa-confirm-message {
+    -fx-font-size: 14px;
+    -fx-text-fill: -fa-text;
+}
+
+/* 语义主按钮：也用于 EmptyState 等组件的操作按钮 */
+.fa-button-primary,
+.dialog-pane .button.fa-button-primary {
+    -fx-background-color: -fa-primary;
+    -fx-text-fill: -fa-on-primary;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+}
+
+.fa-button-primary:hover,
+.dialog-pane .button.fa-button-primary:hover {
+    -fx-background-color: -fa-primary-hover;
+    -fx-text-fill: -fa-on-primary;
+}
+
+.fa-button-danger,
+.dialog-pane .button.fa-button-danger {
+    -fx-background-color: -fa-danger;
+    -fx-text-fill: -fa-on-danger;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+}
+
+.fa-button-danger:hover,
+.dialog-pane .button.fa-button-danger:hover {
+    -fx-background-color: -fa-danger-hover;
+    -fx-text-fill: -fa-on-danger;
+}
+
+.dialog-pane .button.fa-button-primary:focused,
+.dialog-pane .button.fa-button-danger:focused {
+    -fx-border-color: -fa-focus;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+}
+/* M3 SVG 人体肌群图（颜色只表达记录组数量级，非医学结论；全部走 token） */
+.body-map-view { -fx-background-color: -fa-surface; }
+.body-map-canvas { -fx-background-color: -fa-surface; }
+.body-map-silhouette { -fx-fill: transparent; -fx-stroke: -fa-border; -fx-stroke-width: 1.2; }
+.body-map-muscle, .body-map-legend-swatch { -fx-fill: -fa-track; -fx-stroke: -fa-border; -fx-stroke-width: 0.8; }
+.body-map-muscle:hover { -fx-stroke: -fa-focus; -fx-stroke-width: 2; }
+.body-map-muscle:focused { -fx-stroke: -fa-focus; -fx-stroke-width: 3; }
+.body-map-level-1 { -fx-fill: -fa-primary-soft; }
+.body-map-level-2 { -fx-fill: -fa-primary; -fx-opacity: 0.55; }
+.body-map-level-3 { -fx-fill: -fa-primary; -fx-opacity: 0.8; }
+.body-map-level-4 { -fx-fill: -fa-primary; }
+.body-map-planned { -fx-stroke: -fa-warning; -fx-stroke-width: 1.6; -fx-stroke-dash-array: 4 3; }
+.body-map-planned-only { -fx-fill: -fa-track; -fx-opacity: 0.9; }
+.body-map-recent { -fx-stroke: -fa-success; -fx-stroke-width: 1.4; }
+.body-map-target { -fx-stroke: -fa-info; -fx-stroke-width: 2.2; }
+.body-map-selected { -fx-stroke: -fa-focus; -fx-stroke-width: 3; }
+.body-map-aux-shape { -fx-stroke: -fa-border; }
+.body-map-legend-label { -fx-text-fill: -fa-text; -fx-font-size: 12px; }
+.body-map-aux-label, .body-map-caption, .body-map-window, .body-map-legend-title,
+.body-map-legend-box, .body-map-detail, .body-map-data-source, .body-map-text-list-hint,
+.body-map-disclaimer { -fx-text-fill: -fa-text-muted; -fx-font-size: 12px; }
+.body-map-disclaimer { -fx-text-fill: -fa-text-faint; }
+.body-map-text-list { -fx-font-size: 12px; }

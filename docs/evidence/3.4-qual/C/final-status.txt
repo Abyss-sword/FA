@@ -1,0 +1,19 @@
+﻿timestamp=2026-12-06T12:47:04.1381299+08:00
+git_head=17cedf7425af9ec8c26b718e886bc1f4df6353eb
+keycloak=200
+cloud-health=200
+cloud-ready=200
+cloud-internal=200
+bff-healthz=200
+-- listeners --
+127.0.0.1:55433 pid=45264
+127.0.0.1:9444 pid=4404
+127.0.0.1:9443 pid=6248
+127.0.0.1:9000 pid=38920
+127.0.0.1:8543 pid=38920
+-- pids --
+cloud=6248
+bff=4404
+keycloak=23336
+-- artifact sha256 --
+26fb3f861c1193448db6cc96872974999bfbcfdf032ac4e85a98d2d15b385d4e

@@ -1,0 +1,13 @@
+MSI install/uninstall verification (2026-12-01, Windows 11 24H2, per-machine):
+
+msiexec /i dist\FitnessAnalyzer-3.0.msi /qn /norestart /l*v .runtime-tmp\msi-install.log
+  exit=0
+  C:\Program Files\FitnessAnalyzer\FitnessAnalyzer.exe exists = True
+  Start Menu shortcut folder exists = True
+
+msiexec /x dist\FitnessAnalyzer-3.0.msi /qn /norestart
+  exit=0
+  C:\Program Files\FitnessAnalyzer\FitnessAnalyzer.exe exists = False
+
+MSI properties: ProductName=FitnessAnalyzer, ProductVersion=3.0.0
+Not tested: clean machine, non-admin user, upgrade from 2.0, MSI repair.

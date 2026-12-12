@@ -1,0 +1,12 @@
+﻿# FitnessAnalyzer 全量测试与覆盖（2026-12-02）
+
+命令：mvn -B -s D:\Java\_m2settings.xml clean package
+
+[WARNING] Tests run: 724, Failures: 0, Errors: 0, Skipped: 3
+[INFO] All coverage checks have been met.
+[INFO] BUILD SUCCESS
+
+## 2026-12-02 晚（3.1 证据 Claim + 个体化参数 + holdout-v2）
+命令：mvn -B -s D:\Java\_m2settings.xml clean package
+[WARNING] Tests run: 738, Failures: 0, Errors: 0, Skipped: 3
+[INFO] BUILD SUCCESS

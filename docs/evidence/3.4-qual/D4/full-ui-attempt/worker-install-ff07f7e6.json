@@ -1,0 +1,17 @@
+﻿{
+    "op":  "install",
+    "user":  "abyssword\\fa_rc1_124323",
+    "profile":  "C:\\Users\\FA_RC1_124323",
+    "timestamp":  "2026-12-06T12:43:40.6257777+08:00",
+    "ok":  true,
+    "msiExit":  0,
+    "logPath":  "C:\\Users\\FA_RC1_124323\\msi-install-f4a8e06a.log",
+    "product":  [
+
+                ],
+    "installDir":  "C:\\Users\\FA_RC1_124323\\AppData\\Local\\FitnessAnalyzer",
+    "exePresent":  true,
+    "prismSwPresent":  true,
+    "glassPresent":  true,
+    "exeVersion":  "3.4.1"
+}

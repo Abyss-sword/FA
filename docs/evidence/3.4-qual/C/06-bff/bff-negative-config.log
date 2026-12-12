@@ -1,0 +1,8 @@
+﻿node.exe : [website-bff] configuration error: Production account endpoints require HTTPS
+所在位置 行:37 字符: 12
++ $bffErr = (& node website-server/server.mjs 2>&1 | Out-String); $bffE ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([website-bff] c...s require HTTPS:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

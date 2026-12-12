@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FitnessAnalyzer is a local-first Windows training, nutrition and progress app. Invite-only beta; core data stays on your PC.">
+<meta name="color-scheme" content="dark light">
+<title>FitnessAnalyzer — Local-first training analysis</title>
+<link rel="alternate" hreflang="zh-CN" href="/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap site-nav">
+    <a class="brand" href="/en" aria-label="FitnessAnalyzer home"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+    <nav aria-label="Main navigation">
+      <div class="nav-links" id="nav-links">
+        <a href="#product">Product</a>
+        <a href="/download">Download</a>
+        <a href="/guide">Guide (中文)</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/feedback">Feedback</a>
+        <a href="/account">Account</a>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">☼</button>
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <a class="btn" href="/login" data-auth="guest">Sign in</a>
+      <a class="btn primary" href="/register" data-auth="guest">Invite-only sign-up</a>
+      <a class="btn primary" href="/account" data-auth="user" hidden>My account</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><i class="dot" aria-hidden="true"></i> Windows 10 / 11 · Local-first · Invite-only beta</span>
+        <h1>Train with <span>evidence</span>, not guesswork.</h1>
+        <p>FitnessAnalyzer brings training plans, live logging, nutrition, progress reports and optional AI analysis into one local-first workspace. Core data stays on your PC.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/download">Download for Windows</a>
+          <a class="btn" href="/guide">Installation guide (Chinese)</a>
+        </div>
+        <div class="hero-points">
+          <span>Works offline</span>
+          <span>No account required for local features</span>
+          <span>SHA-256 published for every artifact</span>
+        </div>
+      </div>
+      <div>
+        <div class="app-shot" role="img" aria-label="FitnessAnalyzer desktop interface illustration with sample data">
+          <div class="app-bar"><span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span><span>FitnessAnalyzer / Today</span><span style="margin-left:auto">Illustration · sample data</span></div>
+          <div class="app-body">
+            <div class="app-side" aria-hidden="true">
+              <span>WORKSPACE</span>
+              <b class="active">◉ Today</b><b>▤ Training</b><b>◒ Nutrition</b><b>↗ Progress</b><b>✳ Coach</b>
+            </div>
+            <div class="app-main">
+              <div><h3>Today's session</h3><div class="sub">Upper body A · sample plan</div></div>
+              <div class="metric-row">
+                <div class="metric"><small>Sessions</small><strong>3 / 4</strong><em>this week</em></div>
+                <div class="metric"><small>Volume</small><strong>12,840</strong><em>kg · sample</em></div>
+                <div class="metric"><small>Body weight</small><strong>74.2</strong><em>kg · sample</em></div>
+              </div>
+              <div class="chart-box"><small>Training volume · illustration</small>
+                <svg class="chart-svg" viewBox="0 0 320 116" role="img" aria-label="Illustrative training volume line chart">
+                  <path d="M10 90H310M10 60H310M10 30H310" stroke="var(--line)" stroke-dasharray="3 6"/>
+                  <path d="M10 86 L43 74 L76 79 L109 58 L142 63 L175 42 L208 49 L241 28 L274 34 L307 18" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="307" cy="18" r="3" fill="var(--accent)"/>
+                </svg>
+              </div>
+              <div class="app-note"><div><strong>Next: Lower body B</strong>Log weight, reps and RIR in the session view. Editing a plan never rewrites history.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-caption"><span>Static illustration, not real user data</span><span>Local data: %APPDATA%\FitnessAnalyzer</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="proof" aria-label="Product facts">
+    <div class="wrap proof-grid">
+      <div><strong>1,154</strong><small>built-in exercises</small></div>
+      <div><strong>5</strong><small>core workspaces</small></div>
+      <div><strong>Local-first</strong><small>SQLite on your device</small></div>
+      <div><strong>Optional</strong><small>your own AI endpoint</small></div>
+    </div>
+  </div>
+  <section class="section" id="product">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">CAPABILITIES</div><h2>Everything you need to close the loop.</h2><p>This page only describes capabilities that exist in the current Windows build. Planned or gated cloud features are marked as such.</p></div>
+      <div class="feature-grid">
+        <article class="feature large"><span class="num">01 / TRAINING</span><h3>Build a training system</h3><p>Custom plans, scheduled cycles, live sessions and set-level logging for weight, reps, RPE, RIR, rest and personal records. History is separated from plan versions.</p><span class="tag">Plans / live logging / exercise library / PRs</span></article>
+        <article class="feature"><span class="num">02 / NUTRITION</span><h3>Make nutrition measurable</h3><p>Log meals, calories and macronutrients, reuse frequent foods and review weekly trends.</p></article>
+        <article class="feature"><span class="num">03 / ANALYTICS</span><h3>See real progress</h3><p>Body weight, body fat, measurements, e1RM, training load and recovery trends in long-term reports.</p></article>
+        <article class="feature large"><span class="num">04 / INTELLIGENCE</span><h3>Rules first, AI optional</h3><p>Offline rule-based analysis explains trends. AI only sends requests after you configure an OpenAI-compatible endpoint; plan changes require your confirmation.</p><span class="tag">Offline rules / optional AI / confirmation</span></article>
+        <article class="feature"><span class="num">05 / DATA</span><h3>Backup and portability</h3><p>Local backups, CSV export and Strong/Hevy import. Encrypted cloud backup is a gated 3.5-A capability, off by default until production security gates pass.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="download-en-title">
+    <div class="wrap"><div class="download-band"><div class="download-grid"><div><div class="eyebrow">DOWNLOAD</div><h2 id="download-en-title">Windows 10 / 11 (x64)</h2><p>The download page lists only artifacts that exist on the server and pass a SHA-256 recomputation. If no artifact is configured, it says so instead of showing a fake link. The current release is an invite-only beta.</p><div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="/download">Open download page</a><a class="btn" href="/changelog">Changelog</a></div></div><div class="release-teaser" data-release-teaser aria-live="polite"><div class="skeleton">Reading release information…</div></div></div></div></div>
+  </section>
+  <section class="section"><div class="wrap"><div class="notice"><strong>English documentation status:</strong> the full installation guide, changelog and privacy notice are currently maintained in Chinese. The English entry page links to the same working downloads and account flows. Machine-translated or partial English docs are not presented as complete.</div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="/en"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a><p class="footer-note">Local-first training analysis. Invite-only beta; cloud features require an authorized test account.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="/download">Download</a><a href="/guide">Guide (中文)</a><a href="/changelog">Changelog</a><a href="/privacy">Privacy</a><a href="/feedback">Feedback</a><a href="/account">Account</a><a href="/">中文</a></nav></div><p class="footer-note">© <span data-year>2026</span> FitnessAnalyzer Beta. Interface illustration uses fictional sample data.</p></div></footer>
+</body>
+</html>

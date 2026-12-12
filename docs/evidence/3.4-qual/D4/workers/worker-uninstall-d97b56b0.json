@@ -1,0 +1,14 @@
+﻿{
+    "op":  "uninstall",
+    "user":  "abyssword\\fa_rc1_124929",
+    "profile":  "C:\\Users\\FA_RC1_124929",
+    "timestamp":  "2026-12-06T12:50:09.0815713+08:00",
+    "ok":  true,
+    "hkcuProductCode":  null,
+    "productCodeUsed":  "{33239022-0637-49B8-A2FC-218287809BD8}",
+    "msiExit":  0,
+    "installDirRemoved":  true,
+    "productEntriesAfter":  0,
+    "shortcutRemoved":  true,
+    "dataDirStillPresent":  true
+}

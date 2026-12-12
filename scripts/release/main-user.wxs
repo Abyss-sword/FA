@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FitnessAnalyzer 3.2.1 per-user MSI (verified on non-admin session). -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="FitnessAnalyzer" Language="1033" Version="__PRODUCT_VERSION__" Codepage="65001"
+           Manufacturer="FitnessAnalyzer Team" UpgradeCode="8B4E1D3C-7A92-4F6B-BE21-5C9D8E7A2F43">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64"
+             Description="FitnessAnalyzer 3.0 local-first training analyzer" />
+    <MajorUpgrade DowngradeErrorMessage="A newer FitnessAnalyzer is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLDIR" Name="FitnessAnalyzer" />
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="FitnessAnalyzer" />
+      </Directory>
+      <Directory Id="DesktopFolder" />
+    </Directory>
+    <Component Id="ApplicationShortcut" Guid="*" Directory="ApplicationProgramsFolder">
+      <Shortcut Id="AppStartMenuShortcut" Name="FitnessAnalyzer"
+                Description="FitnessAnalyzer 3.0" Target="[INSTALLDIR]FitnessAnalyzer.exe"
+                WorkingDirectory="INSTALLDIR" />
+      <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\FitnessAnalyzer" Name="installed"
+                     Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+    <Feature Id="MainFeature" Title="FitnessAnalyzer" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+  </Product>
+</Wix>

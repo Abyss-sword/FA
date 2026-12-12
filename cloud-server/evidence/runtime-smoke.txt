@@ -1,0 +1,80 @@
+﻿=== cloud-server runtime smoke (Flyway disabled; DB/IdP not yet started) ===
+time=2026-12-05T15:42:09.0367845+08:00
+
+--- GET /health ---
+HTTP/1.1 200 
+X-Request-Id: f4dea7f7-9ffc-4f6e-af3e-e74489835184
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 05 Dec 2026 07:42:09 GMT
+
+{"status":"UP","time":"2026-12-05T07:42:09.133562Z"}
+
+--- GET /v1/accounts/me (no token) ---
+HTTP/1.1 401 
+X-Request-Id: 2c240f97-e299-48ed-b900-a2538c44c952
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+X-Frame-Options: DENY
+Content-Type: application/json;charset=UTF-8
+Content-Length: 116
+Date: Sat, 05 Dec 2026 07:42:09 GMT
+
+{"code":"unauthenticated","message":"Authentication is required","requestId":"2c240f97-e299-48ed-b900-a2538c44c952"}
+
+--- GET /v1/accounts/me (garbage bearer) ---
+HTTP/1.1 401 
+X-Request-Id: ed8c2b55-c1aa-4872-9ad9-2189c9fe9b31
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+X-Frame-Options: DENY
+Content-Type: application/json;charset=UTF-8
+Content-Length: 116
+Date: Sat, 05 Dec 2026 07:42:09 GMT
+
+{"code":"unauthenticated","message":"Authentication is required","requestId":"ed8c2b55-c1aa-4872-9ad9-2189c9fe9b31"}
+
+--- GET /v1/workspaces (no token) ---
+HTTP/1.1 401 
+X-Request-Id: 3fa4bce3-7e4c-4c2f-bbb4-37a793ae779d
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+X-Frame-Options: DENY
+Content-Type: application/json;charset=UTF-8
+Content-Length: 116
+Date: Sat, 05 Dec 2026 07:42:09 GMT
+
+{"code":"unauthenticated","message":"Authentication is required","requestId":"3fa4bce3-7e4c-4c2f-bbb4-37a793ae779d"}
+
+--- GET /v1/unknown (no token; 401 expected before 404 because all /v1 requires auth) ---
+HTTP/1.1 401 
+X-Request-Id: dc84bff8-934a-47ff-9271-641ee16b3ee6
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+X-Frame-Options: DENY
+Content-Type: application/json;charset=UTF-8
+Content-Length: 116
+Date: Sat, 05 Dec 2026 07:42:09 GMT
+
+{"code":"unauthenticated","message":"Authentication is required","requestId":"dc84bff8-934a-47ff-9271-641ee16b3ee6"}
+
+--- GET /unknown (anonymous 404 error body) ---
+HTTP/1.1 401 
+X-Request-Id: af18f083-2c16-436c-9511-6ef8a6caf4ce
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+X-Frame-Options: DENY
+Content-Type: application/json;charset=UTF-8
+Content-Length: 116
+Date: Sat, 05 Dec 2026 07:42:09 GMT
+
+{"code":"unauthenticated","message":"Authentication is required","requestId":"af18f083-2c16-436c-9511-6ef8a6caf4ce"}

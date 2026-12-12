@@ -1,0 +1,74 @@
+{
+  "kind": "revocation-outage",
+  "startedAt": "2026-12-06T04:35:10.132Z",
+  "cloud": "http://127.0.0.1:8082",
+  "issuer": "http://127.0.0.1:8180/realms/fitnessanalyzer",
+  "proxyPort": 8544,
+  "steps": [
+    {
+      "at": "2026-12-06T04:35:10.165Z",
+      "name": "proxy-up",
+      "port": 8544,
+      "target": "127.0.0.1:8180"
+    },
+    {
+      "at": "2026-12-06T04:35:10.290Z",
+      "name": "login",
+      "distinctSids": true
+    },
+    {
+      "at": "2026-12-06T04:35:10.711Z",
+      "name": "baseline-access",
+      "status": 200,
+      "deviceId": "a7f7e286-e077-47a7-8340-ddc1d047091a"
+    },
+    {
+      "at": "2026-12-06T04:35:10.713Z",
+      "name": "proxy-down",
+      "port": 8544
+    },
+    {
+      "at": "2026-12-06T04:35:11.455Z",
+      "name": "revoke-while-idp-down",
+      "status": 503,
+      "code": "device_revoke_failed"
+    },
+    {
+      "at": "2026-12-06T04:35:11.495Z",
+      "name": "denial-during-outage",
+      "targetWorkspace": 403,
+      "targetAccount": 403,
+      "otherDevice": 200
+    },
+    {
+      "at": "2026-12-06T04:35:11.554Z",
+      "name": "retry-while-down",
+      "status": 503
+    },
+    {
+      "at": "2026-12-06T04:35:11.557Z",
+      "name": "proxy-restored",
+      "port": 8544
+    },
+    {
+      "at": "2026-12-06T04:36:42.312Z",
+      "name": "convergence",
+      "converged": true,
+      "withinMs": 90755,
+      "state": "REVOKED"
+    },
+    {
+      "at": "2026-12-06T04:36:42.340Z",
+      "name": "post-convergence",
+      "targetAccess": 403,
+      "witnessAccess": 200,
+      "targetRefresh": 400,
+      "targetRefreshError": "invalid_grant",
+      "witnessRefresh": 200
+    }
+  ],
+  "ok": true,
+  "outageStartedAt": "2026-12-06T04:35:10.713Z",
+  "recoveryStartedAt": "2026-12-06T04:35:11.557Z",
+  "finishedAt": "2026-12-06T04:36:42.340Z"
+}

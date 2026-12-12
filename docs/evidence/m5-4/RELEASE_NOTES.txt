@@ -1,0 +1,9 @@
+﻿FitnessAnalyzer 3.0 release bundle
+
+Main installer: FitnessAnalyzer-3.0.msi (per-machine, includes bundled Java runtime).
+Portable jar: FitnessAnalyzer-3.0.jar (requires Java 22 + JavaFX 21 on PATH).
+Optional Pi agent component: FitnessAnalyzer-3.0-pi-sidecar-win-x64.zip; NOT installed by the MSI, default off.
+Signing: production CA signature is not available on this machine; artifacts are unsigned in this bundle.
+AppContainer isolation remains unverified; Pi is not marked production-ready.
+Dependency scan: OSV batch scan, no known vulnerabilities for runtime dependencies (see docs).
+Verify SHA256SUMS.txt before installing.

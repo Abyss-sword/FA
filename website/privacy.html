@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FitnessAnalyzer 隐私与数据处理说明：本地 SQLite、账号与设备会话、端到端加密云备份、照片/聊天/记忆授权、账号注销与工作区解绑清理、网站反馈数据。">
+<meta name="color-scheme" content="dark light">
+<title>隐私与数据处理 — FitnessAnalyzer</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap site-nav">
+    <a class="brand" href="/" aria-label="FitnessAnalyzer 首页"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+    <nav aria-label="主导航">
+      <div class="nav-links" id="nav-links">
+        <a href="/#product">产品能力</a>
+        <a href="/download">下载</a>
+        <a href="/guide">安装指南</a>
+        <a href="/changelog">更新记录</a>
+        <a href="/privacy" aria-current="page">隐私</a>
+        <a href="/feedback">反馈</a>
+        <a href="/account">账号中心</a>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切换明暗主题" aria-pressed="false">☼</button>
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <a class="btn" href="/login" data-auth="guest">登录</a>
+      <a class="btn primary" href="/register" data-auth="guest">受邀创建账号</a>
+      <a class="btn primary" href="/account" data-auth="user" hidden>我的账号</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span>隐私与数据处理</span></nav>
+      <div class="eyebrow">PRIVACY / VERSION 3.5-R</div>
+      <h1>隐私与数据处理说明</h1>
+      <p>生效日期：2026-12-07 · 适用版本：3.5.0 Beta 代码库与本站。我们按“本地优先、最少收集、显式授权、端到端加密”的原则描述实际行为；未实现的能力不会写成已提供。</p>
+      <div class="notice warn" style="margin-top:20px"><strong>上线准备中：</strong>当前为邀请制 Beta。正式公开运营前，必须先确定并公布运营主体、数据保护联系人、数据处理地域、审计与备份保留期限。本页不会用虚构的公司名或邮箱填补这些信息。</div>
+    </div>
+    <div class="prose">
+      <div class="prose-grid">
+        <nav class="toc" aria-label="本页目录">
+          <a href="#summary">一页概览</a>
+          <a href="#local">本地数据</a>
+          <a href="#account">账号与设备会话</a>
+          <a href="#backup">加密云备份</a>
+          <a href="#sync">3.5-B Lite 同步</a>
+          <a href="#website">网站与 Cookie</a>
+          <a href="#feedback">反馈数据</a>
+          <a href="#ai">可选 AI 服务</a>
+          <a href="#rights">你的权利</a>
+          <a href="#retention">保留与删除</a>
+          <a href="#security">安全措施</a>
+          <a href="#children">未成年人</a>
+          <a href="#changes">变更与联系</a>
+        </nav>
+        <div>
+          <h2 id="summary">一页概览</h2>
+          <table>
+            <thead><tr><th>数据</th><th>主要位置</th><th>是否离开设备</th></tr></thead>
+            <tbody>
+              <tr><td>训练、饮食、身体记录、计划、报告</td><td>本机 SQLite（<code>%APPDATA%\FitnessAnalyzer</code>）</td><td>默认不离开；启用云备份/同步时以密文上传</td></tr>
+              <tr><td>进度照片、AI 聊天、Agent 记忆</td><td>本机加密/本地文件</td><td>默认不离开；云备份中需逐项勾选授权</td></tr>
+              <tr><td>邮箱、密码凭据、邮箱验证状态</td><td>身份服务（Keycloak）</td><td>是，用于登录与验证</td></tr>
+              <tr><td>账号显示名、语言、时区、工作区归属、设备名称与平台</td><td>Cloud Server 数据库</td><td>是，用于账号与设备管理</td></tr>
+              <tr><td>云备份密文、公开数量/大小/版本等元数据</td><td>Cloud Server 对象存储</td><td>是，但服务端没有解密密钥</td></tr>
+              <tr><td>网站会话令牌</td><td>网站 BFF 进程内存</td><td>否，浏览器只持有 HttpOnly Cookie</td></tr>
+              <tr><td>反馈内容、可选邮箱、IP 哈希、User-Agent</td><td>网站服务器本地数据目录</td><td>是，提交到本站；SMTP 配置时通知运营邮箱</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="local">本地数据</h2>
+          <p>桌面端以本地优先方式运行。训练、饮食、身体记录、目标、计划、专业决策与报告保存在本机数据目录中的 SQLite 数据库；默认位置为 <code>%APPDATA%\FitnessAnalyzer</code>，也可以通过环境变量 <code>FITNESSANALYZER_DATA_DIR</code> 或启动参数 <code>-Dfitnessanalyzer.dataDir=...</code> 指定。</p>
+          <ul>
+            <li>进度照片以应用自己的加密格式保存在本地照片库；照片密钥保存在本机，不进入普通备份。</li>
+            <li>AI 聊天与 Agent 记忆保存在本地数据库；它们不会因为登录账号而自动上传。</li>
+            <li>应用日志、缓存、旧备份、身份数据库、令牌、API Key 与 DPAPI 凭据不属于云备份范围。</li>
+            <li>每次启动会生成本地数据库备份，保留最近 7 份；这些备份同样位于本机。</li>
+            <li>退出账号、解除云端绑定、归档工作区或注销云账号都不会删除本机数据；删除本地数据需要在桌面端或文件系统中另行操作。</li>
+            <li>卸载应用不会自动删除 <code>%APPDATA%\FitnessAnalyzer</code>。需要彻底删除时，请先退出应用，再手动删除该目录。</li>
+          </ul>
+
+          <h2 id="account">账号与设备会话</h2>
+          <p>账号为邀请制 Beta。登录使用 OpenID Connect Authorization Code + PKCE。网站 BFF 只把会话标识放进 <code>fa_web_session</code> Cookie；访问令牌、刷新令牌和 ID 令牌只保存在网站服务进程内存中，不写入页面 HTML、URL、localStorage 或 sessionStorage。</p>
+          <ul>
+            <li><strong>身份服务：</strong>保存邮箱、密码哈希、邮箱验证状态、登录会话与安全事件，用于认证、找回密码和防止滥用。</li>
+            <li><strong>Cloud Server：</strong>保存账号显示名、邮箱、语言、时区、工作区标识与角色、设备名称与平台、设备会话状态、权限元数据与审计事件，用于统一账号、工作区与设备管理。</li>
+            <li><strong>设备会话（DeviceSession）：</strong>每次登录建立短期设备会话；撤销设备后，该设备不能继续访问云备份/同步等受保护接口。撤销不会删除该设备本机数据。</li>
+            <li><strong>网站 Cookie：</strong>会话 Cookie 为 HttpOnly、SameSite=Lax，生产环境启用 Secure；默认 8 小时绝对有效期，连续 30 分钟未使用会过期。服务重启会使内存中的会话失效，需要重新登录。另有短期的 OIDC 防 CSRF Cookie，登录完成后清除。</li>
+            <li><strong>注销：</strong>账号注销会进入可重试的清理流程，阻止旧会话继续访问，并删除身份服务账号及云端显示名、邮箱、设备名称与工作区名称；云端备份通过删除任务清理。注销回执链接可用于查看状态。为阻止旧令牌重放，必要的账号标识、会话拒绝记录、审计事件与注销回执会在上线前公布的期限内保留。</li>
+          </ul>
+
+          <h2 id="backup">端到端加密云备份（3.5-A，受控开启）</h2>
+          <p>云备份在客户端加密，服务端只保存密文与公开清单。启用前，桌面端在本机生成工作区主密钥（WMK）与每个密钥版本独立的备份数据密钥（DEK），并用独立恢复凭据派生密钥封装恢复信封。服务端不持有 WMK、DEK 或恢复凭据，无法解密备份内容。</p>
+          <table>
+            <thead><tr><th>范围</th><th>内容</th><th>是否默认包含</th></tr></thead>
+            <tbody>
+              <tr><td>基础范围</td><td>训练、饮食、身体、目标、专业决策</td><td>是（不可关闭）</td></tr>
+              <tr><td>照片</td><td>未软删的进度照片、照片密钥（仅作为加密容器条目）</td><td>否，显式勾选</td></tr>
+              <tr><td>AI 聊天</td><td>本地会话与消息</td><td>否，显式勾选</td></tr>
+              <tr><td>Agent 记忆</td><td>本地记忆条目</td><td>否，显式勾选</td></tr>
+              <tr><td>禁止上传</td><td>OIDC 令牌、AI API Key、DPAPI 凭据、局域网设备令牌/证书、日志、缓存、旧备份、身份数据库</td><td>从不包含</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>备份快照在一致性读事务中生成，先按范围过滤并物理清除被排除数据，再加密上传；服务端只看到密文分块、公开清单、密钥信封、配额/策略/审计元数据。</li>
+            <li>恢复凭据丢失后无法由服务端找回；轮换恢复凭据后，旧备份仍依赖旧信封/旧凭据。请按应用提示离线保存。</li>
+            <li>生产安全门禁通过前，云备份默认关闭；未开启时没有任何备份内容上传。</li>
+            <li>账号注销与工作区解绑会把相关云端备份加入删除任务并撤销信封；删除失败会重试并留下审计记录。</li>
+          </ul>
+
+          <h2 id="sync">3.5-B Lite 同步（Beta，默认关闭）</h2>
+          <p>3.5-B Lite 同步仍处于开发线，服务端开关 <code>FA_SYNC_ENABLED</code> 默认关闭。启用后，移动端通过网站 BFF 会话访问同步代理；服务端只保存客户端加密的记录密文、游标、幂等收据与设备 ack 状态，不保存同步密钥、恢复凭据或明文训练内容。日程、训练会话与冲突记录按契约加密；相同实体的不同内容会保留双方，不静默覆盖。</p>
+          <p>当前页面不承诺实时同步、多人协作或移动原生应用。未获授权测试账号时，不应对真实用户开启该能力。</p>
+
+          <h2 id="website">网站与 Cookie</h2>
+          <ul>
+            <li>本站不使用第三方 CDN、外部字体、广告、行为分析或跨站追踪脚本；页面资源全部由本站提供。</li>
+            <li>账号相关页面只使用必要的会话 Cookie 与短期登录流程 Cookie，不设置营销 Cookie。</li>
+            <li>服务器访问日志记录请求路径、状态码、耗时与随机请求 ID；不记录令牌、授权码、密码、恢复凭据或完整查询字符串中的敏感值。生产部署的访问日志策略由运营方在 <a class="link-arrow" href="/guide">部署清单</a> 中确定。</li>
+            <li>下载请求只记录常规 HTTP 访问日志；下载页显示的 SHA-256 由服务器在提供文件前重新计算。</li>
+          </ul>
+
+          <h2 id="feedback">反馈数据</h2>
+          <p>反馈表单收集：反馈类型、反馈内容、可选联系邮箱、可选版本号、提交页面、是否允许邮件联系，以及浏览器提交的 User-Agent。服务器额外计算不可逆的 IP 哈希用于限流，不保存原始 IP 地址。</p>
+          <ul>
+            <li>反馈写入网站服务器的本地数据目录（JSONL 文件），不进入桌面端健康数据库，也不自动上传到第三方分析平台。</li>
+            <li>每个 IP 每小时最多 5 条；请求体上限 16 KB；反馈内容 10–4,000 个字符。服务端会拒绝超限、格式错误与疑似机器人提交。</li>
+            <li>配置 SMTP 时，服务器会把反馈内容发送到运营邮箱用于跟进；SMTP 失败不会丢失已保存的反馈。</li>
+            <li>请不要在反馈中提交训练截图、病历、身体照片、密码、令牌或恢复凭据。若误提交，请通过运营渠道尽快告知，以便安排清理。</li>
+            <li>当前 Beta 尚未配置自动删除；正式公开运营前必须公布反馈保留期限并执行清理。现阶段反馈仅由授权运营人员处理。</li>
+          </ul>
+
+          <h2 id="ai">可选 AI 服务</h2>
+          <p>AI 分析不是默认能力。只有你在桌面端“设置 → AI 分析”自行配置 OpenAI 兼容接口并启用后，应用才会向该接口发送完成任务所需的上下文。第三方服务商的数据处理、保留、跨境传输与费用由其政策决定，不由本站或账号服务代为处理。你可以随时关闭该配置；关闭后应用不会因为 AI 功能发出请求。</p>
+
+          <h2 id="rights">你的权利</h2>
+          <ul>
+            <li><strong>访问与导出：</strong>登录后在账号中心导出账号资料；导出不包含密码、令牌或本地训练数据。</li>
+            <li><strong>更正：</strong>在账号中心修改显示名、语言与时区；桌面端资料以 Cloud Server 为准。</li>
+            <li><strong>删除云账号：</strong>在账号中心注销；需要最近五分钟内重新认证并输入确认词。注销会进入可重试清理流程。</li>
+            <li><strong>解绑工作区：</strong>停止该工作区的云端访问并触发云端备份清理；本地数据保留。</li>
+            <li><strong>删除本地数据：</strong>退出应用后删除 <code>%APPDATA%\FitnessAnalyzer</code>，或删除你自定义的数据目录。此操作不可由网站远程完成。</li>
+            <li><strong>反馈与投诉：</strong>通过 <a class="link-arrow" href="/feedback">反馈入口</a> 联系我们。正式公开运营前会补充数据保护联系人；适用法律要求下的响应期限以届时公布的政策为准。</li>
+          </ul>
+
+          <h2 id="retention">保留与删除</h2>
+          <table>
+            <thead><tr><th>数据</th><th>当前保留方式</th><th>公开上线前需确定</th></tr></thead>
+            <tbody>
+              <tr><td>本地训练数据与本地备份</td><td>由用户控制，直到用户在桌面端删除</td><td>无（产品说明即可）</td></tr>
+              <tr><td>账号资料、工作区、设备元数据</td><td>账号存续期间；注销后进入清理流程</td><td>注销清理 SLA 与审计保留期</td></tr>
+              <tr><td>云备份密文</td><td>受保留策略与配额控制；注销/解绑触发删除任务</td><td>保留策略、对象存储生命周期、删除 SLA</td></tr>
+              <tr><td>网站会话</td><td>内存，8 小时/30 分钟空闲过期；重启即失效</td><td>生产共享会话存储方案</td></tr>
+              <tr><td>反馈 JSONL</td><td>当前无自动删除</td><td>反馈保留期限与清理负责人</td></tr>
+              <tr><td>访问与安全日志</td><td>按部署环境日志策略</td><td>日志保留期、访问权限、脱敏审计</td></tr>
+            </tbody>
+          </table>
+          <p>“公开上线前需确定”的条目不是已完成的承诺。运营方必须在正式公开服务前补齐并更新本页；在此之前，本服务保持邀请制 Beta，不面向公众开放注册。</p>
+
+          <h2 id="security">安全措施</h2>
+          <ul>
+            <li>网站使用 HttpOnly + SameSite=Lax 会话 Cookie，生产环境启用 Secure；状态变更请求校验 Origin / Sec-Fetch-Site。</li>
+            <li>页面启用 CSP、nosniff、禁止 iframe 嵌入、严格 Referrer-Policy；不加载第三方脚本。</li>
+            <li>云备份使用客户端 AES-256-GCM 分块加密与认证头；服务端不持有解密密钥。同步同样使用独立用途密钥与密文记录。</li>
+            <li>反馈接口有限流、请求体上限、字段校验、蜜罐字段与本地持久化；SMTP 失败不影响反馈保存。</li>
+            <li>生产部署要求 HTTPS、内网数据库、秘密文件挂载、备份加密与恢复演练；未通过安全门禁的云能力默认关闭。</li>
+          </ul>
+          <p>没有任何系统能保证绝对安全。若发现安全问题，请通过反馈入口选择“问题报告”，只描述复现步骤，不要附真实用户数据或凭据。</p>
+
+          <h2 id="children">未成年人</h2>
+          <p>本服务不面向未满 14 周岁的儿童，也不会主动收集其个人信息。若发现误收集，请在核实后删除；正式公开运营前将按适用法律完善监护人同意流程。</p>
+
+          <h2 id="changes">变更与联系</h2>
+          <p>本说明随代码与部署变化更新，更新时会修改顶部生效日期。涉及处理目的、数据类型或保留期限的重大变更，会在网站显著位置提示；在获得必要同意前不会扩大处理范围。</p>
+          <p>当前联系渠道为 <a class="link-arrow" href="/feedback">网站反馈入口</a>。运营主体名称、注册地址、数据保护联系邮箱与数据处理地域将在正式公开运营前公布；在这些信息补齐前，服务保持邀请制 Beta。</p>
+
+          <p style="color:var(--faint);font-size:12px;margin-top:34px">文档版本：3.5-R-A3 · 2026-12-07。本文依据 3.5-A 加密云备份实现与验收、3.5-B Lite 同步契约、网站 BFF 实际行为编写；未把规划中能力写成已提供。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+        <p class="footer-note">本说明描述当前 Beta 代码与本站的实际数据处理方式。正式公开运营前，运营主体、联系渠道与保留期限会补充公布。</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="/download">下载</a>
+        <a href="/guide">安装指南</a>
+        <a href="/changelog">更新记录</a>
+        <a href="/privacy">隐私</a>
+        <a href="/feedback">反馈</a>
+        <a href="/account">账号中心</a>
+        <a href="/en">English</a>
+      </nav>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> FitnessAnalyzer Beta。</p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

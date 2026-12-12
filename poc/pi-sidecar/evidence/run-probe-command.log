@@ -1,0 +1,78 @@
+注: java\PiSidecarProbe.java使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+=== FA 3.0 M0 Pi Agent sidecar probe ===
+root      : D:\Programs\FitnessAnalyzer\poc\pi-sidecar
+node      : C:\Program Files\nodejs\node.exe (v24.4.1)
+java      : 22.0.2
+workdir   : D:\Programs\FitnessAnalyzer\poc\pi-sidecar\work
+sandbox   : D:\Programs\FitnessAnalyzer\poc\pi-sidecar\work\home-sandbox
+
+[RUN ] T01 handshake/ready capabilities ... PASS (1481.4 ms)
+[RUN ] T02 hello with v=2 rejected fatally ... PASS (1898.8 ms)
+[RUN ] T03 hello with unsupported protocolVersion rejected ... PASS (1533.4 ms)
+[RUN ] T04 ping before hello rejected with NOT_READY ... PASS (1473.7 ms)
+[RUN ] T05 simple run streaming + seq monotonic ... PASS (1840.3 ms)
+[RUN ] T06 tool loop echo + query_training_history ... PASS (1501.1 ms)
+[RUN ] T07 tool call determinism across runs ... PASS (1519.4 ms)
+[RUN ] T08 unknown tools bash/read/execute_sql rejected ... PASS (1506.2 ms)
+[RUN ] T09 malicious/extra/cross-field args rejected ... PASS (1524.6 ms)
+[RUN ] T10 invalid JSON + unknown type rejected, connection alive ... PASS (1484.3 ms)
+[RUN ] T11 per-message version mismatch rejected ... PASS (1516.6 ms)
+[RUN ] T12 oversized message rejected, connection alive ... PASS (1633.3 ms)
+[RUN ] T13 duplicate runId / busy run rejected ... PASS (2113.3 ms)
+[RUN ] T14 cancel mid-stream -> run.cancelled only ... PASS (2904.8 ms)
+[RUN ] T15 cancel before delayed tool -> no late tool.call ... PASS (3891.3 ms)
+[RUN ] T16 cancel during tool wait -> late tool.result rejected ... PASS (2381.7 ms)
+[RUN ] T17 run deadline -> run.error TIMEOUT ... PASS (2078.0 ms)
+[RUN ] T18 tool.result timeout + late result rejected ... PASS (2866.7 ms)
+[RUN ] T19 duplicate tool.result rejected ... PASS (1617.2 ms)
+[RUN ] T20 unknown callId rejected ... PASS (1624.8 ms)
+[RUN ] T21 tool call budget -> run.error TOOL_CALL_LIMIT ... PASS (1520.7 ms)
+[RUN ] T22 run budget/script validation ... PASS (1517.7 ms)
+[RUN ] T23 heartbeat events during run ... PASS (1773.5 ms)
+[RUN ] T24 kill sidecar then restart and re-handshake ... PASS (4049.8 ms)
+[RUN ] T25 graceful shutdown exit code 0 ... PASS (1827.2 ms)
+[RUN ] T26 late tool.call after run terminal rejected by Java ... PASS (1644.7 ms)
+[RUN ] T27 malicious tool args rejected by Java validator ... PASS (2323.0 ms)
+[RUN ] T28 isolation: no ~/.pi, no user config dirs ... PASS (1798.8 ms)
+[RUN ] T29 cold start (7x) P50/P95 ... PASS (10867.6 ms)
+[RUN ] T30 local tool round trip (22x) P50/P95 ... PASS (1544.4 ms)
+
+=== PASS/FAIL matrix ===
+ID   STATUS         MS  NAME / DETAIL
+T01  PASS     1481.304  handshake/ready capabilities
+T02  PASS     1898.756  hello with v=2 rejected fatally
+T03  PASS     1533.311  hello with unsupported protocolVersion rejected
+T04  PASS     1473.696  ping before hello rejected with NOT_READY
+T05  PASS     1840.325  simple run streaming + seq monotonic
+T06  PASS     1501.036  tool loop echo + query_training_history
+T07  PASS     1519.362  tool call determinism across runs
+T08  PASS     1506.181  unknown tools bash/read/execute_sql rejected
+T09  PASS     1524.518  malicious/extra/cross-field args rejected
+T10  PASS     1484.322  invalid JSON + unknown type rejected, connection alive
+T11  PASS     1516.549  per-message version mismatch rejected
+T12  PASS     1633.239  oversized message rejected, connection alive
+T13  PASS     2113.293  duplicate runId / busy run rejected
+T14  PASS     2904.802  cancel mid-stream -> run.cancelled only
+T15  PASS     3891.273  cancel before delayed tool -> no late tool.call
+T16  PASS     2381.714  cancel during tool wait -> late tool.result rejected
+T17  PASS     2077.982  run deadline -> run.error TIMEOUT
+T18  PASS     2866.646  tool.result timeout + late result rejected
+T19  PASS     1617.146  duplicate tool.result rejected
+T20  PASS     1624.738  unknown callId rejected
+T21  PASS     1519.771  tool call budget -> run.error TOOL_CALL_LIMIT
+T22  PASS     1517.689  run budget/script validation
+T23  PASS     1773.453  heartbeat events during run
+T24  PASS     4049.734  kill sidecar then restart and re-handshake
+T25  PASS     1827.238  graceful shutdown exit code 0
+T26  PASS     1644.713  late tool.call after run terminal rejected by Java
+T27  PASS     2322.945  malicious tool args rejected by Java validator
+T28  PASS     1798.783  isolation: no ~/.pi, no user config dirs
+T29  PASS    10867.641  cold start (7x) P50/P95
+T30  PASS     1544.383  local tool round trip (22x) P50/P95
+
+SUMMARY: 30/30 passed, 0 failed, total 67350.889 ms
+METRICS: {"sidecarRssBytes":162140160,"sidecarHeapUsedBytes":69432072,"sidecarEnvKeys":["HOME","PI_SIDECAR_AGENT_DIR","PI_SIDECAR_HEARTBEAT_MS","PI_SIDECAR_WORKDIR","SystemDrive","SystemRoot","TEMP","TMP","USERPROFILE","windir"],"cancelMidStreamLatencyMs":0.938,"deadlineEnforcedMs":514.599,"killRestart":"PASS","shutdownMs":106.703,"javaRejectedLateToolCall":true,"javaRejectedUnsafeArgs":true,"sandboxHomeEntries":[],"agentHomeEntries":[],"realUserPiDirExists":true,"homeSandbox":"D:\\Programs\\FitnessAnalyzer\\poc\\pi-sidecar\\work\\home-sandbox","coldStartRun1Ms":1412.202,"coldStartRun2Ms":1403.54,"coldStartRun3Ms":1374.621,"coldStartRun4Ms":1575.743,"coldStartRun5Ms":1703.309,"coldStartRun6Ms":1383.322,"coldStartRun7Ms":1360.497,"coldStartSamplesMs":[1412.202,1403.5404,1374.6212,1575.7428,1703.3094,1383.3218,1360.497],"coldStartP50Ms":1403.54,"coldStartP95Ms":1703.309,"coldStartMinMs":1360.497,"coldStartMaxMs":1703.309,"toolRoundtripSamples":22,"toolRoundtripP50Ms":0.717,"toolRoundtripP95Ms":1.791,"toolRoundtripMinMs":0.211,"toolRoundtripMaxMs":5.765,"javaToolHandlerP50Ms":0.057,"javaToolHandlerP95Ms":0.105}
+
+artifacts: D:\Programs\FitnessAnalyzer\poc\pi-sidecar\build\probe-results.json
+artifacts: D:\Programs\FitnessAnalyzer\poc\pi-sidecar\build\probe-report.md

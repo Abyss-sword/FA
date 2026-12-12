@@ -1,0 +1,130 @@
+/*
+ * FitnessAnalyzer 3.0 · 设计 token（M1-01）
+ *
+ * 只定义 -fa-* 语义 looked-up colors，不覆盖任何现有选择器/属性，因此不会改变
+ * 现有主题的可见效果。JavaFX 不支持浏览器 CSS 变量（var()），所以全部用
+ * looked-up colors 实现，按四套主题根类映射：
+ *   .theme-cool / .theme-warm / .theme-day / .theme-night
+ * 根类由 util.UIStyleManager 挂在场景根节点，ui.StyleSupport 同步到对话框。
+ *
+ * 加载顺序（UIStyleManager.applyStyle）：
+ *   styles.css → styles_<theme>.css → styles_redesign.css
+ *   → styles_tokens.css → styles_components.css
+ *
+ * 取值与 styles_redesign.css 的 -theme-* 同主题值保持一致（由 ThemeTokensTest 守护）；
+ * 新增 token 时同步 ThemeTokens.Colors、本文件四套主题块与测试。
+ */
+
+/* ---------- 默认兜底：白昼配色 ---------- */
+/* 未挂 theme-* 类的独立场景/对话框也有一份完整 token，避免组件颜色落空。 */
+.root,
+.theme-day {
+    -fa-bg: #f1ede6;
+    -fa-surface: #fbf8f2;
+    -fa-surface-2: #e9e3d8;
+    -fa-surface-input: #fdfbf8;
+    -fa-text: #2a251f;
+    -fa-text-muted: #69635a;
+    -fa-text-faint: #8a8378;
+    -fa-border: #dcd4c7;
+    -fa-primary: #326b55;
+    -fa-primary-hover: #285845;
+    -fa-primary-soft: #e2eee7;
+    -fa-on-primary: #ffffff;
+    -fa-info: #3f6b77;
+    -fa-success: #2d7052;
+    -fa-warning: #8a5a17;
+    -fa-danger: #a2443b;
+    -fa-danger-hover: #8e3a32;
+    -fa-danger-soft: #f5e3df;
+    -fa-on-danger: #ffffff;
+    -fa-focus: #326b55;
+    -fa-hover: #f4efe6;
+    -fa-selected: #e1eee7;
+    -fa-track: #e4ddd2;
+    -fa-shadow: rgba(60, 48, 34, 0.10);
+}
+
+/* ---------- 冷色调 ---------- */
+.theme-cool {
+    -fa-bg: #223247;
+    -fa-surface: #2b3e55;
+    -fa-surface-2: #354b64;
+    -fa-surface-input: #273a50;
+    -fa-text: #f4f8ff;
+    -fa-text-muted: #bccbde;
+    -fa-text-faint: #9fb1c7;
+    -fa-border: #4a617d;
+    -fa-primary: #9ac5ff;
+    -fa-primary-hover: #b7d5ff;
+    -fa-primary-soft: #334f6b;
+    -fa-on-primary: #0b1726;
+    -fa-info: #8fd0d9;
+    -fa-success: #77d9b6;
+    -fa-warning: #e8c17b;
+    -fa-danger: #f5b0b0;
+    -fa-danger-hover: #e08383;
+    -fa-danger-soft: #4a2a2e;
+    -fa-on-danger: #0b1726;
+    -fa-focus: #9ac5ff;
+    -fa-hover: #2a3b50;
+    -fa-selected: #334f6b;
+    -fa-track: #405977;
+    -fa-shadow: rgba(0, 0, 0, 0.32);
+}
+
+/* ---------- 暖色调 ---------- */
+.theme-warm {
+    -fa-bg: #33271e;
+    -fa-surface: #403126;
+    -fa-surface-2: #4d3b2d;
+    -fa-surface-input: #392c21;
+    -fa-text: #fff7ee;
+    -fa-text-muted: #d8c5ae;
+    -fa-text-faint: #bda98f;
+    -fa-border: #6a5540;
+    -fa-primary: #f7c183;
+    -fa-primary-hover: #ffd5a5;
+    -fa-primary-soft: #5a422c;
+    -fa-on-primary: #2a1608;
+    -fa-info: #c9c19a;
+    -fa-success: #b6d39b;
+    -fa-warning: #e4c184;
+    -fa-danger: #eea79a;
+    -fa-danger-hover: #e08f7f;
+    -fa-danger-soft: #4d2d2a;
+    -fa-on-danger: #2a1608;
+    -fa-focus: #f7c183;
+    -fa-hover: #49392b;
+    -fa-selected: #5a422c;
+    -fa-track: #5a4736;
+    -fa-shadow: rgba(0, 0, 0, 0.34);
+}
+
+/* ---------- 夜间模式 ---------- */
+.theme-night {
+    -fa-bg: #12161b;
+    -fa-surface: #1a2027;
+    -fa-surface-2: #222a33;
+    -fa-surface-input: #161c23;
+    -fa-text: #eef2f7;
+    -fa-text-muted: #95a1b2;
+    -fa-text-faint: #758290;
+    -fa-border: #2b343f;
+    -fa-primary: #7bdcb5;
+    -fa-primary-hover: #96e8c9;
+    -fa-primary-soft: #1e332d;
+    -fa-on-primary: #0d1f19;
+    -fa-info: #6cb7c0;
+    -fa-success: #63c6a2;
+    -fa-warning: #dbae6c;
+    -fa-danger: #d97878;
+    -fa-danger-hover: #e68a8a;
+    -fa-danger-soft: #2b2021;
+    -fa-on-danger: #0d1f19;
+    -fa-focus: #7bdcb5;
+    -fa-hover: #1e262e;
+    -fa-selected: #20342e;
+    -fa-track: #262e37;
+    -fa-shadow: rgba(0, 0, 0, 0.32);
+}

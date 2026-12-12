@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6f54">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Fitness Analyzer Mobile</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Fitness Analyzer</div>
+  <div id="net-status" class="net-status">local</div>
+</header>
+<main id="main">
+  <section id="pair-screen" class="screen">
+    <h1 data-i18n="pair.title">连接电脑</h1>
+    <p data-i18n="pair.hint">在电脑的设置 → 手机 API 中启动服务并生成一次性配对码。</p>
+    <label for="pair-code" data-i18n="pair.code">配对码</label>
+    <input id="pair-code" inputmode="text" autocomplete="one-time-code" maxlength="10" placeholder="ABCDE12345">
+    <label for="device-name" data-i18n="pair.device">设备名称</label>
+    <input id="device-name" maxlength="80" placeholder="My phone">
+    <button id="pair-button" class="primary" data-i18n="pair.submit">配对</button>
+    <p id="pair-error" class="error" role="alert"></p>
+  </section>
+  <section id="today-screen" class="screen" hidden="">
+    <h1 data-i18n="today.title">今日</h1>
+    <p id="today-date" class="muted"></p>
+    <div id="today-cards" class="cards"></div>
+    <button id="start-workout" class="primary" data-i18n="today.start">开始专注训练</button>
+  </section>
+  <section id="workout-screen" class="screen" hidden="">
+    <div class="row between">
+      <h1 data-i18n="workout.title">专注训练</h1>
+      <div id="rest-timer" class="timer" hidden=""></div>
+    </div>
+    <p id="workout-plan" class="muted"></p>
+    <div id="exercise-list"></div>
+    <div class="row">
+      <button id="finish-workout" class="primary" data-i18n="workout.finish">完成训练</button>
+      <button id="discard-workout" class="danger" data-i18n="workout.discard">放弃</button>
+    </div>
+    <p id="workout-message" class="muted" role="status"></p>
+  </section>
+  <section id="progress-screen" class="screen" hidden="">
+    <h1 data-i18n="progress.title">进展</h1>
+    <div id="progress-cards" class="cards"></div>
+  </section>
+</main>
+<nav class="bottomnav" aria-label="Main">
+  <button data-screen="today" data-i18n="nav.today">今日</button>
+  <button data-screen="workout" data-i18n="nav.workout">训练</button>
+  <button data-screen="progress" data-i18n="nav.progress">进展</button>
+</nav>
+<script src="app.js"></script>
+
+
+</body></html>

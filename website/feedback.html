@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FitnessAnalyzer 反馈入口：提交问题、功能建议或 Beta 参与意向。请勿提交敏感健康数据。">
+<meta name="color-scheme" content="dark light">
+<title>反馈 — FitnessAnalyzer</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap site-nav">
+    <a class="brand" href="/" aria-label="FitnessAnalyzer 首页"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+    <nav aria-label="主导航">
+      <div class="nav-links" id="nav-links">
+        <a href="/#product">产品能力</a>
+        <a href="/download">下载</a>
+        <a href="/guide">安装指南</a>
+        <a href="/changelog">更新记录</a>
+        <a href="/privacy">隐私</a>
+        <a href="/feedback" aria-current="page">反馈</a>
+        <a href="/account">账号中心</a>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切换明暗主题" aria-pressed="false">☼</button>
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <a class="btn" href="/login" data-auth="guest">登录</a>
+      <a class="btn primary" href="/register" data-auth="guest">受邀创建账号</a>
+      <a class="btn primary" href="/account" data-auth="user" hidden>我的账号</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span>反馈</span></nav>
+      <div class="eyebrow">FEEDBACK / BETA</div>
+      <h1>反馈与 Beta 参与</h1>
+      <p>遇到问题、想提功能建议，或希望参与邀请制 Beta，请用下面的表单。反馈会保存到本站的本地数据目录，用于问题定位与版本改进。</p>
+    </div>
+    <div class="prose" style="padding-top:28px">
+      <div style="max-width:760px">
+        <div class="notice warn"><strong>请勿提交敏感健康数据。</strong> 不要附训练截图、病历、身体照片、账号密码、令牌或恢复凭据。需要描述数据问题时，请只写版本、操作步骤和错误提示。</div>
+        <div id="feedback-form-wrap" style="margin-top:22px">
+          <form class="form-card" method="post" action="/feedback" data-feedback-form novalidate>
+            <div class="field">
+              <label for="category">反馈类型 <span aria-hidden="true">*</span></label>
+              <select id="category" name="category" required>
+                <option value="bug">问题报告</option>
+                <option value="feature">功能建议</option>
+                <option value="data">数据与导入导出</option>
+                <option value="account">账号与云服务</option>
+                <option value="other">其他反馈</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">反馈内容 <span aria-hidden="true">*</span></label>
+              <span class="hint" id="message-hint">10–4000 个字符。请写清版本、操作步骤、预期结果与实际结果；不要包含敏感数据。</span>
+              <textarea id="message" name="message" minlength="10" maxlength="4000" required aria-describedby="message-hint"></textarea>
+              <div class="counter" data-counter>0 / 4000</div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="email">联系邮箱（可选）</label>
+                <input id="email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com">
+                <span class="hint">仅在需要回复时使用；不填写也可以提交。</span>
+              </div>
+              <div class="field">
+                <label for="version">FitnessAnalyzer 版本（可选）</label>
+                <input id="version" name="version" maxlength="64" data-release-version placeholder="例如 3.5.0-beta">
+                <span class="hint">可在应用“关于”或下载页查看。</span>
+              </div>
+            </div>
+            <input type="hidden" name="page" value="/feedback">
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">网站</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <label class="check" for="contactAllowed">
+              <input id="contactAllowed" name="contactAllowed" type="checkbox">
+              <span>允许我通过填写的邮箱回复你。此勾选仅用于反馈跟进，不代表订阅营销邮件。</span>
+            </label>
+            <div class="form-foot">
+              <button class="btn primary" type="submit">提交反馈</button>
+              <span class="form-status" data-form-status role="status" aria-live="polite"></span>
+            </div>
+            <p class="hint" style="margin-top:16px">提交即表示你了解：反馈内容与可选邮箱会保存到本站服务器的本地数据目录；服务器会记录不可逆的 IP 哈希用于限流。保存期限与处理流程见 <a class="link-arrow" href="/privacy#feedback">隐私说明</a>。</p>
+          </form>
+        </div>
+        <section class="form-card" data-feedback-success hidden aria-labelledby="feedback-success-title" style="margin-top:22px" tabindex="-1">
+          <h2 id="feedback-success-title" tabindex="-1">反馈已收到</h2>
+          <p style="color:var(--muted);margin-top:10px">感谢你帮助 FitnessAnalyzer 改进。反馈编号：<code data-feedback-id>—</code>。如果提供了可联系邮箱并勾选同意，我们会在需要时跟进。</p>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="/">返回首页</a><a class="btn" href="/download">前往下载页</a></div>
+        </section>
+
+        <h2>提交限制与保存</h2>
+        <ul>
+          <li>每个 IP 每小时最多提交 5 条；请求体上限 16 KB；反馈内容 10–4000 个字符。</li>
+          <li>反馈写入本站数据目录的 JSONL 文件，不进入桌面端健康数据库，也不会自动上传到第三方分析平台。</li>
+          <li>服务器记录不可逆的 IP 哈希与浏览器 User-Agent，用于限流与问题定位；不保存原始 IP 地址。</li>
+          <li>配置 SMTP 时，服务器会向运营邮箱发送通知；SMTP 失败不会丢失已保存的反馈。</li>
+          <li>当前 Beta 仍在上线准备中；正式公开运营前会公布完整的数据处理者信息、联系渠道与保留期限。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+        <p class="footer-note">反馈会保存到本站本地数据目录。请勿提交训练截图、病历或其他敏感健康数据。</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="/download">下载</a>
+        <a href="/guide">安装指南</a>
+        <a href="/changelog">更新记录</a>
+        <a href="/privacy">隐私</a>
+        <a href="/feedback">反馈</a>
+        <a href="/account">账号中心</a>
+        <a href="/en">English</a>
+      </nav>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> FitnessAnalyzer Beta。</p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

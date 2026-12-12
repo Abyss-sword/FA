@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>FA 3.2.1 · 训练日程</title>
+<link rel="stylesheet" href="proto.css">
+<style>
+  .page { padding: 22px 28px 28px; }
+  .week { display:flex; gap:6px; margin: 2px 0 14px; }
+  .day { flex:1; border:1px solid var(--border); border-radius:10px; padding:8px 10px; background:var(--surface); }
+  .day .dow { font-size:11px; color:var(--text-3); }
+  .day .num { font-size:15px; font-weight:700; margin-top:2px; }
+  .day .cnt { font-size:11px; color:var(--text-3); margin-top:3px; }
+  .day.today { border-color: var(--accent); }
+  .day.selected { background: var(--accent-soft); border-color: var(--accent); }
+  .day .cnt b { color: var(--accent); }
+  .rowline { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); margin-bottom:8px; }
+  .rowline.active { border-color: var(--accent); background: var(--accent-soft); }
+  .rowline .date { min-width:86px; font-weight:700; font-size:13px; }
+  .rowline .date span { display:block; font-weight:400; font-size:11px; color:var(--text-3); }
+  .rowline .focus { flex:1; min-width:0; }
+  .rowline .focus b { font-size:13px; }
+  .rowline .focus div { font-size:12px; color:var(--text-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rx { width:100%; border-collapse:collapse; margin-top:10px; }
+  .rx th, .rx td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); font-size:13px; }
+  .rx th { font-size:11px; color:var(--text-3); font-weight:700; }
+  .rx td.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .kv { display:flex; gap:10px; margin: 4px 0 10px; }
+  .kv .box { flex:1; background:var(--surface-2); border-radius:10px; padding:10px 12px; }
+  .kv .k { font-size:11px; color:var(--text-3); }
+  .kv .v { font-size:20px; font-weight:700; margin-top:2px; }
+  .note { font-size:12px; color:var(--text-3); margin-top:8px; }
+</style>
+<script>if (location.search.includes("theme=light")) document.documentElement.dataset.theme="light";</script>
+</head><body>
+<header class="titlebar">
+  <div class="brand"><span class="mark">FA</span><strong>Fitness Analyzer</strong></div>
+  <nav class="menu"><button>文件</button><button>编辑</button><button>视图</button><button>帮助</button></nav>
+  <div class="drag"></div>
+  <div class="win"><button>—</button><button>□</button><button class="close">✕</button></div>
+</header>
+<div class="shell">
+<aside class="rail">
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg><span>今日</span><span class="kbd">1</span></button>
+  <button class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3v6H3zM18 9h3v6h-3zM6 12h12"/><path d="M8 7v10M16 7v10"/></svg><span>训练</span><span class="kbd">2</span></button>
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 8c0-2 1.5-2.5 1.5-4M14 8c0-2 1.5-2.5 1.5-4"/></svg><span>饮食</span><span class="kbd">3</span></button>
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-5 3 3 5-6"/></svg><span>进展</span><span class="kbd">4</span></button>
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.5 6.5l2 2M3 13h3M18.5 8.5l-2 2M21 13h-3"/><path d="M8 21h8M9 17h6a5 5 0 0 0 0-10H9a5 5 0 0 0 0 10Z"/></svg><span>AI 教练</span><span class="kbd">5</span></button>
+  <div class="nav-group">数据管理</div>
+  <button class="nav-item"><span>回收站</span></button>
+  <button class="nav-item"><span>备份与导入</span></button>
+  <div class="spacer"></div>
+  <button class="nav-item"><span>设置</span></button>
+  <div class="foot-note"><span class="dot"></span>本地数据 · 离线可用</div>
+</aside>
+<main class="content">
+<div class="page wide">
+  <div class="page-head">
+    <div class="titles"><div class="eyebrow">训练</div><h1>训练工作空间</h1>
+      <div class="sub">4 个计划 · 本周 2 天已安排 · 12 次历史训练 · 动作库 1,160 个</div></div>
+    <div class="actions"><button class="btn ghost">刷新</button><button class="btn secondary">计划生成器</button><button class="btn primary">＋ 记录训练</button></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+    <div class="segmented"><button class="active">训练日程</button><button>计划库</button><button>历史记录</button><button>动作库</button></div>
+    <div class="faint" style="font-size:12px;margin-left:auto">日程只安排未来训练，不修改计划内容</div>
+  </div>
+  <div class="week">
+    <div class="day"><div class="dow">周一</div><div class="num">30</div><div class="cnt">已完成</div></div>
+    <div class="day"><div class="dow">周二</div><div class="num">01</div><div class="cnt">休息</div></div>
+    <div class="day selected"><div class="dow">周三</div><div class="num">02</div><div class="cnt"><b>1 次安排</b></div></div>
+    <div class="day today"><div class="dow">周四</div><div class="num">03</div><div class="cnt">今天</div></div>
+    <div class="day"><div class="dow">周五</div><div class="num">04</div><div class="cnt">休息</div></div>
+    <div class="day"><div class="dow">周六</div><div class="num">05</div><div class="cnt">1 次安排</div></div>
+    <div class="day"><div class="dow">周日</div><div class="num">06</div><div class="cnt">休息</div></div>
+  </div>
+  <div class="split" style="grid-template-columns: 380px 1fr; gap:16px">
+    <div class="master">
+      <div class="rowline active"><div class="date">12-03 周四<span>今天</span></div><div class="focus"><b>推 · 胸肩三头</b><div>卧推 3×8 · 上斜卧推 3×10</div></div><span class="tag accent">待练</span></div>
+      <div class="rowline"><div class="date">12-05 周六<span>2 天后</span></div><div class="focus"><b>拉 · 背二头</b><div>硬拉 3×6 · 划船 4×8</div></div><span class="tag">待练</span></div>
+      <div class="rowline"><div class="date">11-30 周日<span>已完成</span></div><div class="focus"><b>腿 · 深蹲日</b><div>深蹲 4×6 · 罗马尼亚硬拉 3×8</div></div><span class="tag">完成</span></div>
+      <button class="btn secondary" style="width:100%;justify-content:center;margin-top:4px">查看训练日历</button>
+    </div>
+    <div class="detail">
+      <section class="card">
+        <div class="detail-head"><div><div class="t">12 月 3 日 · 推</div><div class="m">计划：我的训练计划 · 预计 46 分钟 · 9 组</div></div><button class="btn ghost">关闭</button></div>
+        <div class="kv"><div class="box"><div class="k">工作组</div><div class="v">9</div></div><div class="box"><div class="k">主动作</div><div class="v">3</div></div><div class="box"><div class="k">计划训练量</div><div class="v">2,985 kg</div></div></div>
+        <table class="rx"><tr><th>动作</th><th>组 × 次</th><th>重量</th><th>RPE</th></tr>
+          <tr><td>卧推</td><td>3 × 8</td><td class="num">70 kg</td><td class="num">8.0</td></tr>
+          <tr><td>上斜卧推</td><td>3 × 10</td><td class="num">55 kg</td><td class="num">8.0</td></tr>
+          <tr><td>绳索下压</td><td>3 × 12</td><td class="num">25 kg</td><td class="num">9.0</td></tr></table>
+        <div class="note">处方为该日程的实际安排；训练完成后会自动出现在「历史记录」，不会反向修改计划。</div>
+        <div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary">开始这次训练</button><button class="btn secondary">编辑日程</button><button class="btn ghost">删除</button></div>
+      </section>
+    </div>
+  </div>
+</div></main>
+</div>
+</body></html>

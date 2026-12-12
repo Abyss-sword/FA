@@ -1,0 +1,190 @@
+name: fitnessanalyzer-production
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:?Run render-config.mjs first}
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg-root-password
+    entrypoint: ["bash", "/opt/fa/postgres-entrypoint.sh"]
+    command: ["postgres", "-c", "ssl=on", "-c", "ssl_cert_file=/var/lib/postgresql/server.crt", "-c", "ssl_key_file=/var/lib/postgresql/server.key", "-c", "password_encryption=scram-sha-256"]
+    secrets: [pg-root-password, cloud-db-password, keycloak-db-password, postgres-cert, postgres-key]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-entrypoint.sh:/opt/fa/postgres-entrypoint.sh:ro
+      - ./init-db.sh:/docker-entrypoint-initdb.d/10-fa.sh:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  keycloak:
+    image: ${KEYCLOAK_IMAGE:?Run render-config.mjs first}
+    command: ["start", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak?sslmode=verify-full&sslrootcert=/run/secrets/internal-ca
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:?Required from the protected generated environment}
+      KC_HOSTNAME: https://${AUTH_HOST:?Required}
+      KC_HOSTNAME_STRICT: "true"
+      KC_HTTP_ENABLED: "false"
+      KC_HTTPS_CERTIFICATE_FILE: /run/secrets/keycloak-cert
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /run/secrets/keycloak-key
+      KC_PROXY_HEADERS: xforwarded
+      KC_PROXY_TRUSTED_ADDRESSES: 172.30.34.2
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:?Required}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?Required}
+      JAVA_OPTS_APPEND: -Djavax.net.ssl.trustStore=/run/secrets/internal-truststore -Djavax.net.ssl.trustStorePassword=changeit
+    secrets: [keycloak-cert, keycloak-key, internal-ca, internal-truststore]
+    volumes: ["./generated/realm.json:/opt/keycloak/data/import/realm.json:ro"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks: [backend, egress]
+    restart: unless-stopped
+  cloud:
+    build:
+      context: ../..
+      dockerfile: deploy/production/Dockerfile.cloud
+      args:
+        MAVEN_IMAGE: ${MAVEN_IMAGE:?Required}
+        JAVA_IMAGE: ${JAVA_IMAGE:?Required}
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      FA_CLOUD_PORT: "8081"
+      FA_CLOUD_DB_URL: jdbc:postgresql://postgres:5432/fitnessanalyzer?sslmode=verify-full&sslrootcert=/run/secrets/internal-ca
+      FA_CLOUD_DB_USER: fitnessanalyzer
+      FA_OIDC_ISSUER_URI: https://${AUTH_HOST}/realms/fitnessanalyzer
+      FA_OIDC_JWK_SET_URI: https://keycloak:8443/realms/fitnessanalyzer/protocol/openid-connect/certs
+      FA_DEVICE_ADMIN_BASE_URL: https://keycloak:8443
+      FA_TLS_CERT: /run/secrets/cloud-cert
+      FA_TLS_KEY: /run/secrets/cloud-key
+      JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/run/secrets/internal-truststore -Djavax.net.ssl.trustStorePassword=changeit
+    secrets:
+      - source: cloud-db-password
+        target: FA_CLOUD_DB_PASSWORD
+      - source: device-admin-secret
+        target: FA_DEVICE_ADMIN_CLIENT_SECRET
+      - cloud-cert
+      - cloud-key
+      - internal-ca
+      - internal-truststore
+    networks: [backend]
+    depends_on:
+      postgres: {condition: service_healthy}
+      keycloak: {condition: service_started}
+    restart: unless-stopped
+  website:
+    build:
+      context: ../..
+      dockerfile: deploy/production/Dockerfile.website
+      args: {NODE_IMAGE: "${NODE_IMAGE:?Required}"}
+    environment:
+      FA_WEB_MODE: production
+      FA_WEB_BIND: 0.0.0.0
+      FA_WEB_PORT: "8090"
+      FA_WEB_OIDC_ISSUER: https://${AUTH_HOST}/realms/fitnessanalyzer
+      FA_WEB_OIDC_CLIENT_SECRET_FILE: /run/secrets/web-client-secret
+      FA_WEB_REDIRECT_URI: https://${SITE_HOST}/auth/callback
+      FA_WEB_POST_LOGOUT_REDIRECT_URI: https://${SITE_HOST}/
+      FA_WEB_CLOUD_API_BASE: https://cloud:8081
+      FA_WEB_COOKIE_SECURE: "true"
+      # The edge is the only reachable front door; trust its single-hop
+      # X-Forwarded-For/X-Forwarded-Proto so rate limits are per client, not per edge.
+      FA_WEB_TRUST_PROXY: "1"
+      FA_WEB_TLS_CERT_FILE: /run/secrets/website-cert
+      FA_WEB_TLS_KEY_FILE: /run/secrets/website-key
+      FA_WEB_DATA_DIR: /data
+      FA_WEB_MAX_SESSIONS: "500"
+      FA_WEB_SESSION_TTL_SECONDS: "28800"
+      FA_WEB_SESSION_IDLE_SECONDS: "1800"
+      FA_WEB_FEEDBACK_ENABLED: "1"
+      FA_WEB_FEEDBACK_PER_HOUR: "5"
+      FA_WEB_SMTP_HOST: ${FA_SMTP_HOST:?Required}
+      FA_WEB_SMTP_PORT: "587"
+      FA_WEB_SMTP_USER: ${FA_SMTP_USER:?Required}
+      FA_WEB_SMTP_PASSWORD_FILE: /run/secrets/smtp-password
+      FA_WEB_SMTP_FROM: ${FA_SMTP_FROM:?Required}
+      FA_WEB_SMTP_TO: ${FA_FEEDBACK_TO:?Required}
+      FITNESSANALYZER_RELEASES_DIR: /srv/releases
+      FITNESSANALYZER_MOBILE_DIR: /app/src/resources/mobile
+      NODE_EXTRA_CA_CERTS: /run/secrets/internal-ca
+    secrets: [web-client-secret, website-cert, website-key, internal-ca, smtp-password]
+    volumes:
+      - webdata:/data
+      - "${FA_RELEASES_DIR:?Required}:/srv/releases:ro"
+    networks: [backend]
+    depends_on: [cloud]
+    restart: unless-stopped
+  edge:
+    image: ${NGINX_IMAGE:?Required}
+    ports: ["127.0.0.1:8443:443"]
+    environment: {SITE_HOST: "${SITE_HOST}", AUTH_HOST: "${AUTH_HOST}", API_HOST: "${API_HOST}"}
+    volumes: ["./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro"]
+    secrets: [edge-cert, edge-key, internal-ca]
+    networks:
+      backend: {ipv4_address: 172.30.34.2, aliases: ["${AUTH_HOST}", "${SITE_HOST}", "${API_HOST}"]}
+      egress: {}
+    depends_on: [website, keycloak, cloud]
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+  backup:
+    build:
+      context: .
+      dockerfile: Dockerfile.backup
+      args: {POSTGRES_IMAGE: "${POSTGRES_IMAGE:?Required}"}
+    environment: {PGHOST: postgres, PGUSER: postgres, PGSSLMODE: verify-full, PGSSLROOTCERT: /run/secrets/internal-ca}
+    secrets: [pg-root-password, backup-passphrase, internal-ca]
+    volumes: ["${FA_BACKUP_DIR:?Required}:/backups", "./backup.sh:/opt/fa/backup.sh:ro", "./restore.sh:/opt/fa/restore.sh:ro"]
+    entrypoint: ["bash", "/opt/fa/backup.sh"]
+    networks: [backend]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+  monitor:
+    image: ${NODE_IMAGE:?Required}
+    command: ["node", "/opt/fa/monitor.mjs"]
+    environment: {NODE_EXTRA_CA_CERTS: /run/secrets/internal-ca}
+    secrets: [internal-ca]
+    volumes: ["./monitor.mjs:/opt/fa/monitor.mjs:ro"]
+    networks: [backend]
+    depends_on: [cloud, website, keycloak]
+    healthcheck:
+      test: ["CMD", "node", "-e", "const f=require('fs'); const h=JSON.parse(f.readFileSync('/tmp/fa-health.json')); process.exit(h.event==='health_ok' && Date.now()-Date.parse(h.time)<90000?0:1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+networks:
+  backend: {internal: true, ipam: {config: [{subnet: 172.30.34.0/24}]}}
+  egress: {}
+volumes:
+  pgdata: {}
+  webdata: {}
+secrets:
+  pg-root-password: {file: "${FA_SECRETS_DIR}/pg-root-password"}
+  cloud-db-password: {file: "${FA_SECRETS_DIR}/cloud-db-password"}
+  keycloak-db-password: {file: "${FA_SECRETS_DIR}/keycloak-db-password"}
+  device-admin-secret: {file: "${FA_SECRETS_DIR}/device-admin-secret"}
+  web-client-secret: {file: "${FA_SECRETS_DIR}/web-client-secret"}
+  backup-passphrase: {file: "${FA_SECRETS_DIR}/backup-passphrase"}
+  smtp-password: {file: "${FA_SECRETS_DIR}/smtp-password"}
+  internal-ca: {file: "${FA_SECRETS_DIR}/internal-ca.pem"}
+  internal-truststore: {file: "${FA_SECRETS_DIR}/internal-truststore.p12"}
+  postgres-cert: {file: "${FA_SECRETS_DIR}/postgres.crt"}
+  postgres-key: {file: "${FA_SECRETS_DIR}/postgres.key"}
+  keycloak-cert: {file: "${FA_SECRETS_DIR}/keycloak.crt"}
+  keycloak-key: {file: "${FA_SECRETS_DIR}/keycloak.key"}
+  cloud-cert: {file: "${FA_SECRETS_DIR}/cloud.crt"}
+  cloud-key: {file: "${FA_SECRETS_DIR}/cloud.key"}
+  website-cert: {file: "${FA_SECRETS_DIR}/website.crt"}
+  website-key: {file: "${FA_SECRETS_DIR}/website.key"}
+  edge-cert: {file: "${FA_SECRETS_DIR}/edge.crt"}
+  edge-key: {file: "${FA_SECRETS_DIR}/edge.key"}

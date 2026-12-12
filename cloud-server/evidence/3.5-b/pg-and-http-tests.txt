@@ -1,0 +1,22 @@
+# 3.5-B Lite 鏈嶅姟绔?路 鐪熷疄 PostgreSQL 16.8 + 鐪熷疄 HTTP 瀹夊叏閾鹃泦鎴?
+# 鏁版嵁搴? jdbc:postgresql://127.0.0.1:55432/fitnessanalyzer锛圴6 宸插簲鐢級
+# 鍛戒护: $env:FA_CLOUD_IT='1'; mvn -B -s D:\Java\_m2settings.xml test -Dtest=SyncFlowDatabaseTest,SyncApiIntegrationTest -DfailIfNoTests=false
+# 宸ヤ綔鐩綍: cloud-server锛堝垎鏀?feat/b-sync-server锛?
+# 鎵ц鏃堕棿: 2026-12-07 08:52 +08:00
+# 璇存槑: SyncApiIntegrationTest 浣跨敤娴嬭瘯鑷 RS256 JWT锛堥潪鐪熷疄 Keycloak锛夛紱瀹夊叏杩囨护閾俱€丏eviceSessionInterceptor銆丱WNER 鎺堟潈涓?V6 鏁版嵁搴撳潎涓虹湡瀹炵粍浠躲€?
+
+[INFO] Building FitnessAnalyzer Cloud Server 0.1.0
+[INFO] Running com.fitnessanalyzer.cloud.integration.SyncApiIntegrationTest
+2026-12-07T08:52:30.810+08:00 INFO  [main] o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.098s)
+2026-12-07T08:52:30.985+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Current version of schema "public": 6
+2026-12-07T08:52:30.989+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.83 s -- in com.fitnessanalyzer.cloud.integration.SyncApiIntegrationTest
+[INFO] Running com.fitnessanalyzer.cloud.service.SyncFlowDatabaseTest
+2026-12-07T08:52:37.745+08:00 INFO  [main] o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.014s)
+2026-12-07T08:52:37.972+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Current version of schema "public": 6
+2026-12-07T08:52:37.973+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.783 s -- in com.fitnessanalyzer.cloud.service.SyncFlowDatabaseTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  29.491 s
+[INFO] Finished at: 2026-12-07T08:52:39+08:00

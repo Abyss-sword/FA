@@ -1,0 +1,11 @@
+﻿=== 3.5-A cloud backup unit + MVC slice tests ===
+time=2026-12-07T06:38:55+08:00
+command=mvn -f cloud-server/pom.xml test   (default full run; backup subset listed)
+env: FA_CLOUD_IT unset; local Keycloak not required for these classes
+source=cloud-server/target/surefire-reports/*.txt (actual Surefire reports)
+
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.243 s -- in com.fitnessanalyzer.cloud.backup.BackupObjectStoreTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.324 s -- in com.fitnessanalyzer.cloud.backup.BackupManifestValidatorTest
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.518 s -- in com.fitnessanalyzer.cloud.web.BackupControllerSliceTest
+
+Covered: object key layout/path traversal rejection/atomic write/oversize reject/orphan scan; FABK-1 transport-chunk validation (chunkCount=ceil(ciphertextBytes/chunkSize), scope whitelist, ranges, SHA-256 normalization, 64KB manifest cap); 17 MVC contract cases (201/200/204, camelCase JSON, raw octet-stream PUT, chunk/full download headers, request size limit, 400/403/404/409 error codes).

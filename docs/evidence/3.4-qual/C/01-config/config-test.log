@@ -1,0 +1,12 @@
+# command: C:\Program Files\nodejs\node.exe test/config.test.mjs
+# exit: 0
+✔ production realm has no password grant, implicit flow, insecure SMTP or HTTP redirects (1.5975ms)
+✔ production edge binds loopback and blocks administration; deployment has persistent data and backups (1.1704ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6.3875

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FitnessAnalyzer 版本更新记录：3.5-A 加密云备份与跨设备恢复、3.4 统一账号、3.3 自适应智能、3.2 设计与安装改进。">
+<meta name="color-scheme" content="dark light">
+<title>版本更新记录 — FitnessAnalyzer</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap site-nav">
+    <a class="brand" href="/" aria-label="FitnessAnalyzer 首页"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+    <nav aria-label="主导航">
+      <div class="nav-links" id="nav-links">
+        <a href="/#product">产品能力</a>
+        <a href="/download">下载</a>
+        <a href="/guide">安装指南</a>
+        <a href="/changelog" aria-current="page">更新记录</a>
+        <a href="/privacy">隐私</a>
+        <a href="/feedback">反馈</a>
+        <a href="/account">账号中心</a>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切换明暗主题" aria-pressed="false">☼</button>
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <a class="btn" href="/login" data-auth="guest">登录</a>
+      <a class="btn primary" href="/register" data-auth="guest">受邀创建账号</a>
+      <a class="btn primary" href="/account" data-auth="user" hidden>我的账号</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span>更新记录</span></nav>
+      <div class="eyebrow">CHANGELOG / BETA</div>
+      <h1>版本更新记录</h1>
+      <p>这里记录已经进入代码库的能力与状态。标为“开发中”或“受控 Beta”的能力不构成本次安装包的可交付承诺；可下载制品以 <a class="link-arrow" href="/download">下载页</a> 为准。</p>
+    </div>
+    <div class="prose">
+      <div class="prose-grid">
+        <nav class="toc" aria-label="版本目录">
+          <a href="#v350">3.5.0 Beta</a>
+          <a href="#v340">3.4.0-dev</a>
+          <a href="#v330">3.3.0</a>
+          <a href="#v323">3.2.3</a>
+          <a href="#v321">3.2.1</a>
+        </nav>
+        <div>
+          <h2 id="v350">3.5.0 Beta <span class="pill" style="vertical-align:middle">受控 Beta / 开发中</span></h2>
+          <p><strong>日期：</strong>2026-12-07（3.5-A 候选构建）。3.5 线的安装包与云功能仍处于邀请制 Beta；未在下载页出现的版本，不应被视为已发布。</p>
+          <h3>已通过验收</h3>
+          <ul>
+            <li><strong>3.5-A 加密云备份与跨设备恢复：</strong>工作区主密钥与独立恢复凭据；客户端 AES-256-GCM 分块加密；服务端只保存密文与必要元数据；恢复默认创建新工作区，覆盖需确认与预备份。</li>
+            <li><strong>备份范围控制：</strong>训练 / 饮食 / 身体 / 目标 / 专业决策为基础范围；照片、AI 聊天、Agent 记忆为逐项显式授权；令牌、API Key、DPAPI 凭据、日志、缓存、旧备份与身份库禁止上传。</li>
+            <li><strong>账号中心：</strong>登录、工作区绑定、设备登记与撤销、账号资料导出与注销入口。</li>
+            <li><strong>官网：</strong>真实下载目录校验、安装与使用指南、隐私说明、反馈入口；无制品时明确显示“当前构建未配置制品”。</li>
+          </ul>
+          <h3>开发中 / 默认关闭</h3>
+          <ul>
+            <li><strong>3.5-B Lite 同步：</strong>契约已冻结（日程发布、离线会话、push/pull/ack、冲突双方保留），服务端与桌面/PWA 实现仍在开发线；<code>FA_SYNC_ENABLED</code> 默认关闭。本页不承诺实时同步、多人协作或移动原生 App。</li>
+            <li><strong>生产安全门禁：</strong>云备份与同步在生产环境的安全门禁通过前默认关闭；不采购对象存储、不接生产 SMTP 时不得对真实用户开启。</li>
+            <li><strong>移动端 PWA：</strong>静态托管接口已就绪，PWA 云模式与同步仍在开发中，未作为正式下载项。</li>
+          </ul>
+
+          <h2 id="v340">3.4.0-dev <span class="pill" style="vertical-align:middle">开发线</span></h2>
+          <p><strong>日期：</strong>2026-12-06。</p>
+          <ul>
+            <li>统一账号：Keycloak OIDC Authorization Code + PKCE，网站 BFF 使用 HttpOnly 会话 Cookie，令牌只保存在服务端内存。</li>
+            <li>Cloud Server 工作区与设备会话：账号资料、工作区绑定、设备登记 / 列表 / 撤销。</li>
+            <li>官网账号中心与本地安全联调：注册、邮箱验证、登录、资料、工作区、设备、退出。</li>
+            <li>生产化编排初稿（compose / nginx / 备份恢复 / 监控）；未在真实 Docker 环境完成部署验证。</li>
+          </ul>
+
+          <h2 id="v330">3.3.0 <span class="pill" style="vertical-align:middle">已验收</span></h2>
+          <p><strong>日期：</strong>2026-12-05。</p>
+          <ul>
+            <li>自适应智能硬化：目标状态、决策依据、提案安全校验、结果闭环与自适应 UI。</li>
+            <li>数据安全与结果口径：数据快照、记录 UUID、执行证据、时间窗口与样本口径。</li>
+            <li>安装与启动修复：严格模式验证、真实库副本回归；全量测试通过。</li>
+          </ul>
+
+          <h2 id="v323">3.2.3 <span class="pill" style="vertical-align:middle">已验收</span></h2>
+          <p><strong>日期：</strong>2026-12-03。</p>
+          <ul>
+            <li>组状态、统计口径、分类型充分度、导出一致性、AI 模式文案与连续动效终态修复。</li>
+            <li>per-user MSI 安装 / 升级 / 启动 / 卸载验收；全量 788 项测试通过。</li>
+            <li>官网与内容设计系统审查；发布说明与 SHA-256 制品清单。</li>
+          </ul>
+
+          <h2 id="v321">3.2.1 <span class="pill" style="vertical-align:middle">已验收</span></h2>
+          <p><strong>日期：</strong>2026-12-03。</p>
+          <ul>
+            <li>精细化设计、内容设计系统与 Motion Design System。</li>
+            <li>per-user MSI 与便携版构建；安装到指定目录后启动、卸载通过。</li>
+            <li>全量 776 项测试通过。</li>
+          </ul>
+
+          <div class="callout">
+            <p><strong>如何确认当前可下载版本？</strong> 打开 <a class="link-arrow" href="/download">下载页</a>。只列出服务器实际找到并通过 SHA-256 复算的制品；没有制品时会明确显示，不会出现占位下载链接。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+        <p class="footer-note">本地优先的健身训练分析工具。更新记录区分已验收能力与开发中能力；未发布功能不写入已交付范围。</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="/download">下载</a>
+        <a href="/guide">安装指南</a>
+        <a href="/changelog">更新记录</a>
+        <a href="/privacy">隐私</a>
+        <a href="/feedback">反馈</a>
+        <a href="/account">账号中心</a>
+        <a href="/en">English</a>
+      </nav>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> FitnessAnalyzer Beta。具体可下载版本以 <a href="/download">下载页</a> 的实际制品为准。</p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

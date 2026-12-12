@@ -1,0 +1,37 @@
+﻿{
+    "schemaVersion":  1,
+    "product":  "FitnessAnalyzer",
+    "version":  "3.1",
+    "releaseDir":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.1-rc1",
+    "gitSha":  "f25775fb147392cabb99b2d0cc4c53eedadc355b",
+    "gitBranch":  "master",
+    "sourceDirty":  false,
+    "sourceDirtyNote":  "",
+    "metadataNote":  "Metadata generated from the recorded source commit after the artifacts were built; artifacts were not rebuilt.",
+    "buildTime":  "2026-12-02T23:53:34.4560000+08:00",
+    "assembledAt":  "2026-12-02T23:53:45.0477208+08:00",
+    "javaVersion":  "java version 22.0.2",
+    "os":  "Microsoft Windows NT 10.0.26100.0",
+    "artifacts":  [
+                      {
+                          "name":  "FitnessAnalyzer-3.1.0-portable-win-x64.zip",
+                          "size":  83351299,
+                          "sha256":  "3ba0df428ee2d225b482dfb5a3229524968424e01a7d10fd018b88037b961ac0"
+                      },
+                      {
+                          "name":  "FitnessAnalyzer-3.1.jar",
+                          "size":  17860625,
+                          "sha256":  "ba012dc5919b637f42639d67ffc9644488fe4e2cba8bc3f7bc0991854ee201b6"
+                      },
+                      {
+                          "name":  "FitnessAnalyzer-3.1.msi",
+                          "size":  83234816,
+                          "sha256":  "a75aad754e8d26da3d172d8a90de7a2e956fdc2704f43c9ceafd18946ffd2780"
+                      },
+                      {
+                          "name":  "RELEASE_NOTES.txt",
+                          "size":  1022,
+                          "sha256":  "76d29e40e4504fbd163e8c94211d56b58136071ae13b0698545fe4eec698eb38"
+                      }
+                  ]
+}

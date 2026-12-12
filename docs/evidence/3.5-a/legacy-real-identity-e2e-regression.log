@@ -1,0 +1,175 @@
+[E2E] env | issuer=http://127.0.0.1:8180/realms/fitnessanalyzer browserDriver=external-chrome-edge-cdp userA=fa.t***@fitnessanalyzer.example userB=fa.t***@fitnessanalyzer.example
+[E2E] discovery | issuer=http://127.0.0.1:8180/realms/fitnessanalyzer authorizationHost=127.0.0.1:8180 jwksKeys=1
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=45244 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=45244 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074122-account-a\keycloak-login-page.png durationMs=6424
+[E2E] browser-A | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=45244 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=45244 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074122-account-a\keycloak-login-page.png durationMs=6424
+[E2E] signin-A | state=AUTHENTICATED accountKeyDerived=true emailVerified=true audContainsCloud=true azpMatch=true hasRefresh=true user=fa.t***@fitnessanalyzer.example
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=40132 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=40132 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074128-account-b\keycloak-login-page.png durationMs=4129
+[E2E] browser-B | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=40132 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=40132 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074128-account-b\keycloak-login-page.png durationMs=4129
+[E2E] signin-B | state=AUTHENTICATED separateAccount=true accountKeyDiffers=true user=fa.t***@fitnessanalyzer.example
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=29692 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=29692 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074133-device-session-a1\keycloak-login-page.png durationMs=4090
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=32684 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=32684 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074138-device-session-a2\keycloak-login-page.png durationMs=3043
+[E2E] device-setup | account=fa.t***@fitnessanalyzer.example workspace=f4c3fa08-50c7-4e78-bdee-a81932edadd6 device1=875fc633-1d63-4c04-898b-5ba8b1b97870 device2=e4710c81-2cf2-458a-a46b-b5d42ad25ea9 distinctSessions=true
+[E2E] device-two-sessions | A1.get=200 A2.get=200 A1.workspace=200 A2.entitlements=200 deviceCount=2
+[E2E] device-revoke | A1.revoke=204 A1.api=403 A1.refresh=400/invalid_grant A2.api=200 A2.refresh=200 A1.state=REVOKED A2.state=ACTIVE repeatRevoke=204
+[E2E] device-concurrency | threads=2 revoke5=204x5 refresh5=200x5 after.A1=403 after.A2=200 after.A1.refresh=400
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit14818533795262232389\root\workspaces\ws-30f6b96f-b9fc-4fb1-9410-07a2b5f984bd
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit14818533795262232389\root\workspaces\ws-30f6b96f-b9fc-4fb1-9410-07a2b5f984bd
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit14818533795262232389\root\workspaces\ws-18b6873e-8197-48c3-85d2-93c52d19d337
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit14818533795262232389\root\workspaces\ws-30f6b96f-b9fc-4fb1-9410-07a2b5f984bd
+[E2E] offline-state | revokedRefresh=EXPIRED/tokensDeleted=true idpUnreachable=OFFLINE_SESSION/refreshKept=true cloudApi=NETWORK_ERROR localTraining/photo/memory/proposal/draft=readable
+æ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit3086039360027614770\client-a\workspaces\ws-e2e-72d5face-c63c-44ff-8255-5b3d6d1faaa4
+[E2E] workspace registered: 29e692a8-6640-46b4-9330-380475c29e87
+[E2E] device A registered: 77a41d6c-64db-470e-92f7-7216485aa31d
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=32284 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=32284 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074153-ownership-account-a\keycloak-login-page.png durationMs=3578
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=44540 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=44540 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074157-ownership-account-b\keycloak-login-page.png durationMs=3440
+[E2E] ownership-setup | accountA=fa.t***@fitnessanalyzer.example accountB=fa.t***@fitnessanalyzer.example workspaceA=69fcef8a-e373-45c2-8285-4be62a29a6b8 workspaceB=cece77f1-9dfe-40df-8e44-952e5eed944b separateWorkspaces=true
+[E2E] ownership-binding | A.workspaces=104 B.workspaces=36 sameWorkspace=false A.getOwnWorkspace=200 A.role=OWNER
+[E2E] cross-account | B.getWorkspaceA=403 B.getDevicesA=403 B.getEntitlementsA=403 B.unbindA=403 B.steal=A409 A.after=200 A.refresh=200 ownershipUnchanged=true
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit13245788550380119962\root\workspaces\ws-7fcf50ab-b01c-4894-bc03-8554c22ee87c
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit13245788550380119962\root\workspaces\ws-7fcf50ab-b01c-4894-bc03-8554c22ee87c
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit13245788550380119962\root\workspaces\ws-7dd53064-0e4e-4b88-a41b-4b4600c10985
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit13245788550380119962\root\workspaces\ws-7fcf50ab-b01c-4894-bc03-8554c22ee87c
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=2920 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=2920 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074212-ownership-local-a\keycloak-login-page.png durationMs=2975
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=41448 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=41448 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074215-ownership-local-b\keycloak-login-page.png durationMs=3045
+[E2E] local-ownership | A.login=ok A.explicitBind=ok A.signOutKeepsBinding=true B.login=ok B.implicitTransfer=false B.bindConflict=WORKSPACE_BOUND_TO_OTHER B.explicitTransfer=OWNER_AUTHORIZATION_REQUIRED
+[E2E] env | issuer=http://127.0.0.1:8180/realms/fitnessanalyzer cloud=http://127.0.0.1:8081 mailhog=http://127.0.0.1:8025
+[E2E] discovery | issuer/authorization/token/jwks/revocation/endSession å‡æ¥è‡ª http://127.0.0.1:8180/realms/fitnessanalyzerï¼›jwks keys=1
+[E2E] register+verify | issuerMatch=true audContainsCloud=true azpMatch=true emailVerified=true mailhogMessages=1 accountKeyDerived=true
+[E2E] password-reset | mailhogResetMail=true oldPasswordStatus=400 newPasswordStatus=200
+[E2E] sign-in+account | state=AUTHENTICATED accountStatus=ACTIVE accountsMeStatus=200 patchStatus=200 accountKeyMatchesRegistration=true
+[E2E] refresh-rotation | accessTokenChanged=true refreshTokenRotated=true forcedRefreshChanged=true state=AUTHENTICATED apiStatus=200
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit17467642659681104031\root\workspaces\ws-3b1f81fd-9eb8-47e2-a8d5-8f6edc8e5318
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit17467642659681104031\root\workspaces\ws-3b1f81fd-9eb8-47e2-a8d5-8f6edc8e5318
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit17467642659681104031\root\workspaces\ws-44dd0f7c-af0c-4683-bf17-99805bedf0ab
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit17467642659681104031\root\workspaces\ws-3b1f81fd-9eb8-47e2-a8d5-8f6edc8e5318
+[E2E] offline-local | trainingReadable=true photoReadable=true draftReadable=true dbPathUnderWorkspace=true
+[E2E] offline-recovery | stateBeforeIn=OFFLINE_SESSION/SERVICE_UNAVAILABLE stateAfterRecovery=AUTHENTICATED apiAfterRecovery=200
+[E2E] account-switch | accountKeyDistinct=true leaseAccountKeyIsolated=true switchAtoBAccountIdentitiesDistinct=true switchBackA=true
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit9585696665745735707\root\workspaces\ws-dcf979ed-d43b-47ae-aaa8-2baa95d674e4
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit9585696665745735707\root\workspaces\ws-dcf979ed-d43b-47ae-aaa8-2baa95d674e4
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit9585696665745735707\root\workspaces\ws-0e53a513-6188-4991-8303-0771bb0a7fb8
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit9585696665745735707\root\workspaces\ws-dcf979ed-d43b-47ae-aaa8-2baa95d674e4
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit9585696665745735707\root\workspaces\ws-dcf979ed-d43b-47ae-aaa8-2baa95d674e4
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit9585696665745735707\root\workspaces\ws-0e53a513-6188-4991-8303-0771bb0a7fb8
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=36172 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=36172 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\FitnessAnalyzer\test\e2e\evidence\browser\20261207-074234-session-state\keycloak-login-page.png durationMs=3114
+[E2E] session-expired | refreshRejected=invalid_grant state=EXPIRED refreshTokenDeleted=true acquire=NOT_AUTHENTICATED maskedUser=fa.t***@fitnessanalyzer.example
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-4ada7c42-fbdd-46a1-8bc4-116c74b95ec8
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-4ada7c42-fbdd-46a1-8bc4-116c74b95ec8
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-4ada7c42-fbdd-46a1-8bc4-116c74b95ec8
+[E2E] session-offline | idpUnreachable=OFFLINE_SESSION refreshKept=true cloudApi=NETWORK_ERROR localTraining/photo/memory/proposal/draft=readable
+
+Test run finished after 80929 ms
+[         9 containers found      ]
+[         0 containers skipped    ]
+[         9 containers started    ]
+[         1 containers aborted    ]
+[         8 containers successful ]
+[         0 containers failed     ]
+[        28 tests found           ]
+[         0 tests skipped         ]
+[        26 tests started         ]
+[         0 tests aborted         ]
+[        19 tests successful      ]
+[         7 tests failed          ]
+
+
+Failures (7):
+  JUnit Jupiter:RealCloudBackupE2ETest:realCloudBackupEncryptUploadAndRestoreOnSecondClient()
+    MethodSource [className = 'e2e.RealCloudBackupE2ETest', methodName = 'realCloudBackupEncryptUploadAndRestoreOnSecondClient', methodParameterTypes = '']
+    => java.sql.SQLException: No suitable driver found for jdbc:postgresql://127.0.0.1:55432/fitnessanalyzer?sslmode=disable
+       java.sql/java.sql.DriverManager.getConnection(DriverManager.java:707)
+       java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+       e2e.RealCloudBackupE2ETest.grantBackupEntitlement(RealCloudBackupE2ETest.java:340)
+       e2e.RealCloudBackupE2ETest.realCloudBackupEncryptUploadAndRestoreOnSecondClient(RealCloudBackupE2ETest.java:113)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealAccountLifecycleE2ETest:exportLogoutAllAndDeletionKeepLocalData()
+    MethodSource [className = 'e2e.RealAccountLifecycleE2ETest', methodName = 'exportLogoutAllAndDeletionKeepLocalData', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: A disposable lifecycle test user is required ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+       org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+       e2e.RealAccountLifecycleE2ETest.exportLogoutAllAndDeletionKeepLocalData(RealAccountLifecycleE2ETest.java:29)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealIdentityE2ETest:ç»‘å®šå·¥ä½œåŒºï¼š201/å¹‚ç­‰ 200/GET å¯è¯»ï¼ŒschemaVersion=20
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'workspaceRegistrationIsIdempotentAndReadable', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <200> but was: <403>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+       e2e.RealIdentityE2ETest.workspaceRegistrationIsIdempotentAndReadable(RealIdentityE2ETest.java:192)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealIdentityE2ETest:è®¾å¤‡ç™»è®°/åˆ—è¡¨/æ’¤é”€ï¼š201/200 ACTIVEâ†’REVOKED
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'deviceRegisterListRevoke', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <201> but was: <400>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+       e2e.RealIdentityE2ETest.deviceRegisterListRevoke(RealIdentityE2ETest.java:208)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealIdentityE2ETest:ä¸¤è´¦å·è¶Šæƒï¼šB è¯»å–/åˆ é™¤/ç™»è®° A çš„å·¥ä½œåŒºã€è®¾å¤‡ã€æƒç›Šå‡éž 200ï¼›B æ³¨å†ŒåŒ clientWorkspaceId=409ï¼›å®¡è®¡è®°å½•è¶Šæƒ
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'secondAccountCannotAccessFirstAccountResources', methodParameterTypes = '']
+    => java.lang.IllegalArgumentException: è·¯å¾„å‚æ•°ä¸èƒ½ä¸ºç©º
+       application.cloud.api.CloudApiClient.pathSegment(CloudApiClient.java:891)
+       application.cloud.api.CloudApiClient.revokeDevice(CloudApiClient.java:261)
+       e2e.RealIdentityE2ETest.secondAccountCannotAccessFirstAccountResources(RealIdentityE2ETest.java:308)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealIdentityE2ETest:è´¦å·åˆ‡æ¢ + æœ¬åœ°åŒå·¥ä½œåŒºï¼šA/B è®­ç»ƒ/ç…§ç‰‡/Agent è®°å¿†/ææ¡ˆ/è‰ç¨¿éš”ç¦»ï¼Œäº‘ç»‘å®šå½’å±žæ­£ç¡®ã€ä»¤ç‰Œä¸ä¸²
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'accountSwitchKeepsLocalWorkspacesIsolated', methodParameterTypes = 'java.nio.file.Path']
+    => org.opentest4j.AssertionFailedError: expected: <200> but was: <403>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+       e2e.RealIdentityE2ETest.accountSwitchKeepsLocalWorkspacesIsolated(RealIdentityE2ETest.java:481)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealIdentityE2ETest:owner è§£ç»‘â†’404â†’é‡ç»‘ï¼›Keycloak revocation+end-sessionâ†’æœ¬åœ°ä»¤ç‰Œåˆ é™¤â†’CloudApiClient 401/EXPIRED
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'ownerUnbindLogoutRevocationAndExpiredState', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <204> but was: <403>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+       e2e.RealIdentityE2ETest.ownerUnbindLogoutRevocationAndExpiredState(RealIdentityE2ETest.java:388)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+E2E_RESULT testsFound=28 started=26 succeeded=19 failed=7 skipped=0
+E2E_EXIT totalFailures=7 exitCode=1
+--- STDERR TAIL ---
+2026-12-07 07:42:41.035 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv13 v13-adaptive-loop-and-record-uuid£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v13-20261207-074240-943.db£©
+2026-12-07 07:42:41.130 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv14 v14-dataset-rehydrate£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v14-20261207-074241-038.db£©
+2026-12-07 07:42:41.295 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv15 v15-adaptive-hardening£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v15-20261207-074241-136.db£©
+2026-12-07 07:42:41.411 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv16 v16-adaptive-outcome-scope£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v16-20261207-074241-298.db£©
+2026-12-07 07:42:41.508 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv17 v17-outcome-intervention-split£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v17-20261207-074241-416.db£©
+2026-12-07 07:42:41.604 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv18 v18-outcome-execution-times£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v18-20261207-074241-511.db£©
+2026-12-07 07:42:41.710 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv19 v19-stable-execution-link£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v19-20261207-074241-608.db£©
+2026-12-07 07:42:41.847 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv20 v20-workout-source-date£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v20-20261207-074241-717.db£©
+2026-12-07 07:42:41.875 [INFO] Êý¾Ý¿â½á¹¹Ç¨ÒÆÍê³É£ºv7 -> v20£ºv8 v8-domain£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v8-20261207-074240-317.db£©£¬v9 v9-exercise£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v9-20261207-074240-372.db£©£¬v10 v10-progress-photo£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v10-20261207-074240-654.db£©£¬v11 v11-agent-memory£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v11-20261207-074240-742.db£©£¬v12 v12-sync-receipt£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v12-20261207-074240-838.db£©£¬v13 v13-adaptive-loop-and-record-uuid£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v13-20261207-074240-943.db£©£¬v14 v14-dataset-rehydrate£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v14-20261207-074241-038.db£©£¬v15 v15-adaptive-hardening£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v15-20261207-074241-136.db£©£¬v16 v16-adaptive-outcome-scope£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v16-20261207-074241-298.db£©£¬v17 v17-outcome-intervention-split£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v17-20261207-074241-416.db£©£¬v18 v18-outcome-execution-times£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v18-20261207-074241-511.db£©£¬v19 v19-stable-execution-link£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v19-20261207-074241-608.db£©£¬v20 v20-workout-source-date£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\backup\migrations\pre-v20-20261207-074241-717.db£©
+2026-12-07 07:42:41.876 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-be1c8638-6593-4da3-a75c-a5471b838666\fitness_analyzer.db
+2026-12-07 07:42:42.141 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit10106159614588993064\root\workspaces\ws-4ada7c42-fbdd-46a1-8bc4-116c74b95ec8\fitness_analyzer.db
+2026-12-07 07:42:42.173 [WARN] ¶¯×÷¿âÈ±ÉÙ¶¯×÷ "Éî¶×-A"£¬ÒÑ´´½¨Õ¼Î»¶¯×÷²¢±£ÁôÑµÁ·¼ÇÂ¼

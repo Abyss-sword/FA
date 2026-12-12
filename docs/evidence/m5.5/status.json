@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-01",
+  "baseline": "f003db2",
+  "tests": {
+    "run": 683,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "browserOptInPassed": 1
+  },
+  "browserPwa": "docs/evidence/m5.5/result.json",
+  "eval": {
+    "taskSet": "agent-eval/tasks-v1.json",
+    "tasks": 50,
+    "runtimes": {
+      "offline": {
+        "successRate": 0.88,
+        "evidenceAccuracy": 0.88,
+        "toolSelectionAccuracy": 0.58,
+        "doneRate": 1,
+        "permissionRefusalRate": 1,
+        "avgLatencyMs": 95,
+        "estimatedTokens": 15840
+      },
+      "online": {
+        "successRate": 0.98,
+        "evidenceAccuracy": 0.98,
+        "toolSelectionAccuracy": 0.12,
+        "doneRate": 1,
+        "permissionRefusalRate": 1,
+        "avgLatencyMs": 8050,
+        "estimatedTokens": 6859
+      },
+      "pi": {
+        "successRate": 0.8,
+        "evidenceAccuracy": 0.92,
+        "toolSelectionAccuracy": 0.44,
+        "doneRate": 0.92,
+        "permissionRefusalRate": 1,
+        "avgLatencyMs": 8096,
+        "estimatedTokens": 530856
+      }
+    }
+  },
+  "msi": "docs/evidence/m5.5/msi-validation.json",
+  "backupPhotoTests": {
+    "tests": 20,
+    "failures": 0,
+    "log": "docs/evidence/m5.5/backup-photo-tests.log"
+  },
+  "dependencyScan": "docs/evidence/m5.5/dependency-scan.json",
+  "blockers": [
+    "real Android/iOS device pending",
+    "trusted signing certificate missing",
+    "AppContainer verification failed",
+    "independent clean Windows host missing",
+    "Online/Pi tool selection accuracy low"
+  ]
+}

@@ -1,0 +1,18 @@
+== postgres ==
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\postgres.crt: OK
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\client.crt: OK
+== keycloak ==
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\keycloak.crt: OK
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\client.crt: OK
+== cloud ==
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\cloud.crt: OK
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\client.crt: OK
+== website ==
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\website.crt: OK
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\client.crt: OK
+== edge ==
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\edge.crt: OK
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\client.crt: OK
+== client ==
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\client.crt: OK
+D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\certs\client.crt: OK

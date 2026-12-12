@@ -1,0 +1,5 @@
+# command: D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\pgsql-client\pgsql\bin\psql.exe -w -Atqc "SELECT 1" "host=127.0.0.1 port=55433 dbname=fitnessanalyzer user=fitnessanalyzer connect_timeout=5 sslmode=disable"
+# exit: 2
+
+# stderr:
+psql: error: connection to server at "127.0.0.1", port 55433 failed: FATAL:  pg_hba.conf rejects connection for host "127.0.0.1", user "fitnessanalyzer", database "fitnessanalyzer", no encryption

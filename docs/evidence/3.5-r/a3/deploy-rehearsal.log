@@ -1,0 +1,72 @@
+﻿# 3.5-R A3 deployment rehearsal 2026-12-07 09:24:51
+root=D:\Programs\fa-wt\a3-web
+
+## 1. one-time secrets and TLS material (local test only)
+[PASS] internal CA generated (RSA-2048, 30d) :: ...............+.....+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.........+...+.....+.........+.+..............+.+.....+.+...+.................+.+.....+............+............+...+.+..+...+....+...........+....+..+.+..+................+.....+.+.....+.+..+......+..........+..+.......+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+...+.....+...+......+.+.....+..........+..+.+......+........+.+...............+..+...+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ .+...+...+.....+.+.....+.+..............+.+..+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*....+..+.........+...+.......+.....+......+.......+...+.........+........+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+............+......+...+..+...+.......+........+.+.........+..+.......+...+.........+........+.+..+....+......+.........+...+............+........+.+..+...+.+...+..+.+............+........+..........+.........+........+......+.+...+........+...+.+....................+...+......+............+....+.........+..+.........+.+...+..+....+...+..+......+............+.+......+........+.............+..+.+..+...+.......+...............+...+.....+....+..+.+..+..........+.....+...............+...+...+.........+.+......+......+.........+...........+...+.+...........+...+......+.+............+.....+.......+...+......+.........+..+....+.....+............+.........+.........+....+........+.........+..........+...+...........+.+........+.......+........+.......+.....+.+.....+..........+.....+.........+.+...+..+........................+...+...+...+....+......+...........+.+..+.......+.....+...............+..........+...+..+................+..+.+...........+...+...+............+............+....+...........+.+..............+.+........+...............+..........+..+............+...+.......+.................+....+.....+.+...........+...+.+..............+.+...+...........+......+...+...+....+.........+..+.............+.....+.......+........+......+..................+...+.......+..+...............+...+..........+...........+....+.....+.............+........+......+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -----
+[PASS] 5 server certificates signed by internal CA and verify OK :: edge/website/cloud/keycloak/postgres
+[PASS] server certificates carry required SANs :: edge=site/auth/api hostnames; services=container names + loopback
+[PASS] JVM truststore p12 contains internal CA :: 
+[PASS] all compose secret files present :: 22 files
+
+## 2. render protected config (same script as deploy/production/render-config.mjs)
+[PASS] render-config copied byte-identical :: 002FD16A054A839EF1CEC4D391260258DF5246F4ADDBE828774C8C675B081D29
+  Rendered protected realm and compose environment; no service started.
+[PASS] render-config exit 0 and realm.json/compose.env created :: exit=0
+  file:///D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/render/render-config.mjs:64
+    if(/localhost|127\.0\.0\.1|mailhog|\.local$/.test(smtp.host)) throw new Error('Development SMTP is forbidden');
+                                                                        ^
+  System.Management.Automation.RemoteException
+  Error: Development SMTP is forbidden
+      at file:///D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/render/render-config.mjs:64:71
+      at ModuleJob.run (node:internal/modules/esm/module_job:370:25)
+      at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+      at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:99:5)
+  System.Management.Automation.RemoteException
+  Node.js v24.4.1
+[PASS] render-config rejects localhost SMTP :: exit=1
+  file:///D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/render/render-config.mjs:69
+    try { releasesStat=fs.statSync(releasesDir); } catch { throw new Error('FA_RELEASES_DIR does not exist: '+releasesDir); }
+                                                                 ^
+  System.Management.Automation.RemoteException
+  Error: FA_RELEASES_DIR does not exist: D:\Programs\fa-wt\a3-web\.runtime-tmp\a3-deploy\missing-release-dir
+      at file:///D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/render/render-config.mjs:69:64
+      at ModuleJob.run (node:internal/modules/esm/module_job:370:25)
+      at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+      at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:99:5)
+  System.Management.Automation.RemoteException
+  Node.js v24.4.1
+[PASS] render-config rejects missing release directory :: exit=1
+  deploy static checks: pass=58 fail=0
+[PASS] compose/realm/nginx static checks all pass :: exit=0
+  [config-test] ✔ production realm has no password grant, implicit flow, insecure SMTP or HTTP redirects (2.0486ms)
+  [config-test] ✔ production edge binds loopback and blocks administration; deployment has persistent data and backups (0.644ms)
+  [config-test] ✔ website container has the PWA, release catalog, persistent feedback and real SMTP wiring (0.4026ms)
+  [config-test] ✔ edge allows exactly the sync push size the BFF accepts (0.3068ms)
+  [config-test] ✔ render-config writes the release mount and feedback SMTP values (0.2229ms)
+  [config-test] ℹ tests 5
+  [config-test] ℹ suites 0
+  [config-test] ℹ pass 5
+  [config-test] ℹ fail 0
+  [config-test] ℹ cancelled 0
+  [config-test] ℹ skipped 0
+  [config-test] ℹ todo 0
+  [config-test] ℹ duration_ms 430.298
+[PASS] deploy production config tests pass :: exit=0
+
+## 3. real PostgreSQL 16.8 backup / encrypted restore dry-run
+[PASS] local PostgreSQL server reachable :: D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\pgsql-client\pgsql\bin
+[PASS] PostgreSQL server answers as role fa :: PostgreSQL 16.8, compiled by Visual C++ build 1942, 64-bit
+[PASS] role fa can create disposable databases :: rolcreatedb=t
+[PASS] created disposable source database  :: fa_a3_dryrun_20261207092918
+[PASS] fixture schema+12 rows loaded into disposable database :: CREATE TABLE INSERT 0 2 CREATE TABLE INSERT 0 2 CREATE TABLE INSERT 0 3 CREATE TABLE INSERT 0 3
+[PASS] fixture source counts are exact :: tables=4 users=2 workspaces=2 backup_objects=3 sync_changes=3
+[FAIL] pg_dump -Fc of fixture database succeeds :: exit=1 bytes=0
+[FAIL] AES-256-CBC encrypts the dump (backup.sh gpg equivalent) :: Can't open "D:\Programs\fa-wt\a3-web\.runtime-tmp\a3-deploy\backup\fa-fixture-20261207092918.dump" for reading, No such file or directory 789B0000:error:80000002:system library:BIO_new_file:No such file or directory:crypto\bio\bss_file.c:67:calling fopen(D:\Programs\fa-wt\a3-web\.runtime-tmp\a3-deploy\backup\fa-fixture-20261207092918.dump, rb) 789B0000:error:10000080:BIO routines:BIO_new_file:no such file:crypto\bio\bss_file.c:75:
+
+## 4. blockers that this rehearsal cannot clear without Docker/nginx/public resources
+[BLOCKER] docker is not installed: compose/nginx runtime and docker healthchecks are NOT run; only static config checks above.
+[BLOCKER] nginx is not installed: compose/nginx runtime and docker healthchecks are NOT run; only static config checks above.
+[BLOCKER] isolated initdb is blocked on this host: initdb cannot change permissions of a fresh directory (Windows ACL), so the DB dry-run uses disposable databases on the shared local PostgreSQL 16.8.
+[BLOCKER] real DNS, trusted public CA, SMTP delivery, object storage and public ingress require external accounts/resources; not purchased or contacted.
+
+SUMMARY pass=17 fail=2

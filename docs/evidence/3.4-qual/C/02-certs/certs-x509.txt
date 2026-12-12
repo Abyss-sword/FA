@@ -1,0 +1,513 @@
+===== ca =====
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            6f:cb:5c:2e:b1:b7:74:92:8f:76:44:d9:6a:4b:f6:f8:a0:22:32:f4
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+        Validity
+            Not Before: Dec  6 04:14:01 2026 GMT
+            Not After : Dec  3 04:14:01 2036 GMT
+        Subject: O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (3072 bit)
+                Modulus:
+                    00:b4:aa:a6:01:f1:5a:a4:f9:69:d3:a2:e1:0a:00:
+                    b9:ff:93:08:4d:05:84:e8:b0:8f:ee:8e:13:ac:2b:
+                    f1:ac:12:40:a7:fe:f8:a0:dc:73:c3:93:97:1f:24:
+                    c8:fc:e5:ed:03:40:e2:45:1b:24:e0:61:69:2f:66:
+                    a4:90:bc:f8:aa:d4:b3:48:81:9b:b8:3f:b1:03:ad:
+                    e9:fc:fa:bb:c0:ae:55:2c:d1:2a:b8:86:a3:5e:b6:
+                    cf:e8:39:37:66:ae:5e:85:96:08:42:08:e0:ad:6e:
+                    8d:c3:94:de:a8:fb:bf:0d:84:b5:03:98:25:80:15:
+                    8d:7a:a7:77:b4:ec:af:42:af:aa:09:c7:2f:6e:cf:
+                    f5:5e:cd:bd:6d:f2:6a:ba:3b:47:e4:b7:07:64:b2:
+                    10:8b:a7:08:d9:1f:d3:20:1d:de:2d:01:9a:fe:01:
+                    97:c8:e1:a4:d0:bc:b3:bf:ba:e7:31:a3:35:42:10:
+                    cb:e6:67:b0:d7:c7:96:49:39:7b:82:44:a4:3a:64:
+                    6e:55:c6:3d:85:69:db:75:cd:45:50:9b:7a:ea:48:
+                    7a:2d:7c:c8:fc:b3:08:30:7a:f2:8e:57:48:d4:c6:
+                    78:53:1e:56:ac:bf:b7:a2:72:8c:19:8a:4d:d4:f4:
+                    c8:17:33:ed:eb:9d:fa:a5:7e:82:e3:7e:78:f2:cf:
+                    ce:e9:ce:03:b4:05:c1:0b:a8:7b:d1:92:52:36:f4:
+                    74:84:f4:ff:5a:3f:f0:ef:c3:00:68:dd:9f:de:e8:
+                    74:61:42:be:ab:4c:91:0d:91:81:4b:1a:99:21:57:
+                    32:5b:0b:2c:5e:2e:31:1f:0d:0a:62:02:38:fb:ae:
+                    94:8b:d4:44:5b:9f:b7:55:77:93:3e:dc:87:53:a3:
+                    b0:05:97:64:a9:2c:95:53:6f:b9:d6:0b:c8:f6:4b:
+                    09:c8:06:68:6d:dc:78:2b:48:88:35:7f:39:cc:db:
+                    83:bd:63:2f:7f:a8:0b:cc:aa:c9:c1:e1:b4:dd:52:
+                    f8:9e:ab:8f:2f:0c:11:84:02:a1
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Authority Key Identifier: 
+                0A:FF:29:B2:A4:1C:56:15:8D:53:18:77:3E:F3:22:9A:E5:CD:F8:7C
+            X509v3 Basic Constraints: critical
+                CA:TRUE, pathlen:0
+            X509v3 Key Usage: critical
+                Certificate Sign, CRL Sign
+            X509v3 Subject Key Identifier: 
+                0A:FF:29:B2:A4:1C:56:15:8D:53:18:77:3E:F3:22:9A:E5:CD:F8:7C
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        33:26:21:d1:ef:3b:f9:f1:a2:13:c8:12:7b:5a:29:77:57:f6:
+        5b:cc:88:13:d5:e4:7f:52:0a:58:27:f5:41:67:b4:c4:49:e6:
+        ff:58:21:bc:57:61:e8:0f:c8:5e:00:a7:ae:52:4d:e0:fc:f0:
+        b6:68:02:f4:eb:a7:8f:1e:3d:59:5c:91:cb:8a:5c:e6:0c:92:
+        15:61:5d:98:5c:5b:30:59:28:f6:8b:62:5e:e4:fd:6e:cf:14:
+        c2:ca:ce:79:d2:b7:fb:7c:09:3c:91:b2:6d:3a:40:28:46:1a:
+        e5:b6:b5:d2:a1:8e:e0:93:66:4b:7a:22:6c:72:89:b5:40:4c:
+        94:a7:9d:2c:f5:61:58:2b:21:95:c4:97:7f:42:72:9c:39:b0:
+        e6:bb:fc:34:dd:62:a3:4c:f8:59:48:b9:c0:2a:c0:9a:b9:53:
+        5b:7e:a8:68:cd:ef:b4:2f:07:53:64:a1:26:c1:ec:4f:f8:d1:
+        c7:56:42:96:bc:92:c7:8d:a0:81:f2:2b:5c:45:bb:9f:a9:df:
+        b8:71:20:b7:59:cb:5f:4c:8d:b0:4f:0b:2b:6e:fb:ca:9f:f7:
+        ad:36:ce:7e:2d:30:6f:3e:c9:3c:3a:78:8f:5e:b2:72:56:8e:
+        f7:a7:23:c2:7f:38:b6:7d:e0:03:53:3b:6f:fd:6f:9e:dd:3d:
+        86:0f:b5:5a:4c:96:d2:24:d2:52:82:69:97:d1:62:d0:07:51:
+        20:b7:34:80:34:31:a1:72:9a:b8:b0:15:8c:59:f8:de:76:d3:
+        90:4b:30:f5:19:89:c4:41:d4:b9:ad:77:c2:ff:13:ea:8d:50:
+        23:af:c3:da:29:ff:85:8b:05:3b:f2:03:8a:dc:74:ab:10:aa:
+        70:63:93:df:0d:12:c5:63:c0:d1:cd:c0:ca:75:42:bc:4a:5e:
+        3b:71:1f:51:2a:72:9d:91:3b:6e:df:4e:ee:42:d3:2b:6d:27:
+        a3:51:75:58:d0:4a:f7:f0:e5:0b:5f:0f:a5:71:6a:3c:a9:c5:
+        97:87:ca:aa:cd:ab
+
+===== postgres =====
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            57:42:8c:ac:29:58:7e:ea:63:c8:41:da:ef:3d:9c:93:fc:dd:b2:48
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+        Validity
+            Not Before: Dec  6 04:14:02 2026 GMT
+            Not After : Mar 10 04:14:02 2029 GMT
+        Subject: O = FitnessAnalyzer Rehearsal, CN = fa-qual-postgres
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:c2:da:d7:4a:1a:41:fc:2a:c7:35:58:fd:4f:e7:
+                    1f:05:bb:56:2f:b9:88:a8:6b:bb:eb:c0:32:dd:70:
+                    6c:f1:d1:c1:e8:dc:24:a3:0f:8a:f4:d5:7b:3a:96:
+                    48:4e:71:83:7d:af:c6:df:75:c3:85:d5:9c:91:2b:
+                    6d:77:bd:c1:00:35:9a:7b:5d:c5:ff:09:f2:d8:18:
+                    05:26:8e:9b:2a:86:83:79:6b:23:2b:36:27:ac:97:
+                    f8:5a:ff:82:dd:f4:18:42:fc:30:0b:77:e0:da:61:
+                    b5:0f:92:ba:db:8c:22:26:ce:e7:e6:05:cd:8c:17:
+                    a4:71:e6:3a:b2:9e:d0:13:5d:f8:10:40:f3:6d:50:
+                    25:d8:0a:dc:62:e7:fe:61:36:f7:a7:be:99:e0:f6:
+                    83:bf:23:6c:5c:cc:29:1e:27:d4:f1:e5:8e:df:15:
+                    c6:45:62:7d:1d:cb:2c:0f:9b:9b:d9:0e:ab:a0:01:
+                    b1:08:bf:99:03:31:ce:89:f3:cd:78:37:88:35:38:
+                    45:d7:85:5e:b5:65:55:d6:e3:db:e0:0d:8a:98:8f:
+                    14:88:fc:9e:a1:3b:5b:9e:9c:e1:ad:fb:ef:a6:58:
+                    01:ba:53:7a:42:b1:ab:ac:2c:af:f5:11:72:29:1d:
+                    d1:a0:e7:fe:09:36:8f:af:3c:63:ae:21:eb:37:47:
+                    fb:8d
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:localhost, IP Address:127.0.0.1, DNS:site.qual-test.example, DNS:auth.qual-test.example, DNS:api.qual-test.example
+            X509v3 Subject Key Identifier: 
+                CE:AB:FE:BF:84:39:18:DE:67:D2:5D:03:8A:A5:C0:9F:94:57:9C:B5
+            X509v3 Authority Key Identifier: 
+                0A:FF:29:B2:A4:1C:56:15:8D:53:18:77:3E:F3:22:9A:E5:CD:F8:7C
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        5c:d1:a6:ae:b2:4e:d2:c0:10:6f:f5:5f:f2:49:d7:38:21:c5:
+        e8:08:72:5c:e1:69:dc:87:96:75:96:1b:4f:26:ba:a6:36:3a:
+        a6:4e:53:56:e4:f4:22:bf:89:94:ce:45:52:82:4a:2f:3b:90:
+        c9:5e:82:57:e2:a6:17:24:53:82:25:a9:66:7a:20:fd:0a:42:
+        80:a9:5c:29:ce:8a:b3:9e:b8:91:99:40:61:64:3e:e1:05:09:
+        e8:66:5a:d8:b9:7e:9b:33:11:5c:6f:8f:ed:6f:fd:dc:e9:aa:
+        48:15:8b:fe:d1:42:38:db:38:17:d3:12:5e:21:b8:3e:d7:44:
+        4b:ac:72:c4:17:8a:9c:2b:b5:e9:18:7e:65:24:11:10:87:f1:
+        54:33:9f:7a:96:66:d7:c3:1d:f2:ec:9d:99:6c:96:d0:f8:23:
+        f2:fc:d1:38:b8:0c:d7:47:8b:c2:e0:e2:b3:83:06:b9:ca:03:
+        70:ac:6c:16:bd:f2:74:73:c2:17:dd:58:21:5e:7a:38:43:28:
+        7c:82:2a:a0:40:37:76:a3:89:c8:a8:6b:d4:38:70:6d:b2:cf:
+        a7:76:01:65:a9:f5:29:f4:78:71:db:8a:c7:da:36:be:c1:66:
+        8c:ce:fb:50:48:de:4b:7c:94:6c:69:9d:4d:a1:ec:8d:3c:32:
+        b8:6d:52:04:96:4c:5d:46:30:d4:f4:2f:e6:df:2a:47:1c:ef:
+        56:2a:a8:c0:5e:19:2d:7a:58:df:51:2a:6b:7c:84:0a:a3:b5:
+        62:c7:ea:30:91:a6:93:61:d0:16:2d:ed:99:be:e8:98:68:7e:
+        0c:31:ba:38:a8:79:31:1c:ae:ad:b4:23:ea:15:09:88:fa:f4:
+        3d:0a:c3:a7:b2:39:92:34:c8:da:99:98:00:61:9f:c3:fb:c6:
+        bc:d1:51:eb:28:6b:ee:86:3c:ab:76:9a:93:ff:87:ce:a4:32:
+        ea:91:c4:e7:f8:64:72:f1:e7:2c:1b:a8:29:24:96:01:1b:42:
+        03:85:85:44:e8:2d
+
+===== keycloak =====
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            57:42:8c:ac:29:58:7e:ea:63:c8:41:da:ef:3d:9c:93:fc:dd:b2:49
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+        Validity
+            Not Before: Dec  6 04:14:02 2026 GMT
+            Not After : Mar 10 04:14:02 2029 GMT
+        Subject: O = FitnessAnalyzer Rehearsal, CN = fa-qual-keycloak
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:df:03:44:f0:05:9a:42:0a:e1:16:89:f3:76:6e:
+                    69:be:3b:8c:2e:e6:da:3e:2a:ad:08:05:2e:29:06:
+                    29:cf:ec:11:75:58:33:41:2f:1e:18:85:1a:75:58:
+                    50:4b:c4:5a:5c:01:80:39:90:46:68:74:cd:5e:a3:
+                    65:f4:fe:f6:1f:53:84:f6:50:5f:bf:2d:15:2f:af:
+                    d6:58:1b:31:52:5a:a1:11:8d:37:0d:30:52:bd:60:
+                    5a:ec:36:89:6a:0c:8c:2b:2f:13:0f:bc:43:04:b0:
+                    e4:04:ba:c4:07:84:0c:aa:f3:65:c1:3b:a3:eb:b0:
+                    fd:49:44:98:1f:ab:e2:ea:f6:ff:28:92:ee:67:40:
+                    fd:71:6a:81:d3:18:74:1e:57:05:3f:af:1f:be:3e:
+                    e0:88:04:66:c7:b8:3e:6f:32:93:5a:3a:8d:6c:1c:
+                    be:39:03:b7:02:21:8f:4a:c5:ef:60:e9:29:e8:e8:
+                    cc:0f:ce:8d:db:3e:e1:62:55:14:e9:86:22:68:5c:
+                    57:53:57:5b:c4:6e:01:f6:48:90:b4:18:9d:b4:53:
+                    31:3d:e1:17:ad:4f:17:3e:18:80:3e:9d:f6:19:4e:
+                    03:a0:dd:6d:da:0b:88:33:af:d0:f2:1a:40:2c:65:
+                    2f:0e:25:7c:ba:8e:85:7b:11:14:9f:53:f5:d8:37:
+                    bd:17
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:localhost, IP Address:127.0.0.1, DNS:site.qual-test.example, DNS:auth.qual-test.example, DNS:api.qual-test.example
+            X509v3 Subject Key Identifier: 
+                DA:5D:79:1D:39:51:8D:00:1E:35:4E:2D:F0:1E:A7:CD:BF:FF:F9:34
+            X509v3 Authority Key Identifier: 
+                0A:FF:29:B2:A4:1C:56:15:8D:53:18:77:3E:F3:22:9A:E5:CD:F8:7C
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        ae:5d:b7:96:83:82:b4:92:24:52:4a:94:3a:61:99:47:55:84:
+        f3:68:71:c9:86:91:87:6a:69:e8:b6:47:66:30:6d:b0:2c:2c:
+        c6:f1:6d:c6:ad:88:4f:51:f0:9d:65:e0:1f:d5:b6:d8:5f:82:
+        c0:aa:7c:18:4a:71:56:8a:ab:bb:32:90:7b:c4:40:34:33:4f:
+        ed:11:34:d1:d1:60:47:de:ed:1c:c2:76:d8:95:bb:dd:61:29:
+        33:d9:bb:19:9c:08:99:e0:b7:f0:e8:26:99:0d:b2:3b:d3:a2:
+        58:1c:ca:62:da:2e:fa:70:dc:f5:11:27:76:21:a8:66:e9:5a:
+        ef:fa:6b:36:2e:d1:d1:83:00:2f:a8:95:2c:d7:4e:36:da:49:
+        32:ca:e2:9a:d7:db:a9:df:7a:40:3c:d9:96:fb:55:a6:9d:ef:
+        9f:7f:e7:47:e8:52:8d:77:d7:21:db:b1:0b:e8:3d:c8:38:b8:
+        13:01:69:a2:1c:8e:b0:49:92:23:d9:f7:09:f2:ee:63:a1:b8:
+        2d:fe:9e:ad:a8:57:42:68:1b:39:e3:dd:33:47:dc:d6:a0:9c:
+        93:d7:66:9d:a5:6e:3e:0b:67:3f:f4:f1:98:c5:9a:8b:3d:db:
+        4d:0f:3d:61:55:95:72:0f:47:c2:04:0d:1a:4d:dd:db:7d:1d:
+        b8:66:4f:7d:74:32:49:8d:64:64:5f:3a:7a:21:14:55:99:4c:
+        43:1f:85:42:44:25:f8:79:6c:69:27:2d:1b:13:ac:9d:bf:04:
+        5b:6e:12:8c:7a:13:3f:73:28:84:67:5a:5f:93:f4:7a:fb:02:
+        68:d6:8d:a0:18:99:1f:23:d0:bf:21:52:d3:b7:64:e0:d1:ab:
+        1d:0c:e3:6d:ec:55:82:cd:8f:1f:66:aa:e0:a6:a9:68:9f:21:
+        a7:c5:ec:b0:9e:16:1b:d6:0c:c2:a6:78:c8:69:6a:b7:e1:06:
+        6a:f2:eb:65:a4:33:9a:4a:f7:73:3b:04:7b:18:d6:a6:fc:96:
+        9e:97:ab:eb:dc:1a
+
+===== cloud =====
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            57:42:8c:ac:29:58:7e:ea:63:c8:41:da:ef:3d:9c:93:fc:dd:b2:4a
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+        Validity
+            Not Before: Dec  6 04:14:02 2026 GMT
+            Not After : Mar 10 04:14:02 2029 GMT
+        Subject: O = FitnessAnalyzer Rehearsal, CN = fa-qual-cloud
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:b4:13:5c:ae:62:e9:d1:1b:45:27:f4:b1:6e:1b:
+                    d1:34:86:91:27:c7:6b:66:c5:e5:17:53:e1:9e:82:
+                    22:8a:00:52:45:6e:12:dc:00:3a:54:42:4e:2c:51:
+                    fa:84:95:16:52:4c:90:45:59:23:e5:5b:a6:fa:df:
+                    b5:43:b9:26:7a:b4:96:f8:93:77:fe:47:bf:ff:68:
+                    d8:32:f0:65:e5:0b:95:e4:b3:b3:d3:86:5d:df:0b:
+                    93:b1:a0:03:38:f2:7d:44:07:96:e9:ad:60:64:3c:
+                    75:65:ce:f7:56:9b:d8:88:46:ae:91:33:6c:ce:43:
+                    f5:b6:96:dd:d0:c3:c0:04:c0:94:f0:ed:01:9a:c7:
+                    e8:3f:6d:5e:79:35:c1:66:98:b0:73:0a:0f:09:ae:
+                    23:f4:26:71:e8:e3:45:22:0f:72:35:b1:c7:48:d9:
+                    e4:df:e1:74:6d:1f:25:78:0d:da:73:1c:4c:d7:cd:
+                    3b:bc:96:4e:76:05:e9:da:f5:53:1f:df:03:08:df:
+                    79:93:90:72:d6:5d:e4:55:b0:b5:ce:5f:27:fd:c8:
+                    90:7e:79:5f:bc:23:3a:9b:fa:65:39:17:f0:61:85:
+                    4e:b9:96:8d:cd:72:fe:8b:15:7b:44:bd:b8:03:59:
+                    00:fd:55:31:74:a1:12:d0:de:4c:d1:0d:eb:44:65:
+                    fb:97
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:localhost, IP Address:127.0.0.1, DNS:site.qual-test.example, DNS:auth.qual-test.example, DNS:api.qual-test.example
+            X509v3 Subject Key Identifier: 
+                0B:4A:5D:39:05:7E:BB:DC:85:1C:47:03:8C:E2:47:E3:06:D8:30:3B
+            X509v3 Authority Key Identifier: 
+                0A:FF:29:B2:A4:1C:56:15:8D:53:18:77:3E:F3:22:9A:E5:CD:F8:7C
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        1e:43:2f:6f:18:d6:3c:36:3a:e6:b1:3f:19:d7:05:8d:36:65:
+        a4:4a:18:72:f6:3c:d7:3e:4e:af:87:61:ba:54:c5:f6:98:d0:
+        19:44:7e:f3:d3:18:1c:75:50:15:c9:98:bb:08:93:9a:a2:f6:
+        e8:fe:c9:9f:e7:f5:dd:34:a0:8b:39:9b:fb:cd:d0:bc:9b:97:
+        f4:58:60:1c:24:ac:89:eb:c5:57:81:2e:b6:30:0b:e1:dd:1b:
+        14:13:81:d4:b2:c0:8d:61:90:aa:fb:53:25:4a:c4:27:d3:66:
+        a8:eb:b3:4b:c4:c2:bf:b0:01:cd:a1:4d:d7:5b:08:1b:96:b5:
+        f2:e5:96:33:67:af:75:da:c3:68:bc:e5:a1:37:44:7e:0f:46:
+        8e:bd:37:67:37:18:01:da:05:a6:e7:ea:4e:31:5a:44:48:c6:
+        25:71:bb:dd:43:73:f6:c3:88:4e:bb:35:45:9e:e3:f5:67:44:
+        63:9d:49:6c:2d:c7:92:27:38:44:83:8e:b1:1b:8e:50:17:be:
+        18:bb:8a:eb:ae:42:3e:2e:a2:41:ea:0c:89:16:68:6c:8c:90:
+        bd:d0:e1:ad:85:a7:be:cd:d6:49:52:57:3e:57:66:26:0c:16:
+        41:11:93:c3:48:55:27:5b:c1:2d:38:fd:32:fd:3a:0e:ee:58:
+        62:37:cc:4f:f8:71:c1:ef:c6:f1:c1:4a:6f:81:30:e5:33:c4:
+        c2:42:fc:ac:8e:bb:03:08:bd:ec:2c:bb:63:0a:67:09:90:5c:
+        24:23:fe:ed:a1:62:27:a6:61:6d:f8:48:05:f7:f0:cb:32:b9:
+        f6:57:51:36:74:ef:ee:1e:b5:c7:5c:44:a0:de:30:0b:a1:4d:
+        5a:c9:b7:ba:d3:e2:7c:9e:44:01:4f:95:ca:cb:3b:3e:5e:5f:
+        50:92:b4:9e:5c:96:f0:f5:7b:6e:26:da:3e:2b:09:42:bd:62:
+        2b:33:f0:58:8d:2a:52:1b:17:28:a4:95:66:1f:b5:c0:30:5a:
+        ee:c8:b8:c6:7f:e2
+
+===== website =====
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            57:42:8c:ac:29:58:7e:ea:63:c8:41:da:ef:3d:9c:93:fc:dd:b2:4b
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+        Validity
+            Not Before: Dec  6 04:14:03 2026 GMT
+            Not After : Mar 10 04:14:03 2029 GMT
+        Subject: O = FitnessAnalyzer Rehearsal, CN = fa-qual-website
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:bb:69:45:80:8a:e3:0a:63:e3:97:af:02:50:02:
+                    a6:43:8f:b0:fe:73:39:df:15:cb:fd:a4:6e:2a:7f:
+                    a9:b1:b9:3b:ee:64:47:d5:70:1d:59:b5:a6:75:ae:
+                    e7:1e:55:93:53:aa:20:ef:12:a9:92:a7:f8:fa:fe:
+                    7c:3f:0c:15:0e:36:83:f6:88:81:88:0d:6a:bc:47:
+                    7d:c3:22:29:b3:42:02:de:da:bd:c5:e3:59:b8:cc:
+                    b2:87:15:07:8f:d9:79:c5:04:76:28:3c:ae:23:db:
+                    e7:e2:50:34:d4:6c:9c:5c:58:82:ea:66:4e:41:65:
+                    39:87:7c:92:0b:6b:07:83:cf:a9:f4:ac:f6:28:d6:
+                    5a:1e:6d:ff:aa:a3:5a:f3:9e:86:9d:e0:bc:f3:e4:
+                    62:39:c4:94:77:85:07:67:4e:3b:1e:29:45:14:09:
+                    b6:da:49:b7:5e:dc:8e:83:0b:e2:ce:c9:25:9c:d6:
+                    93:36:cc:11:dc:52:f4:7b:2b:a3:4c:72:9c:13:5f:
+                    44:38:98:9c:70:5d:42:0f:5d:32:a0:e9:05:81:26:
+                    e1:51:d2:4c:7c:cf:5c:86:61:b9:b4:47:e5:de:a0:
+                    74:e8:fd:77:ed:10:08:17:57:60:7c:23:4a:c2:ad:
+                    af:9e:da:e6:d6:43:91:4a:b5:0c:1e:df:0b:b6:c5:
+                    b5:09
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:localhost, IP Address:127.0.0.1, DNS:site.qual-test.example, DNS:auth.qual-test.example, DNS:api.qual-test.example
+            X509v3 Subject Key Identifier: 
+                94:0D:9E:63:8C:80:B8:8B:82:45:37:A1:3E:2C:D0:77:35:6D:28:84
+            X509v3 Authority Key Identifier: 
+                0A:FF:29:B2:A4:1C:56:15:8D:53:18:77:3E:F3:22:9A:E5:CD:F8:7C
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        3d:47:1c:e3:82:b2:59:a1:fb:85:e2:62:0c:9a:68:79:af:5a:
+        64:9f:42:ee:e9:5b:c5:99:e8:98:e4:4c:84:1c:b0:6f:bf:bc:
+        4d:1d:5b:23:eb:1d:e7:a8:96:7b:1e:f0:fb:90:8d:5b:63:8c:
+        f5:a8:16:a5:f0:20:e1:ec:a2:5e:20:4f:84:00:cb:9d:3a:cb:
+        1c:72:c9:5a:a2:f3:cd:13:ab:1c:57:ab:61:03:d5:08:13:67:
+        ed:3b:30:1f:de:15:19:08:14:5d:ff:47:3e:b1:12:84:a0:67:
+        d4:4e:f7:80:10:97:a5:8d:09:ad:cc:7f:31:72:8b:f8:19:95:
+        29:24:f6:2e:73:32:e2:69:ff:b2:23:2b:1b:56:da:2c:5e:01:
+        12:00:5c:99:af:51:89:27:19:75:c6:bf:d3:94:d5:7c:05:2d:
+        d9:c3:f6:0a:7e:53:7e:3a:3e:9e:5e:d8:0e:ca:05:84:97:d3:
+        da:f1:03:86:f1:63:bf:62:4c:1a:a8:3b:c2:e3:d9:fa:90:ff:
+        8f:62:bd:0c:13:f8:7e:4a:2f:0f:9d:b4:8e:07:27:34:fc:29:
+        eb:4b:d8:93:47:d7:a0:0e:f8:ac:e5:2a:7b:22:b4:66:2a:4b:
+        f5:15:0a:d2:25:2f:ef:1e:12:f8:c4:54:1c:12:7a:a0:97:66:
+        6c:07:0b:3b:bc:b9:45:44:bb:ef:f0:96:5d:13:38:44:b9:70:
+        91:46:da:79:f7:b9:56:87:6b:af:34:36:75:56:29:83:e6:e3:
+        44:26:99:d4:62:8b:f7:bd:6e:18:a1:ee:ab:42:42:c9:95:37:
+        63:9a:63:00:ed:c9:8b:bf:03:dc:41:47:66:98:0a:bf:7d:44:
+        91:31:1d:a6:dd:e9:e0:93:8d:80:82:6c:05:82:ea:a4:7b:bc:
+        7e:b5:2f:f6:2e:47:00:96:32:88:29:2a:63:53:77:0f:26:b5:
+        9a:db:be:a2:ef:97:d5:06:8c:03:02:fd:75:14:66:b6:80:19:
+        ca:80:d9:9c:a8:96
+
+===== edge =====
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            57:42:8c:ac:29:58:7e:ea:63:c8:41:da:ef:3d:9c:93:fc:dd:b2:4c
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+        Validity
+            Not Before: Dec  6 04:14:03 2026 GMT
+            Not After : Mar 10 04:14:03 2029 GMT
+        Subject: O = FitnessAnalyzer Rehearsal, CN = fa-qual-edge
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:af:2b:45:c4:af:f7:33:d4:40:ef:6e:f8:4c:0f:
+                    3e:bf:9e:4d:9d:b4:61:31:a1:16:17:f5:83:f0:a9:
+                    eb:dc:89:03:96:a8:85:1a:5f:85:33:a2:dd:ac:18:
+                    c2:98:b4:d6:83:86:6f:02:3a:87:85:fe:2b:3d:23:
+                    ae:82:b1:6a:8d:27:f6:f4:3a:1c:33:a4:74:14:e2:
+                    a1:85:cb:a3:d8:3d:51:03:1d:c1:3b:75:52:3c:a9:
+                    cc:21:fa:db:42:de:59:82:71:34:c6:7d:dc:30:5f:
+                    65:f8:9e:f9:38:29:48:70:78:78:da:34:82:7d:9c:
+                    43:bd:dc:45:d1:83:32:b4:2e:63:d6:28:8a:75:22:
+                    ac:8d:10:a2:34:3e:c7:86:99:c4:bc:9a:ac:2d:3b:
+                    e9:06:0e:9b:cb:dd:a4:77:ed:44:38:d7:55:9c:bb:
+                    6f:dc:70:d3:85:24:04:32:00:d9:94:09:83:e2:df:
+                    ae:f0:cd:f7:76:52:e6:f7:a0:5d:6e:ee:8e:5a:15:
+                    47:e3:38:86:c0:a9:36:0c:cd:c8:7a:20:0c:5a:e0:
+                    db:5b:52:d6:74:12:ef:54:58:66:19:47:74:f0:9e:
+                    42:78:8e:79:81:41:f8:2f:a0:18:43:38:af:56:c1:
+                    cb:55:bf:4b:88:38:cd:f6:b1:9f:6e:c7:25:59:0c:
+                    7f:1f
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:localhost, IP Address:127.0.0.1, DNS:site.qual-test.example, DNS:auth.qual-test.example, DNS:api.qual-test.example
+            X509v3 Subject Key Identifier: 
+                98:56:77:A4:94:29:4F:B7:56:E1:35:B2:FB:6A:5D:94:8F:8D:41:7B
+            X509v3 Authority Key Identifier: 
+                0A:FF:29:B2:A4:1C:56:15:8D:53:18:77:3E:F3:22:9A:E5:CD:F8:7C
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        33:be:58:5c:f0:b8:10:09:cd:23:0b:d2:7e:a8:ef:d5:d0:09:
+        04:d5:9e:2d:1c:c1:a8:44:9a:fe:e2:b5:0a:f5:1b:42:d4:a2:
+        47:1b:a2:08:c3:24:0b:f8:10:a5:dc:39:c8:7e:44:61:60:9f:
+        bf:74:c8:31:c2:f6:ce:cf:c1:35:20:52:56:8f:05:aa:33:57:
+        7c:8a:0a:15:b3:4a:0c:6d:51:c7:2e:89:ee:85:89:a3:e4:df:
+        db:31:ea:7a:13:19:64:af:2a:3f:23:61:c1:85:3a:d1:61:6f:
+        2d:40:67:55:ec:61:84:9c:8e:29:57:56:12:53:30:28:36:11:
+        92:82:41:05:0c:90:e8:59:12:e4:b5:7d:90:e5:dc:ae:cf:5f:
+        63:64:96:d6:ac:40:80:83:27:9e:5d:61:5a:ec:d8:79:78:49:
+        4a:6b:8a:53:ea:ca:14:23:0b:eb:44:54:e7:08:e8:83:5b:f5:
+        b7:22:65:44:39:46:c2:56:2c:5f:bb:ee:95:26:21:c0:37:8d:
+        a8:2d:d0:98:08:87:ac:04:7d:e0:d2:79:98:0f:d5:1a:54:cf:
+        47:86:bd:6c:79:3c:8e:97:27:a8:53:2b:5b:86:22:0b:6c:ce:
+        4b:ec:24:ad:af:6f:8f:22:8e:2e:93:b0:8c:38:c6:3b:36:40:
+        f8:4f:d9:07:08:dc:03:70:c2:31:7c:e9:cc:d8:ee:78:de:b7:
+        65:27:0f:6d:28:9b:0f:a9:db:ba:9c:89:cf:e5:79:eb:3a:ed:
+        fa:3b:05:52:16:7b:f1:45:4f:80:9e:d3:72:df:c3:70:65:25:
+        14:7c:be:88:4b:84:86:fb:ca:ef:e1:33:0a:e2:c2:28:25:db:
+        bf:07:51:2b:80:b9:56:e3:42:ed:bc:b6:2c:e7:d5:99:67:10:
+        4d:8e:b9:74:61:3c:f2:bb:43:d6:8f:5b:8a:f1:8c:7a:e2:90:
+        13:c8:e3:25:8c:aa:f7:e6:c8:50:52:43:18:b0:54:0b:52:df:
+        b1:b2:75:1a:d3:09
+
+===== client =====
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            57:42:8c:ac:29:58:7e:ea:63:c8:41:da:ef:3d:9c:93:fc:dd:b2:4d
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+        Validity
+            Not Before: Dec  6 04:14:03 2026 GMT
+            Not After : Mar 10 04:14:03 2029 GMT
+        Subject: O = FitnessAnalyzer Rehearsal, CN = fa-qual-client
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:ba:40:b9:f9:77:7f:7d:4a:69:2b:17:a2:c9:7e:
+                    a6:be:78:90:5f:94:a6:1f:18:1b:b9:b7:64:26:9a:
+                    99:cc:a9:fb:c1:e1:0a:e5:cb:d2:38:ee:a1:c2:e3:
+                    65:3b:e9:75:23:28:72:be:2c:57:68:90:e8:69:df:
+                    2f:9a:9b:4c:a8:71:51:08:ea:cc:26:60:27:87:d9:
+                    7f:65:f4:c7:48:52:09:a6:c7:9f:76:41:77:e3:b0:
+                    b6:9b:af:94:3d:a6:fa:d3:da:7c:8e:4e:b4:20:6f:
+                    e2:c3:8d:07:78:35:f5:39:72:29:f8:b3:91:e1:fb:
+                    a5:db:3e:06:46:f1:82:a7:6f:bf:d1:64:bf:f4:4e:
+                    ca:7f:ff:7d:4a:6c:ff:85:c8:e1:81:33:f4:c2:9f:
+                    3e:22:16:21:72:94:09:69:b6:8d:7d:64:b0:9c:96:
+                    90:ea:61:86:37:70:63:4a:35:34:a9:5a:f3:ee:93:
+                    31:96:ec:ef:ea:36:c5:f1:09:e1:cc:06:20:c7:c7:
+                    9c:bd:f1:47:67:6f:e0:4f:0e:ef:2c:d3:63:0d:5b:
+                    97:fe:2f:f1:60:8f:27:22:80:43:87:d3:17:62:39:
+                    3c:69:cc:96:5e:31:5c:e9:d1:68:9b:04:b6:48:bb:
+                    4b:5e:ac:ab:94:ca:a6:a1:ab:84:6b:7f:c8:fd:e9:
+                    1d:19
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature
+            X509v3 Extended Key Usage: 
+                TLS Web Client Authentication
+            X509v3 Subject Key Identifier: 
+                12:98:95:D0:11:97:9E:73:A0:E8:E4:82:58:E1:BE:49:FC:F8:A6:00
+            X509v3 Authority Key Identifier: 
+                0A:FF:29:B2:A4:1C:56:15:8D:53:18:77:3E:F3:22:9A:E5:CD:F8:7C
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        17:c0:0e:f4:2a:b2:17:ce:5f:a1:7f:ba:a4:63:8c:b0:64:61:
+        55:3e:24:6f:95:46:6c:a8:63:fa:cc:8a:4e:6d:1a:36:98:85:
+        fa:48:81:f7:96:8d:b0:d4:d8:bc:4a:9a:d8:a8:01:5b:aa:94:
+        be:a6:9a:b7:72:b1:87:b3:a7:b1:b0:4c:f4:19:a1:c6:d3:28:
+        33:8f:6b:88:f7:cd:05:b3:1f:ee:c5:26:ce:bf:02:bd:aa:38:
+        0c:82:bc:bd:52:81:21:29:1f:54:73:11:af:ee:28:48:80:72:
+        d0:d6:b6:bc:06:40:04:68:17:9a:43:29:25:7d:77:65:a4:77:
+        2a:56:d1:15:44:ec:cf:ce:0f:25:58:d6:cc:f8:9d:08:51:60:
+        db:8e:86:6e:e4:09:54:78:ef:34:a3:90:0e:39:36:1f:a5:41:
+        24:6c:1f:ed:20:4e:82:5a:84:a0:70:23:ff:a5:49:1e:bf:60:
+        bc:59:33:e1:36:ff:2f:e4:27:b1:c8:fd:2b:6f:2f:43:b8:a0:
+        9c:d0:23:c9:dc:ef:0d:27:0d:5e:7b:f4:75:a9:ac:c4:f0:19:
+        2a:97:3b:22:01:d8:a1:bc:7c:b2:7b:2b:91:2c:9f:31:83:7b:
+        de:a1:93:8b:1e:75:b9:db:68:c9:2b:2e:68:6f:32:8b:75:eb:
+        3b:0d:4b:3e:fa:54:47:f9:7c:2a:99:ea:c0:50:14:13:bd:26:
+        d5:9a:c1:16:a3:fc:12:6d:1b:80:30:d3:58:b4:5c:e6:c7:f6:
+        8d:5a:0b:b8:68:89:99:14:cf:d6:2b:ab:10:55:e9:87:2c:87:
+        3b:e0:09:6e:72:96:40:09:54:f1:55:d7:ec:af:25:1f:d9:44:
+        ae:36:fe:6b:d5:fb:4f:96:63:32:4d:1b:83:90:7a:66:d3:74:
+        d9:25:2b:7a:49:cb:13:1c:7d:2d:ad:1f:cf:4d:f9:10:4e:29:
+        25:6a:00:22:a4:32:0e:1e:57:0c:58:f1:fd:83:5e:45:75:7a:
+        be:6b:8c:5e:1f:4a
+

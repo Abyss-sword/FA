@@ -1,0 +1,347 @@
+# command: C:/ProgramData/anaconda3/Library/bin/openssl.exe s_client -connect 127.0.0.1:8543 -servername localhost -CAfile D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/internal-ca.pem -verify_return_error -verify_hostname localhost
+# exit: 0
+CONNECTED(00000150)
+---
+Certificate chain
+ 0 s:O = FitnessAnalyzer Rehearsal, CN = fa-qual-keycloak
+   i:O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Dec  6 04:14:02 2026 GMT; NotAfter: Mar 10 04:14:02 2029 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIEbTCCAtWgAwIBAgIUV0KMrClYfupjyEHa7z2ck/zdskkwDQYJKoZIhvcNAQEL
+BQAwRjEiMCAGA1UECgwZRml0bmVzc0FuYWx5emVyIFJlaGVhcnNhbDEgMB4GA1UE
+AwwXRkEgUXVhbC0zLjQgSW50ZXJuYWwgQ0EwHhcNMjYxMjA2MDQxNDAyWhcNMjkw
+MzEwMDQxNDAyWjA/MSIwIAYDVQQKDBlGaXRuZXNzQW5hbHl6ZXIgUmVoZWFyc2Fs
+MRkwFwYDVQQDDBBmYS1xdWFsLWtleWNsb2FrMIIBIjANBgkqhkiG9w0BAQEFAAOC
+AQ8AMIIBCgKCAQEA3wNE8AWaQgrhFonzdm5pvjuMLubaPiqtCAUuKQYpz+wRdVgz
+QS8eGIUadVhQS8RaXAGAOZBGaHTNXqNl9P72H1OE9lBfvy0VL6/WWBsxUlqhEY03
+DTBSvWBa7DaJagyMKy8TD7xDBLDkBLrEB4QMqvNlwTuj67D9SUSYH6vi6vb/KJLu
+Z0D9cWqB0xh0HlcFP68fvj7giARmx7g+bzKTWjqNbBy+OQO3AiGPSsXvYOkp6OjM
+D86N2z7hYlUU6YYiaFxXU1dbxG4B9kiQtBidtFMxPeEXrU8XPhiAPp32GU4DoN1t
+2guIM6/Q8hpALGUvDiV8uo6FexEUn1P12De9FwIDAQABo4HZMIHWMAwGA1UdEwEB
+/wQCMAAwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMGEGA1Ud
+EQRaMFiCCWxvY2FsaG9zdIcEfwAAAYIWc2l0ZS5xdWFsLXRlc3QuZXhhbXBsZYIW
+YXV0aC5xdWFsLXRlc3QuZXhhbXBsZYIVYXBpLnF1YWwtdGVzdC5leGFtcGxlMB0G
+A1UdDgQWBBTaXXkdOVGNAB41Ti3wHqfNv//5NDAfBgNVHSMEGDAWgBQK/ymypBxW
+FY1TGHc+8yKa5c34fDANBgkqhkiG9w0BAQsFAAOCAYEArl23loOCtJIkUkqUOmGZ
+R1WE82hxyYaRh2pp6LZHZjBtsCwsxvFtxq2IT1HwnWXgH9W22F+CwKp8GEpxVoqr
+uzKQe8RANDNP7RE00dFgR97tHMJ22JW73WEpM9m7GZwImeC38OgmmQ2yO9OiWBzK
+Ytou+nDc9REndiGoZula7/prNi7R0YMAL6iVLNdONtpJMsrimtfbqd96QDzZlvtV
+pp3vn3/nR+hSjXfXIduxC+g9yDi4EwFpohyOsEmSI9n3CfLuY6G4Lf6erahXQmgb
+OePdM0fc1qCck9dmnaVuPgtnP/TxmMWaiz3bTQ89YVWVcg9HwgQNGk3d230duGZP
+fXQySY1kZF86eiEUVZlMQx+FQkQl+HlsaSctGxOsnb8EW24SjHoTP3MohGdaX5P0
+evsCaNaNoBiZHyPQvyFS07dk4NGrHQzjbexVgs2PH2aq4KapaJ8hp8XssJ4WG9YM
+wqZ4yGlqt+EGavLrZaQzmkr3czsEexjWpvyWnper69wa
+-----END CERTIFICATE-----
+subject=O = FitnessAnalyzer Rehearsal, CN = fa-qual-keycloak
+issuer=O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: RSA-PSS
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1669 bytes and written 395 bytes
+Verification: OK
+Verified peername: localhost
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 2048 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 656C5060E82BFEC8A984837AB6224EA2B36BB506B4FBBEDB3B9A6675D24AEACC
+    Session-ID-ctx: 
+    Resumption PSK: 069D2B09B34A567AFB325DA49E52BB9BDD3A61542FE8B1B809D5F687D636F18DA035AD215D1DFE78483FFEB49F1EE7DC
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 86400 (seconds)
+    TLS session ticket:
+    0000 - 1b 5c ee ed d5 ce 73 72-96 3f 10 6a 07 1b 68 d8   .\....sr.?.j..h.
+    0010 - a4 4a 98 28 39 1e 2a 0c-11 14 86 87 82 90 7c ef   .J.(9.*.......|.
+    0020 - 3f 80 a0 5f 4e c5 e4 e5-a9 fe b1 a1 71 3d 7f bb   ?.._N.......q=..
+    0030 - 13 1f 7c 84 77 39 44 9d-fa ae b0 e5 bf 28 3a be   ..|.w9D......(:.
+    0040 - 35 55 b5 9e cd 1c 7d fd-90 09 50 73 7f bf ae 36   5U....}...Ps...6
+    0050 - ee c1 e7 69 1b 09 9e d4-3d b1 61 f8 58 19 0d 27   ...i....=.a.X..'
+    0060 - c9 d6 24 f7 15 3f f2 bb-d2 b5 bc 98 fd 9a b6 08   ..$..?..........
+    0070 - e9 8c 1a 58 31 d8 ea 18-96 ba ff b0 db c7 dc 6c   ...X1..........l
+    0080 - 7b 17 26 bd cb ca cc 1a-9c 3f 22 3e 7a f1 38 5b   {.&......?">z.8[
+    0090 - a0 c0 e5 70 57 49 eb 66-fa 93 76 0c 5e 18 44 b7   ...pWI.f..v.^.D.
+    00a0 - e9 2e 63 06 7e 33 03 94-c7 be f1 e4 dc 3f 00 06   ..c.~3.......?..
+    00b0 - 2b ad 34 01 c9 8b e7 5d-94 ee c0 81 e1 cd 9a 0a   +.4....]........
+    00c0 - 5e c3 7c 17 eb a6 df e0-47 9d 68 45 68 98 52 42   ^.|.....G.hEh.RB
+    00d0 - 79 e6 4f b0 4e 45 8d 88-86 1d 73 3b e0 9f 52 95   y.O.NE....s;..R.
+    00e0 - 1f 35 5d d4 05 49 fb dd-5b 1d f8 c9 dc 08 32 91   .5]..I..[.....2.
+    00f0 - a2 78 1c 06 e0 aa 4c 6f-b0 b0 03 3e 23 f0 bb cb   .x....Lo...>#...
+    0100 - c1 18 af 79 1b b1 0a 78-a5 b9 79 60 e4 e5 0d d3   ...y...x..y`....
+    0110 - 54 61 fe 97 a1 3d df e5-ee f2 70 a9 d1 1e 8e 43   Ta...=....p....C
+    0120 - 48 07 89 cb dd 1a b2 5f-3c ac dd 98 e4 d7 f5 9b   H......_<.......
+    0130 - 90 39 c4 95 a2 de 06 3a-ee b0 58 6d ad 21 5d 52   .9.....:..Xm.!]R
+    0140 - 5a e5 91 6e 4a ac 54 7b-6d c2 00 82 df e0 4f 4d   Z..nJ.T{m.....OM
+    0150 - 5a 4d 0f 3a 42 dc 25 9c-60 1a 62 51 54 19 c5 c6   ZM.:B.%.`.bQT...
+    0160 - 55 91 4f 41 0a 1a e4 96-26 54 f2 9c c3 d7 7c 1f   U.OA....&T....|.
+    0170 - 46 76 6d 46 71 d2 fc 76-af b9 ba 95 cc 7d fd 0d   FvmFq..v.....}..
+    0180 - d7 52 53 96 1d 23 6f ff-88 bc 03 55 e6 74 4a c4   .RS..#o....U.tJ.
+    0190 - 9b b5 b5 b1 cc d7 c4 f4-d7 e0 a5 4e 05 ea 98 b3   ...........N....
+    01a0 - 2c c6 bd 28 a9 19 e3 03-1e 7a 99 de d2 7f c1 d4   ,..(.....z......
+    01b0 - 60 8e 38 93 67 38 f1 6e-03 a1 e6 53 17 bc 1b 55   `.8.g8.n...S...U
+    01c0 - 6e 3e 58 99 9b db e8 39-90 e7 aa 69 80 c6 6d 97   n>X....9...i..m.
+    01d0 - 65 e7 b9 35 ef 1e fb fb-5f 8e f3 70 37 99 c2 95   e..5...._..p7...
+    01e0 - 15 cf 88 26 2b 3c 03 00-82 54 f5 3a 19 48 09 04   ...&+<...T.:.H..
+    01f0 - 95 27 27 12 83 8b 1d 82-e2 2d 5b fb e0 ae 81 0e   .''......-[.....
+    0200 - 98 3e fd 66 4d 2a f3 1e-dd 96 80 7f 0c 7c 86 f3   .>.fM*.......|..
+    0210 - f5 0c 7d f6 77 60 26 a9-a7 51 29 13 c1 59 13 56   ..}.w`&..Q)..Y.V
+    0220 - df 6b 7c a3 ae d1 fb bc-3e 29 5d 67 26 bb 64 13   .k|.....>)]g&.d.
+    0230 - f1 a0 16 ba 58 1b f6 ca-7a b7 40 fe 94 a7 f0 d6   ....X...z.@.....
+    0240 - 34 92 d2 42 0f 9b 00 73-0d 67 27 f2 8f c1 2c b5   4..B...s.g'...,.
+    0250 - 8a 4b 2b 6b 33 2a 2f f0-9b b1 a3 b7 8b 19 80 8b   .K+k3*/.........
+    0260 - f1 75 0d 95 ae 06 3e 26-ee b2 53 8f 3f a2 68 b7   .u....>&..S.?.h.
+    0270 - f9 66 35 14 33 b3 68 7a-a3 bb 74 69 07 b6 ef 9b   .f5.3.hz..ti....
+    0280 - 50 23 ca 39 7d 42 42 58-a5 7f bf 91 c0 90 ec 06   P#.9}BBX........
+    0290 - 98 99 44 3c 73 65 49 fd-b7 eb 28 e9 e5 35 39 ba   ..D<seI...(..59.
+    02a0 - c1 c4 5d 77 1b 77 51 0e-b7 f8 c5 f0 f1 31 23 7a   ..]w.wQ......1#z
+    02b0 - 35 86 ff 5d 98 a2 27 4e-d3 25 a9 58 1a d1 63 a8   5..]..'N.%.X..c.
+    02c0 - 42 d4 ef 00 25 b5 1f 2b-b9 be d8 81 76 34 20 85   B...%..+....v4 .
+    02d0 - 15 db 10 fc f9 8e b4 c1-29 d0 6c 3b 4c 4c 82 df   ........).l;LL..
+    02e0 - f2 3c 46 76 74 11 bc bc-44 2f b6 db c0 bc bf 1e   .<Fvt...D/......
+    02f0 - 67 e0 67 d2 aa e1 3a 7f-67 89 0b 6b cf 1c c1 e3   g.g...:.g..k....
+    0300 - 11 3a 72 c7 27 33 03 83-a4 5b 31 0f 1b 56 d7 82   .:r.'3...[1..V..
+    0310 - 64 59 f7 94 c6 e9 bc e6-90 8f a3 d5 56 5e 98 bb   dY..........V^..
+    0320 - 80 a9 10 9f 83 73 58 1e-31 9d 78 ba 1e b2 d6 01   .....sX.1.x.....
+    0330 - b3 cc 1e dd 4d 53 cb ef-5e d5 af 90 75 1c fc 2f   ....MS..^...u../
+    0340 - 69 b6 54 ad 9c 98 f0 b2-be 60 ea e8 c9 90 ef 62   i.T......`.....b
+    0350 - 59 f4 81 55 ba 6b e5 45-f8 63 14 80 65 09 82 97   Y..U.k.E.c..e...
+    0360 - 76 d2 2b 37 1c 06 33 f1-e3 15 97 56 51 c1 52 48   v.+7..3....VQ.RH
+    0370 - 0f d8 c4 86 8d 62 8f 9b-d2 3f 57 de f2 47 79 79   .....b...?W..Gyy
+    0380 - e0 4f ce 59 66 33 06 1d-25 52 c5 00 f0 21 18 dd   .O.Yf3..%R...!..
+    0390 - 05 32 e6 bb 30 f6 59 7b-0c 24 eb 71 ce 67 06 97   .2..0.Y{.$.q.g..
+    03a0 - 8c 71 79 13 a6 78 13 04-18 02 3d 77 33 2b 82 69   .qy..x....=w3+.i
+    03b0 - 1d 3a b1 e8 e1 ad 67 6e-40 5c c8 74 f2 4c 33 81   .:....gn@\.t.L3.
+    03c0 - 63 99 9f db 1f c3 b2 40-63 bf ca 80 4b 25 a3 c5   c......@c...K%..
+    03d0 - 11 29 2a 78 1d 40 48 31-6a f3 b5 36 5e f8 a0 5b   .)*x.@H1j..6^..[
+    03e0 - e2 19 cf 7b dc 21 58 9d-b1 02 81 e4 1f e7 58 70   ...{.!X.......Xp
+    03f0 - 3f 97 d1 e2 aa 76 29 28-05 a3 61 92 68 4e 84 9e   ?....v)(..a.hN..
+    0400 - b1 25 26 37 f0 9c b3 33-86 ed f5 8e 9d 22 ee af   .%&7...3....."..
+    0410 - 02 b4 48 a7 5c e5 e3 32-5e 6b 70 31 ca d9 f3 4e   ..H.\..2^kp1...N
+    0420 - ea 6c 7b a4 12 0f 6e 1a-dc 3d fe 0b f5 03 07 fc   .l{...n..=......
+    0430 - 1f 6a 09 05 bc ca b9 dc-4b 20 ef a1 21 7e 8f 36   .j......K ..!~.6
+    0440 - 3e 7c 1d ad b8 74 46 dd-ee eb bc be 79 af 5c 1a   >|...tF.....y.\.
+    0450 - 55 bb b4 fc c6 6c 77 40-de 9b 87 15 33 93 9b f4   U....lw@....3...
+    0460 - 7c 86 26 25 04 a1 b4 06-cf 19 72 a9 75 10 5c 5f   |.&%......r.u.\_
+    0470 - 2a 40 04 33 29 f3 96 e1-ab 3a 8e fd cc 8f d4 6a   *@.3)....:.....j
+    0480 - 6a 13 85 b0 84 eb f7 51-49 78 c3 6e d8 85 5f d4   j......QIx.n.._.
+    0490 - 50 98 85 39 a5 5d 26 ae-18 b8 9e 92 4b 2a 3c 55   P..9.]&.....K*<U
+    04a0 - a1 41 98 ca a6 a9 59 9b-49 e1 50 48 0b 73 06 3d   .A....Y.I.PH.s.=
+    04b0 - 40 5b 31 b1 21 64 0f 08-6a fe 1c 9c 91 28 04 49   @[1.!d..j....(.I
+    04c0 - 64 82 a6 c8 8c 85 10 b7-95 ee bd f3 c6 66 27 b3   d............f'.
+    04d0 - 1b b4 a5 81 33 40 75 ef-85 f0 32 c1 ec 64 6c 41   ....3@u...2..dlA
+    04e0 - 4f ee 1f 55 15 c4 2b 37-59 6a 5e 65 f7 a2 66 44   O..U..+7Yj^e..fD
+    04f0 - 79 d6 a5 6c 1b 54 fa b4-fe f0 38 1d 9a ff 56 19   y..l.T....8...V.
+    0500 - 2f b4 df 09 d6 0a c8 a4-b9 ae 03 52 5e 22 f6 a1   /..........R^"..
+    0510 - 01 f2 63 2c e2 26 be 03-ac 6a 96 c3 86 03 8f 33   ..c,.&...j.....3
+    0520 - 50 fa b5 24 6a ba fb ee-02 29 aa 95 1f 5d e4 f0   P..$j....)...]..
+    0530 - cd 7d 15 93 2b 08 15 fc-7b f6 6a 2b 5d 3a c9 f5   .}..+...{.j+]:..
+    0540 - 30 35 47 1e b9 97 78 b0-7e 48 49 c8 fb 8a f5 2b   05G...x.~HI....+
+    0550 - fd 61 7e 29 9a 6c 7b 50-87 1f 90 5d ff 51 c0 b7   .a~).l{P...].Q..
+    0560 - 7a 5c e9 7e de 49 48 d8-c2 36 6b 07 1c a0 03 e6   z\.~.IH..6k.....
+    0570 - b1 69 97 ee                                       .i..
+
+    Start Time: 1796532350
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+# stderr:
+depth=1 O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+verify return:1
+depth=0 O = FitnessAnalyzer Rehearsal, CN = fa-qual-keycloak
+verify return:1
+DONE
+
+# SNI/test-hostname auth.qual-test.example verification (no hosts file change)
+CONNECTED(00000158)
+---
+Certificate chain
+ 0 s:O = FitnessAnalyzer Rehearsal, CN = fa-qual-keycloak
+   i:O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Dec  6 04:14:02 2026 GMT; NotAfter: Mar 10 04:14:02 2029 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIEbTCCAtWgAwIBAgIUV0KMrClYfupjyEHa7z2ck/zdskkwDQYJKoZIhvcNAQEL
+BQAwRjEiMCAGA1UECgwZRml0bmVzc0FuYWx5emVyIFJlaGVhcnNhbDEgMB4GA1UE
+AwwXRkEgUXVhbC0zLjQgSW50ZXJuYWwgQ0EwHhcNMjYxMjA2MDQxNDAyWhcNMjkw
+MzEwMDQxNDAyWjA/MSIwIAYDVQQKDBlGaXRuZXNzQW5hbHl6ZXIgUmVoZWFyc2Fs
+MRkwFwYDVQQDDBBmYS1xdWFsLWtleWNsb2FrMIIBIjANBgkqhkiG9w0BAQEFAAOC
+AQ8AMIIBCgKCAQEA3wNE8AWaQgrhFonzdm5pvjuMLubaPiqtCAUuKQYpz+wRdVgz
+QS8eGIUadVhQS8RaXAGAOZBGaHTNXqNl9P72H1OE9lBfvy0VL6/WWBsxUlqhEY03
+DTBSvWBa7DaJagyMKy8TD7xDBLDkBLrEB4QMqvNlwTuj67D9SUSYH6vi6vb/KJLu
+Z0D9cWqB0xh0HlcFP68fvj7giARmx7g+bzKTWjqNbBy+OQO3AiGPSsXvYOkp6OjM
+D86N2z7hYlUU6YYiaFxXU1dbxG4B9kiQtBidtFMxPeEXrU8XPhiAPp32GU4DoN1t
+2guIM6/Q8hpALGUvDiV8uo6FexEUn1P12De9FwIDAQABo4HZMIHWMAwGA1UdEwEB
+/wQCMAAwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMGEGA1Ud
+EQRaMFiCCWxvY2FsaG9zdIcEfwAAAYIWc2l0ZS5xdWFsLXRlc3QuZXhhbXBsZYIW
+YXV0aC5xdWFsLXRlc3QuZXhhbXBsZYIVYXBpLnF1YWwtdGVzdC5leGFtcGxlMB0G
+A1UdDgQWBBTaXXkdOVGNAB41Ti3wHqfNv//5NDAfBgNVHSMEGDAWgBQK/ymypBxW
+FY1TGHc+8yKa5c34fDANBgkqhkiG9w0BAQsFAAOCAYEArl23loOCtJIkUkqUOmGZ
+R1WE82hxyYaRh2pp6LZHZjBtsCwsxvFtxq2IT1HwnWXgH9W22F+CwKp8GEpxVoqr
+uzKQe8RANDNP7RE00dFgR97tHMJ22JW73WEpM9m7GZwImeC38OgmmQ2yO9OiWBzK
+Ytou+nDc9REndiGoZula7/prNi7R0YMAL6iVLNdONtpJMsrimtfbqd96QDzZlvtV
+pp3vn3/nR+hSjXfXIduxC+g9yDi4EwFpohyOsEmSI9n3CfLuY6G4Lf6erahXQmgb
+OePdM0fc1qCck9dmnaVuPgtnP/TxmMWaiz3bTQ89YVWVcg9HwgQNGk3d230duGZP
+fXQySY1kZF86eiEUVZlMQx+FQkQl+HlsaSctGxOsnb8EW24SjHoTP3MohGdaX5P0
+evsCaNaNoBiZHyPQvyFS07dk4NGrHQzjbexVgs2PH2aq4KapaJ8hp8XssJ4WG9YM
+wqZ4yGlqt+EGavLrZaQzmkr3czsEexjWpvyWnper69wa
+-----END CERTIFICATE-----
+subject=O = FitnessAnalyzer Rehearsal, CN = fa-qual-keycloak
+issuer=O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: RSA-PSS
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1669 bytes and written 408 bytes
+Verification: OK
+Verified peername: auth.qual-test.example
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 2048 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 7CF277487EE6C18B16E4D2756B4ECD795C50DE0DBD3BBF832A093E79E3F0F847
+    Session-ID-ctx: 
+    Resumption PSK: 97D4D71048BDEACD0096B353B12B0B7F995971D552D5D037CDC09F5A3A14AA57C3D5DA6D152F51540E33597155BA6339
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 86400 (seconds)
+    TLS session ticket:
+    0000 - 1a 9e 68 a1 e4 78 8c 19-a9 d6 a6 ae 4c 5a 02 77   ..h..x......LZ.w
+    0010 - 58 97 22 b0 f9 cc 89 4c-27 84 8b fd d3 0f 08 dd   X."....L'.......
+    0020 - b0 a7 43 9c 8e 4f ce fb-ca 41 0e 4f 2e 52 94 d0   ..C..O...A.O.R..
+    0030 - af 74 35 bc 8d 17 49 71-f9 68 f5 45 2d 3d c3 ef   .t5...Iq.h.E-=..
+    0040 - 03 b9 85 d4 da 2d 84 fb-12 2b f4 f7 75 05 05 7c   .....-...+..u..|
+    0050 - 53 ed 09 83 8e 29 d5 94-4c f0 49 06 7b 89 ca e1   S....)..L.I.{...
+    0060 - a6 55 0c 5f b9 4f e1 3b-ed 70 2b 20 c6 f5 fd 16   .U._.O.;.p+ ....
+    0070 - 97 64 3f 0b 0c 79 76 3b-5f fd 62 89 fc ad 19 b6   .d?..yv;_.b.....
+    0080 - 48 3b b4 4b f9 0d eb b4-7e 98 df fa ec f4 e2 7e   H;.K....~......~
+    0090 - b7 2d b4 7a 38 5a 5a 3c-21 73 bc 25 3c c8 fb 38   .-.z8ZZ<!s.%<..8
+    00a0 - 99 3f c6 b4 16 ec 46 41-90 c5 d0 51 a0 11 53 78   .?....FA...Q..Sx
+    00b0 - 8c 3f b2 a6 2d ab 4a 2a-9c 58 41 cf 78 66 0c c2   .?..-.J*.XA.xf..
+    00c0 - 4c 74 c7 76 b8 28 aa c3-db 67 ad d8 e2 a7 b6 2e   Lt.v.(...g......
+    00d0 - d3 48 bb 28 07 79 5b 75-4e 75 89 46 10 35 5b 0b   .H.(.y[uNu.F.5[.
+    00e0 - d8 7b 4a 6d 29 5f c7 80-0c 88 f2 de 47 14 e4 80   .{Jm)_......G...
+    00f0 - 5f 14 c9 e5 97 e8 0e d7-0f bd 86 46 6d 8f 4d f9   _..........Fm.M.
+    0100 - a9 85 b0 b9 29 18 c2 a1-29 a9 8c a7 cf 5e db dc   ....)...)....^..
+    0110 - e5 94 e7 b3 7d ee 63 7f-c5 b5 e7 a8 bd 67 4a f3   ....}.c......gJ.
+    0120 - 7b a1 13 36 e1 6a 4a 89-9f 25 0b 4c e9 b4 b3 7e   {..6.jJ..%.L...~
+    0130 - 06 2b f0 ad 59 45 a5 c9-a8 ee 60 af 9b b7 76 8d   .+..YE....`...v.
+    0140 - 95 ef e5 9e 4e 0c a9 ee-a6 fc d8 cd a8 29 66 ee   ....N........)f.
+    0150 - 97 bd 43 11 b8 3e 11 b4-7c 45 33 93 a0 c6 1f c2   ..C..>..|E3.....
+    0160 - 07 9d cd ca 4e ca b2 bc-b6 86 f9 5e 8e 38 f9 f2   ....N......^.8..
+    0170 - a5 86 04 f8 e2 9e 11 f2-b9 8e dc 39 cd ad 61 28   ...........9..a(
+    0180 - 00 a0 34 a6 ae 7b 78 1b-0f 6d d6 48 e0 a2 6b 68   ..4..{x..m.H..kh
+    0190 - bf e2 06 ce a2 b6 ec 81-03 e4 6a f0 aa 79 3b 9e   ..........j..y;.
+    01a0 - b1 36 98 c6 67 b0 41 ee-51 e9 4f 17 ac 93 c4 f7   .6..g.A.Q.O.....
+    01b0 - 13 d5 93 e6 db 63 99 2d-11 fc 6a 5b 60 71 f5 aa   .....c.-..j[`q..
+    01c0 - 76 44 e9 11 b4 41 6f 18-d1 a2 c5 36 03 fd 00 ec   vD...Ao....6....
+    01d0 - 40 1f 7a 80 98 87 56 85-f0 46 26 0d 82 25 06 4c   @.z...V..F&..%.L
+    01e0 - d6 da a1 c0 81 eb 57 7a-ec 2d 97 e8 07 16 bc 49   ......Wz.-.....I
+    01f0 - 08 b2 f9 ac a3 1c ac 7a-28 e9 b2 a3 a7 d6 2a 73   .......z(.....*s
+    0200 - 7f 93 67 13 c6 0e 0d 97-eb 07 e2 54 37 e7 5f 91   ..g........T7._.
+    0210 - b3 d4 4a ac 4e 6f 1d e1-10 c6 a4 36 6d 43 8a 36   ..J.No.....6mC.6
+    0220 - f8 ad 61 52 03 70 63 99-37 e3 93 d6 b0 93 d6 8f   ..aR.pc.7.......
+    0230 - d6 7b 3c 7e 6b 5e 38 2a-95 ef e8 18 49 22 b1 fd   .{<~k^8*....I"..
+    0240 - 62 54 e4 82 78 c7 cf 40-e9 98 23 18 78 c6 c1 be   bT..x..@..#.x...
+    0250 - 8a 2b 18 43 ea ca 98 6e-8f ad b2 e6 56 13 f6 56   .+.C...n....V..V
+    0260 - d9 9f 90 72 66 68 12 cf-a5 4b 5d 19 06 20 15 4c   ...rfh...K].. .L
+    0270 - 84 72 cc 6e 7a 42 fd 45-dd 6b 87 f2 28 4e 80 0b   .r.nzB.E.k..(N..
+    0280 - 72 45 37 a8 b8 ba 2c 09-92 c9 9c f5 86 e9 66 48   rE7...,.......fH
+    0290 - 4b 40 a8 8b 07 5b 4e d7-9a ba 8b 23 6c 4e 89 1f   K@...[N....#lN..
+    02a0 - 98 0a 6d ab 80 6e e4 f0-20 50 6f 09 80 98 28 eb   ..m..n.. Po...(.
+    02b0 - b1 a0 af 19 34 08 8a 21-a0 5e ff 2e 45 df eb b4   ....4..!.^..E...
+    02c0 - 7a 90 01 7e ec f1 5c ca-b7 2a 7c eb da d9 e0 fc   z..~..\..*|.....
+    02d0 - 9a 40 08 44 82 2b 26 c5-45 e9 a7 88 fb 26 50 0e   .@.D.+&.E....&P.
+    02e0 - e0 e0 80 a4 fc 39 f0 f1-60 9c 26 6f 1e da 56 ac   .....9..`.&o..V.
+    02f0 - 06 fa 6e 09 1a b4 cb 02-b0 52 81 87 a0 75 bf 3a   ..n......R...u.:
+    0300 - d7 a7 e7 49 b4 4c 92 35-ce 2c a3 e5 c5 3c 60 c4   ...I.L.5.,...<`.
+    0310 - 88 09 57 df df 14 b4 bb-cd ed 8a 08 49 04 96 01   ..W.........I...
+    0320 - 48 2e b4 fd b7 e2 fe 38-88 9a 74 eb 72 cf d8 fc   H......8..t.r...
+    0330 - 17 03 20 a6 1a db 26 bf-3f 02 60 47 35 ba e7 0a   .. ...&.?.`G5...
+    0340 - 9c 4a aa 24 a3 f2 6a 70-08 6b 2e f8 32 dc 24 5d   .J.$..jp.k..2.$]
+    0350 - af 18 0f 6b 6e 4d d7 ac-83 62 85 ad 2d f2 6c 5e   ...knM...b..-.l^
+    0360 - f8 83 6f a5 c2 ce 52 5e-44 0f 99 4b 4e da 96 40   ..o...R^D..KN..@
+    0370 - e9 ff 8e ae 42 eb f1 14-40 1d 13 00 a2 11 4d 28   ....B...@.....M(
+    0380 - a0 19 f5 95 f0 39 f3 dc-9c e9 62 44 03 f6 e4 09   .....9....bD....
+    0390 - 89 63 00 42 9a fc e8 98-72 c0 b1 ac 96 1c ed cc   .c.B....r.......
+    03a0 - 05 33 b1 dd 51 35 35 a7-be af 00 e7 b4 72 da 48   .3..Q55......r.H
+    03b0 - d9 6b b1 da 94 df 90 a3-64 14 f2 42 97 40 3c 20   .k......d..B.@< 
+    03c0 - 4e 6d c6 e1 b4 22 78 19-c0 f8 2e 3f 3e 78 f3 58   Nm..."x....?>x.X
+    03d0 - 42 8c cc 99 dd 01 29 18-a3 2a ce 57 f9 8c 27 e5   B.....)..*.W..'.
+    03e0 - 08 bb 9a ce b5 a6 12 3b-d9 9e 2e 17 11 0b 71 55   .......;......qU
+    03f0 - b8 4d fb 93 99 9d 55 83-fd 3e b1 3c e9 f4 31 d5   .M....U..>.<..1.
+    0400 - 06 b3 7c 19 f4 db 1a 5b-7c a7 90 4d 08 a7 c1 c5   ..|....[|..M....
+    0410 - 10 7b e9 29 f1 3e 8d 50-a5 b9 38 d2 7a ab 9e 87   .{.).>.P..8.z...
+    0420 - 9b bc 62 54 ce 81 fb 5f-ea f5 d5 5a 18 35 2c 6e   ..bT..._...Z.5,n
+    0430 - 85 b1 50 f1 ba f8 5b e2-d9 d9 52 51 a0 d8 45 53   ..P...[...RQ..ES
+    0440 - 9b e2 7c e0 15 c5 14 36-2f d7 2c 54 f0 7c 58 84   ..|....6/.,T.|X.
+    0450 - 72 fb 29 a5 f5 84 89 98-c7 fd 3f 74 be f0 d3 99   r.).......?t....
+    0460 - 78 bd 8a f9 5d 52 f8 cb-fb 85 1b f0 ee 01 7b d3   x...]R........{.
+    0470 - 7f 8b 87 51 e0 32 94 46-12 53 43 1f 7e a7 5c e7   ...Q.2.F.SC.~.\.
+    0480 - ae 8a 2a 3a 5b 1a 9f f1-fa 89 c8 3a dd 01 37 9d   ..*:[......:..7.
+    0490 - eb 10 fc 70 74 cf c3 ff-0a e6 e4 2a 2a c8 90 db   ...pt......**...
+    04a0 - 44 03 e8 f5 e6 eb 64 d9-8d ee c7 a5 56 5c e2 a0   D.....d.....V\..
+    04b0 - 96 d7 b9 f1 10 8d 16 34-ba 7c 76 35 60 bc 03 ce   .......4.|v5`...
+    04c0 - f4 57 86 30 d9 78 02 f4-24 6a ae ea dd 43 dc cd   .W.0.x..$j...C..
+    04d0 - 92 ee e8 8c c1 b8 02 06-08 6d 0b 9e df 90 cf cf   .........m......
+    04e0 - 8c 80 12 dd a8 33 0b 15-96 27 5a 91 f4 61 c3 50   .....3...'Z..a.P
+    04f0 - b0 08 91 97 5d 79 5a d2-e2 19 78 9c d8 ca 67 a2   ....]yZ...x...g.
+    0500 - 2f a8 81 b1 fa 7c c3 83-19 05 23 83 e2 6a 55 8b   /....|....#..jU.
+    0510 - f0 f2 87 d8 ec d3 b9 43-f3 1a 7f 52 95 ec 62 9d   .......C...R..b.
+    0520 - f8 f9 25 41 9f 42 26 5f-35 a2 0e 7a 30 24 c4 5d   ..%A.B&_5..z0$.]
+    0530 - 17 41 50 b5 ac 28 51 8e-7f 4b f5 a6 9a 3e 6f 51   .AP..(Q..K...>oQ
+    0540 - 7b cb 6f 86 71 83 a8 77-5a 0b d6 73 db 78 c3 87   {.o.q..wZ..s.x..
+    0550 - 18 10 34 ec 35 9e 87 8c-d8 ff e1 89 a8 63 e2 c2   ..4.5........c..
+    0560 - f9 ca 3a 9d 3c 77 e3 58-cd 36 8c 72 35 42 a2 c7   ..:.<w.X.6.r5B..
+    0570 - c5 d1 f4 ee b9 0f 9e 62-2f 31 0a 5c 7c a5 c9 53   .......b/1.\|..S
+    0580 - a8                                                .
+
+    Start Time: 1796532351
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+
+depth=1 O = FitnessAnalyzer Rehearsal, CN = FA Qual-3.4 Internal CA
+verify return:1
+depth=0 O = FitnessAnalyzer Rehearsal, CN = fa-qual-keycloak
+verify return:1
+DONE

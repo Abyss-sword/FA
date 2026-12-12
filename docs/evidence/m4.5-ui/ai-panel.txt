@@ -1,0 +1,102 @@
+NODE|ControlType.Button|收起侧边栏|7,9 31x35
+NODE|ControlType.Text|<|17,11 11x29
+NODE|ControlType.MenuItem|文件|73,6 51x35
+NODE|ControlType.Text|文件|84,12 29x23
+NODE|ControlType.Text|文件|84,12 29x23
+NODE|ControlType.MenuItem|编辑|126,6 51x35
+NODE|ControlType.Text|编辑|137,12 29x23
+NODE|ControlType.Text|编辑|137,12 29x23
+NODE|ControlType.MenuItem|视图|179,6 51x35
+NODE|ControlType.Text|视图|190,12 29x23
+NODE|ControlType.Text|视图|190,12 29x23
+NODE|ControlType.MenuItem|帮助|232,6 51x35
+NODE|ControlType.Text|帮助|243,12 29x23
+NODE|ControlType.Text|帮助|243,12 29x23
+NODE|ControlType.Button|—|1287,7 45x38
+NODE|ControlType.Text|—|1302,11 15x28
+NODE|ControlType.Button|□|1336,7 45x38
+NODE|ControlType.Text|□|1350,11 17x28
+NODE|ControlType.Button|✕|1385,7 45x38
+NODE|ControlType.Text|✕|1399,11 17x28
+NODE|ControlType.Text|Fitness Analyzer|52,69 131x32
+NODE|ControlType.Text|Fitness Analyzer|54,69 129x28
+NODE|ControlType.Text|训练|18,112 32x41
+NODE|ControlType.Text|训练|25,127 25x20
+NODE|ControlType.Button|管理动作|18,164 177x43
+NODE|ControlType.Text|管理动作|43,173 58x23
+NODE|ControlType.Button|训练日历|18,216 177x43
+NODE|ControlType.Text|训练日历|43,225 58x23
+NODE|ControlType.Button|周期计划|18,268 177x43
+NODE|ControlType.Text|周期计划|43,277 58x23
+NODE|ControlType.Text|数据|18,320 32x41
+NODE|ControlType.Text|数据|25,335 25x20
+NODE|ControlType.Button|照片时间轴|18,372 177x43
+NODE|ControlType.Text|照片时间轴|43,381 72x23
+NODE|ControlType.Button|回收站|18,424 177x43
+NODE|ControlType.Text|回收站|43,433 44x23
+NODE|ControlType.Button|备份/导入|18,476 177x43
+NODE|ControlType.Text|备份/导入|43,485 64x23
+NODE|ControlType.Button|刷新数据|18,528 177x43
+NODE|ControlType.Text|刷新数据|43,537 58x23
+NODE|ControlType.Text|系统|18,580 32x41
+NODE|ControlType.Text|系统|25,595 25x20
+NODE|ControlType.Button|设置|18,632 177x43
+NODE|ControlType.Text|设置|43,641 29x23
+NODE|ControlType.Button|导出日志|18,684 177x43
+NODE|ControlType.Text|导出日志|43,693 58x23
+NODE|ControlType.Button|+ 开启新对话|229,194 211x43
+NODE|ControlType.Text|+ 开启新对话|296,204 77x21
+NODE|ControlType.Button|导入旧对话|229,244 211x41
+NODE|ControlType.Text|导入旧对话|301,253 67x21
+NODE|ControlType.Text|历史对话|229,292 53x24
+NODE|ControlType.Text|历史对话|231,296 49x20
+NODE|ControlType.Button|未命名对话|230,326 209x39
+NODE|ControlType.Text|未命名对话|240,334 67x21
+NODE|ControlType.Text|运行时: LEGACY_OFFLINE|475,196 171x23
+NODE|ControlType.Text|运行时: LEGACY_OFFLINE|475,196 171x23
+NODE|ControlType.CheckBox|发送前预览外发内容|655,196 157x24
+NODE|ControlType.Text|发送前预览外发内容|682,196 130x23
+NODE|ControlType.Button|记忆|821,188 61x41
+NODE|ControlType.Text|记忆|838,197 27x21
+NODE|ControlType.Button|设置|891,188 61x41
+NODE|ControlType.Text|设置|908,197 27x21
+NODE|ControlType.Button|停止|961,188 61x41
+NODE|ControlType.Text|停止|978,197 27x21
+NODE|ControlType.Button|重试|1031,188 61x41
+NODE|ControlType.Text|重试|1048,197 27x21
+NODE|ControlType.Text|AI 分析教练|883,466 131x41
+NODE|ControlType.Text|AI 分析教练|883,466 131x41
+NODE|ControlType.Text|基于你的训练/身体/饮食数据回答，并生成可确认的日程提案；无 Key 时使用离线规则建议。|661,516 575x21
+NODE|ControlType.Text|基于你的训练/身体/饮食数据回答，并生成可确认的日程提案；无 Key 时使用离线规则建议。|677,516 544x21
+NODE|ControlType.Text|输入你的问题，Enter 发送，Shift+Enter 换行|542,800 764x23
+NODE|ControlType.Button|↑|1335,791 42x43
+NODE|ControlType.Text|↑|1347,797 18x29
+NODE|ControlType.Text|就绪：无 Key 时使用离线确定性建议|475,860 233x23
+NODE|ControlType.Text|就绪：无 Key 时使用离线确定性建议|475,860 233x23
+NODE|ControlType.TabItem|概览|218,127 161x39
+NODE|ControlType.Text|概览|284,135 29x23
+NODE|ControlType.Text|概览|284,135 29x23
+NODE|ControlType.TabItem|综合报告|379,127 161x39
+NODE|ControlType.Text|综合报告|431,135 58x23
+NODE|ControlType.Text|综合报告|431,135 58x23
+NODE|ControlType.TabItem|深度分析|540,127 161x39
+NODE|ControlType.Text|深度分析|592,135 58x23
+NODE|ControlType.Text|深度分析|592,135 58x23
+NODE|ControlType.TabItem|AI分析|701,127 161x39
+NODE|ControlType.Text|AI分析|760,135 43x23
+NODE|ControlType.Text|AI分析|760,135 43x23
+NODE|ControlType.TabItem|今日|245,66 101x59
+NODE|ControlType.Text|今日|281,84 29x23
+NODE|ControlType.Text|今日|281,84 29x23
+NODE|ControlType.TabItem|训练|346,66 101x59
+NODE|ControlType.Text|训练|382,84 29x23
+NODE|ControlType.Text|训练|382,84 29x23
+NODE|ControlType.TabItem|饮食|447,66 101x59
+NODE|ControlType.Text|饮食|483,84 29x23
+NODE|ControlType.Text|饮食|483,84 29x23
+NODE|ControlType.TabItem|进展|548,66 101x59
+NODE|ControlType.Text|进展|584,84 29x23
+NODE|ControlType.Text|进展|584,84 29x23
+NODE|ControlType.TabItem|教练|649,66 101x59
+NODE|ControlType.Text|教练|685,84 29x23
+NODE|ControlType.Text|教练|685,84 29x23

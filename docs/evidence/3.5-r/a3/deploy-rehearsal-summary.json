@@ -1,0 +1,16 @@
+﻿{
+    "generatedAt":  "2026-12-07T01:30:21.2481506Z",
+    "pass":  17,
+    "fail":  2,
+    "docker":  "not installed - compose runtime unverified",
+    "nginx":  "not installed - nginx -t / real traffic unverified",
+    "postgres":  "shared local PostgreSQL 16.8, disposable databases (initdb blocked by host ACL permission)",
+    "encryption":  "openssl AES-256-CBC PBKDF2 stands in for backup.sh gpg (gpg not installed)",
+    "external":  [
+                     "DNS",
+                     "trusted TLS CA",
+                     "SMTP delivery",
+                     "object storage",
+                     "public ingress"
+                 ]
+}

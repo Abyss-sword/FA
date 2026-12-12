@@ -1,0 +1,164 @@
+NODE|ControlType.Button|收起侧边栏|316,57 31x35
+NODE|ControlType.Text|<|326,59 11x29
+NODE|ControlType.MenuItem|文件|382,54 51x35
+NODE|ControlType.Text|文件|393,60 29x23
+NODE|ControlType.Text|文件|393,60 29x23
+NODE|ControlType.MenuItem|编辑|435,54 51x35
+NODE|ControlType.Text|编辑|446,60 29x23
+NODE|ControlType.Text|编辑|446,60 29x23
+NODE|ControlType.MenuItem|视图|488,54 51x35
+NODE|ControlType.Text|视图|499,60 29x23
+NODE|ControlType.Text|视图|499,60 29x23
+NODE|ControlType.MenuItem|帮助|541,54 51x35
+NODE|ControlType.Text|帮助|552,60 29x23
+NODE|ControlType.Text|帮助|552,60 29x23
+NODE|ControlType.Button|—|1459,55 45x38
+NODE|ControlType.Text|—|1474,59 15x28
+NODE|ControlType.Button|□|1508,55 45x38
+NODE|ControlType.Text|□|1522,59 17x28
+NODE|ControlType.Button|✕|1557,55 45x38
+NODE|ControlType.Text|✕|1571,59 17x28
+NODE|ControlType.Text|Fitness Analyzer|361,117 131x32
+NODE|ControlType.Text|Fitness Analyzer|363,117 129x28
+NODE|ControlType.Text|训练|327,160 32x41
+NODE|ControlType.Text|训练|334,175 25x20
+NODE|ControlType.Button|管理动作|327,212 177x43
+NODE|ControlType.Text|管理动作|352,221 58x23
+NODE|ControlType.Button|训练日历|327,264 177x43
+NODE|ControlType.Text|训练日历|352,273 58x23
+NODE|ControlType.Button|周期计划|327,316 177x43
+NODE|ControlType.Text|周期计划|352,325 58x23
+NODE|ControlType.Text|数据|327,368 32x41
+NODE|ControlType.Text|数据|334,383 25x20
+NODE|ControlType.Button|照片时间轴|327,420 177x43
+NODE|ControlType.Text|照片时间轴|352,429 72x23
+NODE|ControlType.Button|回收站|327,472 177x43
+NODE|ControlType.Text|回收站|352,481 44x23
+NODE|ControlType.Button|备份/导入|327,524 177x43
+NODE|ControlType.Text|备份/导入|352,533 64x23
+NODE|ControlType.Button|刷新数据|327,576 177x43
+NODE|ControlType.Text|刷新数据|352,585 58x23
+NODE|ControlType.Text|系统|327,628 32x41
+NODE|ControlType.Text|系统|334,643 25x20
+NODE|ControlType.Button|设置|327,680 177x43
+NODE|ControlType.Text|设置|352,689 29x23
+NODE|ControlType.Button|导出日志|327,732 177x43
+NODE|ControlType.Text|导出日志|352,741 58x23
+NODE|ControlType.Text|饮食|554,199 40x31
+NODE|ControlType.Text|饮食|554,199 40x31
+NODE|ControlType.Text|今日摄入 / 目标|573,274 99x23
+NODE|ControlType.Text|今日摄入 / 目标|573,274 99x23
+NODE|ControlType.Button|复制昨日|1470,267 75x39
+NODE|ControlType.Text|复制昨日|1481,275 53x21
+NODE|ControlType.Text|650 / 2115|573,315 107x35
+NODE|ControlType.Text|650 / 2115|573,315 107x35
+NODE|ControlType.Text|kcal|573,352 27x21
+NODE|ControlType.Text|kcal|573,352 27x21
+NODE|ControlType.Text|45 / 113|709,315 82x35
+NODE|ControlType.Text|45 / 113|709,315 82x35
+NODE|ControlType.Text|g 蛋白质|709,352 51x21
+NODE|ControlType.Text|g 蛋白质|709,352 51x21
+NODE|ControlType.Text|70 / 284|820,315 82x35
+NODE|ControlType.Text|70 / 284|820,315 82x35
+NODE|ControlType.Text|g 碳水|820,352 38x21
+NODE|ControlType.Text|g 碳水|820,352 38x21
+NODE|ControlType.Text|15 / 59|931,315 69x35
+NODE|ControlType.Text|15 / 59|931,315 69x35
+NODE|ControlType.Text|g 脂肪|931,352 38x21
+NODE|ControlType.Text|g 脂肪|931,352 38x21
+NODE|ControlType.Text|早餐|571,427 29x23
+NODE|ControlType.Text|早餐|571,427 29x23
+NODE|ControlType.Text|0 条 · 0 kcal|571,457 80x21
+NODE|ControlType.Text|0 条 · 0 kcal|571,457 80x21
+NODE|ControlType.Button|复制昨日该餐|571,485 102x39
+NODE|ControlType.Text|复制昨日该餐|582,493 80x21
+NODE|ControlType.Button|+|680,485 30x39
+NODE|ControlType.Text|+|691,493 8x21
+NODE|ControlType.Text|午餐|817,427 29x23
+NODE|ControlType.Text|午餐|817,427 29x23
+NODE|ControlType.Text|1 条 · 650 kcal|817,457 96x21
+NODE|ControlType.Text|1 条 · 650 kcal|817,457 95x21
+NODE|ControlType.Text|· 鸡胸肉米饭  650 kcal|817,485 141x21
+NODE|ControlType.Text|· 鸡胸肉米饭  650 kcal|817,485 141x21
+NODE|ControlType.Button|×|1032,485 25x24
+NODE|ControlType.Text|×|1038,486 13x20
+NODE|ControlType.Button|复制昨日该餐|817,514 102x39
+NODE|ControlType.Text|复制昨日该餐|828,522 80x21
+NODE|ControlType.Button|+|926,514 30x39
+NODE|ControlType.Text|+|937,522 8x21
+NODE|ControlType.Text|晚餐|1104,427 29x23
+NODE|ControlType.Text|晚餐|1104,427 29x23
+NODE|ControlType.Text|0 条 · 0 kcal|1104,457 80x21
+NODE|ControlType.Text|0 条 · 0 kcal|1104,457 80x21
+NODE|ControlType.Button|复制昨日该餐|1104,485 102x39
+NODE|ControlType.Text|复制昨日该餐|1115,493 80x21
+NODE|ControlType.Button|+|1213,485 30x39
+NODE|ControlType.Text|+|1224,493 8x21
+NODE|ControlType.Text|加餐|1349,427 29x23
+NODE|ControlType.Text|加餐|1349,427 29x23
+NODE|ControlType.Text|0 条 · 0 kcal|1349,457 80x21
+NODE|ControlType.Text|0 条 · 0 kcal|1349,457 80x21
+NODE|ControlType.Button|复制昨日该餐|1349,485 102x39
+NODE|ControlType.Text|复制昨日该餐|1360,493 80x21
+NODE|ControlType.Button|+|1458,485 30x39
+NODE|ControlType.Text|+|1469,493 8x21
+NODE|ControlType.Edit||548,582 211x55
+NODE|ControlType.Edit||764,588 84x41
+NODE|ControlType.Text|份量 g|777,597 41x23
+NODE|ControlType.Edit||859,588 142x41
+NODE|ControlType.Text|总热量 kcal|872,597 75x23
+NODE|ControlType.ComboBox||1012,586 122x47
+NODE|ControlType.Text|早餐|1031,597 29x23
+NODE|ControlType.Button|添加|1145,589 61x41
+NODE|ControlType.Text|添加|1162,598 27x21
+NODE|ControlType.Text|可选（每 100g）|554,650 100x21
+NODE|ControlType.Text|可选（每 100g）|554,650 100x21
+NODE|ControlType.Edit||665,640 93x41
+NODE|ControlType.Text|蛋白 g|678,649 41x23
+NODE|ControlType.Edit||769,640 93x41
+NODE|ControlType.Text|碳水 g|782,649 41x23
+NODE|ControlType.Edit||873,640 93x41
+NODE|ControlType.Text|脂肪 g|886,649 41x23
+NODE|ControlType.Text|填份量按每 100g 换算；份量留空则按整份合计记录|554,699 302x21
+NODE|ControlType.Text|填份量按每 100g 换算；份量留空则按整份合计记录|554,699 302x21
+NODE|ControlType.Button|打开饮食记录与安排|1410,690 155x41
+NODE|ControlType.Text|打开饮食记录与安排|1427,699 120x21
+NODE|ControlType.Text|最近 / 常吃|571,764 70x23
+NODE|ControlType.Text|最近 / 常吃|571,764 70x23
+NODE|ControlType.Button|鸡胸肉米饭 · 650 kcal|571,796 160x39
+NODE|ControlType.Text|鸡胸肉米饭 · 650 kcal|582,804 138x21
+NODE|ControlType.Text|近 7 天热量|573,887 73x23
+NODE|ControlType.Text|近 7 天热量|573,887 73x23
+NODE|ControlType.Text|24|584,1039 16x21
+NODE|ControlType.Text|24|584,1039 16x21
+NODE|ControlType.Text|25|637,1039 16x21
+NODE|ControlType.Text|25|637,1039 16x21
+NODE|ControlType.Text|26|690,1039 16x21
+NODE|ControlType.Text|26|690,1039 16x21
+NODE|ControlType.Text|27|743,1039 16x21
+NODE|ControlType.Text|27|743,1039 16x21
+NODE|ControlType.Text|28|796,1039 16x21
+NODE|ControlType.Text|28|796,1039 16x21
+NODE|ControlType.Text|29|849,1039 16x21
+NODE|ControlType.Text|29|849,1039 16x21
+NODE|ControlType.Text|650|899,921 23x21
+NODE|ControlType.Text|650|899,921 23x21
+NODE|ControlType.Text|30|902,1039 16x21
+NODE|ControlType.Text|30|902,1039 16x21
+NODE|ControlType.Button|increment|1597,933 14x2
+NODE|ControlType.Button|decrement|1597,173 14x2
+NODE|ControlType.TabItem|今日|554,114 101x59
+NODE|ControlType.Text|今日|590,132 29x23
+NODE|ControlType.Text|今日|590,132 29x23
+NODE|ControlType.TabItem|训练|655,114 101x59
+NODE|ControlType.Text|训练|691,132 29x23
+NODE|ControlType.Text|训练|691,132 29x23
+NODE|ControlType.TabItem|饮食|756,114 101x59
+NODE|ControlType.Text|饮食|792,132 29x23
+NODE|ControlType.Text|饮食|792,132 29x23
+NODE|ControlType.TabItem|进展|857,114 101x59
+NODE|ControlType.Text|进展|893,132 29x23
+NODE|ControlType.Text|进展|893,132 29x23
+NODE|ControlType.TabItem|教练|958,114 101x59
+NODE|ControlType.Text|教练|994,132 29x23
+NODE|ControlType.Text|教练|994,132 29x23

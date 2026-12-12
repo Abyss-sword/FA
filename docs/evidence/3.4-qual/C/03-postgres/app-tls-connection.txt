@@ -1,0 +1,6 @@
+# command: D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\pgsql-client\pgsql\bin\psql.exe -w -c "SELECT current_user, current_database(), (SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()) AS ssl;" "host=127.0.0.1 port=55433 dbname=fitnessanalyzer user=fitnessanalyzer connect_timeout=5 sslmode=verify-full sslrootcert=D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/internal-ca.pem"
+# exit: 0
+  current_user   | current_database | ssl 
+-----------------+------------------+-----
+ fitnessanalyzer | fitnessanalyzer  | t
+(1 row)

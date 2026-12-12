@@ -1,0 +1,9 @@
+# command: D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\pgsql-client\pgsql\bin\psql.exe -w -c "SELECT installed_rank, version, description, success FROM flyway_schema_history ORDER BY installed_rank;" "host=127.0.0.1 port=55433 dbname=fitnessanalyzer user=fitnessanalyzer connect_timeout=5 sslmode=verify-full sslrootcert=D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/internal-ca.pem"
+# exit: 0
+ installed_rank | version |    description    | success 
+----------------+---------+-------------------+---------
+              1 | 1       | init              | t
+              2 | 2       | device sessions   | t
+              3 | 3       | session security  | t
+              4 | 4       | account lifecycle | t
+(4 rows)

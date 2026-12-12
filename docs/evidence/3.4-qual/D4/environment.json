@@ -1,0 +1,95 @@
+﻿{
+    "schemaVersion":  1,
+    "kind":  "d4-environment",
+    "generatedAt":  "2026-12-06T12:52:06.7065102+08:00",
+    "baselineHead":  "17cedf7",
+    "host":  "ABYSSWORD",
+    "os":  "Microsoft Windows NT 10.0.26100.0",
+    "user":  "abyssword\\shenm",
+    "sessionId":  1,
+    "elevated":  true,
+    "elevatedNote":  "DSH shell token is High Mandatory Level; product key {90A9897C...} was briefly registered in HKLM by elevated diagnostic installs and removed during cleanup.",
+    "avProducts":  [
+                       {
+                           "displayName":  "360安全卫士",
+                           "productState":  331776,
+                           "pathToSignedProductExe":  "C:\\Program Files (x86)\\360\\360Safe\\safemon\\360tray.exe"
+                       },
+                       {
+                           "displayName":  "Windows Defender",
+                           "productState":  393488,
+                           "pathToSignedProductExe":  "windowsdefender://"
+                       }
+                   ],
+    "defender":  {
+                     "AMServiceEnabled":  false,
+                     "AntivirusEnabled":  false,
+                     "RealTimeProtectionEnabled":  false,
+                     "IsTamperProtected":  false,
+                     "AntivirusSignatureVersion":  null
+                 },
+    "securityProcesses":  [
+                              {
+                                  "Id":  32840,
+                                  "ProcessName":  "360tray",
+                                  "StartTime":  "\/Date(1796521633512)\/"
+                              },
+                              {
+                                  "Id":  22812,
+                                  "ProcessName":  "360UDiskPro",
+                                  "StartTime":  "\/Date(1796521646776)\/"
+                              },
+                              {
+                                  "Id":  4328,
+                                  "ProcessName":  "ZhuDongFangYu",
+                                  "StartTime":  "\/Date(1796405983480)\/"
+                              }
+                          ],
+    "services":  [
+                     {
+                         "Name":  "360DesktopLiteApp",
+                         "State":  "Stopped",
+                         "StartMode":  "Auto"
+                     },
+                     {
+                         "Name":  "msiserver",
+                         "State":  "Running",
+                         "StartMode":  "Manual"
+                     },
+                     {
+                         "Name":  "Q360AMPPL",
+                         "State":  "Stopped",
+                         "StartMode":  "Manual"
+                     },
+                     {
+                         "Name":  "ZhuDongFangYu",
+                         "State":  "Running",
+                         "StartMode":  "Auto"
+                     }
+                 ],
+    "pendingFileRenameOperationCount":  180,
+    "rebootPendingCbs":  false,
+    "rebootPendingWu":  false,
+    "realAppData":  {
+                        "path":  "C:\\Users\\shenm\\AppData\\Roaming\\FitnessAnalyzer",
+                        "existed":  true,
+                        "fileCount":  37,
+                        "untouched":  true
+                    },
+    "tempUserCleanup":  {
+                            "msiLogsCopied":  [
+                                                  null,
+                                                  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\rc1\\accept-20261206-124928\\msi-msi-install-f2392359.log",
+                                                  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\rc1\\accept-20261206-124928\\msi-msi-install-972ba669.log"
+                                              ],
+                            "userRemoved":  true,
+                            "profileRemoved":  true,
+                            "profileDir":  "C:\\Users\\FA_RC1_124929",
+                            "profileDirRemoved":  true
+                        },
+    "notes":  [
+                  "Windows Defender is disabled; 360安全卫士 (ZhuDongFangYu + 360tray) is the active security product and its self-protection rejected attempts to stop the service/process.",
+                  "Earlier clean-install attempts failed with MSI error 1310 on msvcp140_2.dll / vcruntime140.dll; a 3.3-beta control MSI installed successfully with the same runtime payload, and the final clean temp-user run (no pre-seeded files) installed RC1 and upgraded to RC2 successfully after test residue was removed. Root cause was not conclusively isolated; see README failure-analysis section.",
+                  "All app launches used an isolated FITNESSANALYZER_DATA_DIR; the real %APPDATA%\\FitnessAnalyzer hash set (37 files) was unchanged."
+              ]
+}

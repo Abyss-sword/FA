@@ -1,0 +1,3189 @@
+openapi: 3.0.3
+info:
+  title: FitnessAnalyzer Cloud API
+  version: 1.1.0
+  description: |
+    FitnessAnalyzer 3.4 云服务 REST 契约（设计交付物，未实现、未部署）。
+
+    设计要点：
+    - 桌面端为 public client：通过系统浏览器 + Authorization Code + PKCE(S256) + loopback
+      从外部 OIDC 提供方获取 token，然后以 Bearer JWT 调用本 API。
+    - 本 API 无服务端会话；每个工作区请求都校验 account 状态、成员关系、角色与工作区状态。
+    - 服务端不保存本地业务表明细：同步对象只有粗粒度 object_type、客户端稳定 object_id、
+      不透明密文 payload/对象存储 blob 与最小元数据。
+    - 所有创建/同步 POST 必须携带 Idempotency-Key；状态变更使用 revision/If-Match；
+      列表与同步使用不透明 cursor。
+    - 错误统一为 RFC 9457 application/problem+json，客户端按稳定 code 本地化。
+
+    示例域名 api.fitnessanalyzer.example 使用保留 TLD .example，不是真实服务。
+    真实密码/刷新令牌/验证码永远不经过本 API。
+
+    3.5-A 加密云备份（已实现部分）：/workspaces/{workspace_id}/backups/**、
+    /backup-keys、/backup-quota 使用 camelCase JSON 与实现错误信封
+    {"code","message","requestId"}（见 BackupError）；此前章节仍为 3.4 设计契约。
+    备份仅保存客户端加密的密文分块、服务端重建的公开清单与恢复密钥信封。
+
+    3.5-B Lite 同步（已实现部分）：/workspaces/{workspace_id}/sync/{push,changes,ack,state}
+    同样使用 camelCase JSON 与错误信封；权威契约见 docs/3.5-B_Lite_同步契约.md §4/§5
+    （默认 FA_SYNC_ENABLED=false，关闭时 403 sync_not_enabled）。下方 3.4 设计中的
+    /sync/changes、/sync/snapshot、/sync/blobs 章节仍未实现，其 changes 语义已被 3.5-B 取代。
+  termsOfService: https://fitnessanalyzer.example/terms
+  contact:
+    name: FitnessAnalyzer Cloud API
+    url: https://fitnessanalyzer.example
+    email: cloud-api@fitnessanalyzer.example
+  license:
+    name: Proprietary (design document)
+    url: https://fitnessanalyzer.example/license
+servers:
+  - url: https://api.fitnessanalyzer.example/v1
+    description: 生产（示例域名；当前不存在）
+  - url: http://127.0.0.1:8080/v1
+    description: 本地开发（仅 dev；生产必须 HTTPS）
+tags:
+  - name: Health
+    description: 存活检查（匿名、无业务数据）
+  - name: Auth
+    description: 客户端认证配置发现
+  - name: Accounts
+    description: 当前账号资料
+  - name: Workspaces
+    description: 云工作区
+  - name: Memberships
+    description: 工作区成员与角色
+  - name: Devices
+    description: 设备注册与撤销
+  - name: Entitlements
+    description: 功能权益
+  - name: Sync
+    description: 变更流、快照与游标
+  - name: Blobs
+    description: 大对象（密文块）上传/下载会话
+  - name: Backup
+    description: 3.5-A 加密云备份（密文分块、历史、下载、删除、配额与保留策略）
+  - name: BackupKeys
+    description: 工作区恢复密钥信封（客户端加密；服务端无法解密）
+  - name: BackupSettings
+    description: 云备份配额与保留策略
+paths:
+  /health:
+    get:
+      tags: [Health]
+      operationId: getHealth
+      summary: 健康检查
+      description: 仅返回服务可用性与时间，不泄漏版本、区域、数据库状态或业务数据。
+      security: []
+      responses:
+        '200':
+          description: 服务可用
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Cache-Control:
+              description: 禁止缓存
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /auth/config:
+    get:
+      tags: [Auth]
+      operationId: getAuthConfig
+      summary: 获取客户端认证与云能力配置
+      description: |
+        匿名端点。客户端据此决定是否显示云登录入口、OIDC 参数与云功能开关。
+        cloud_enabled=false 时客户端必须隐藏/禁用云入口；不得用本地默认值假装云端可用。
+        响应不含密钥；issuer 必须来自服务端受信配置，客户端还需校验 issuer 白名单。
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/ClientVersion'
+        - $ref: '#/components/parameters/ClientPlatform'
+      responses:
+        '200':
+          description: 云配置
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Cache-Control:
+              description: 可短缓存（默认 300 秒）；含 cloud_enabled 变化时客户端应刷新
+              schema:
+                type: string
+                example: public, max-age=300
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthConfig'
+              examples:
+                disabled:
+                  summary: 3.4-A 本地模式（无真实云端）
+                  value:
+                    cloud_enabled: false
+                    provider:
+                      id: local-dev
+                      type: LOCAL_DEV
+                      issuer: null
+                      client_id: null
+                      scopes: [openid, profile, email, offline_access]
+                      redirect_uri_template: null
+                      pkce_methods: [S256]
+                      end_session_endpoint: null
+                      revocation_endpoint: null
+                    features:
+                      cloud_sync: false
+                      cloud_backup: false
+                      max_workspaces: 1
+                      max_devices: 2
+                    min_app_version: 3.4.0
+                    server_time: '2026-12-05T04:43:38Z'
+                    region: null
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /accounts/me:
+    get:
+      tags: [Accounts]
+      operationId: getMyAccount
+      summary: 当前账号资料
+      description: |
+        返回已认证账号的公开资料与身份提供方链接摘要（不返回 subject 原值、不返回令牌）。
+        首次认证时服务端可按配置 JIT 创建账号并写审计；是否允许 JIT 由服务端配置决定。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ClientVersion'
+        - $ref: '#/components/parameters/ClientPlatform'
+        - $ref: '#/components/parameters/RequestId'
+      x-required-role: ANY_AUTHENTICATED
+      x-required-scope: openid
+      responses:
+        '200':
+          description: 当前账号
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountMe'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces:
+    get:
+      tags: [Workspaces]
+      operationId: listWorkspaces
+      summary: 列出我加入的工作区
+      description: |
+        只返回调用者具有 ACTIVE/SUSPENDED 成员关系的工作区；不返回已软删工作区。
+        使用不透明 cursor 分页；默认按 updated_at,id 倒序。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: ANY_AUTHENTICATED
+      x-required-scope: workspaces:read
+      responses:
+        '200':
+          description: 工作区列表
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkspaceList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    post:
+      tags: [Workspaces]
+      operationId: createWorkspace
+      summary: 创建云工作区
+      description: |
+        创建空云工作区并把调用者设为 OWNER（同时写 membership 与审计）。
+        受账号工作区配额限制；不自动上传本地数据，客户端必须在创建后显式选择“上传加密快照”
+        并确认数据范围。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ClientVersion'
+        - $ref: '#/components/parameters/ClientPlatform'
+      x-required-role: ANY_AUTHENTICATED
+      x-required-scope: workspaces:write
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkspaceCreateRequest'
+      responses:
+        '201':
+          description: 工作区已创建
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Location:
+              description: 新工作区 URL
+              schema:
+                type: string
+                format: uri
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workspace'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    get:
+      tags: [Workspaces]
+      operationId: getWorkspace
+      summary: 获取工作区详情
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: MEMBER
+      x-required-scope: workspaces:read
+      responses:
+        '200':
+          description: 工作区详情
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workspace'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    patch:
+      tags: [Workspaces]
+      operationId: updateWorkspace
+      summary: 更新工作区（改名/归档）
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: OWNER_OR_ADMIN
+      x-required-scope: workspaces:write
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkspaceUpdateRequest'
+      responses:
+        '200':
+          description: 更新后的工作区
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workspace'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    delete:
+      tags: [Workspaces]
+      operationId: deleteWorkspace
+      summary: 软删工作区（30 天保留）
+      description: |
+        需要 OWNER。软删后立即停止一切同步写入；30 天内可由 OWNER 恢复，之后清理。
+        本地工作区不受影响；客户端必须提示“云端删除不等于本地删除”。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: OWNER
+      x-required-scope: workspaces:write
+      responses:
+        '204':
+          description: 已软删
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/memberships:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    get:
+      tags: [Memberships]
+      operationId: listMemberships
+      summary: 列出工作区成员
+      description: 成员可见；邮箱仅对 OWNER/ADMIN 返回完整值，其他角色看到掩码。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: MEMBER
+      x-required-scope: workspaces:read
+      responses:
+        '200':
+          description: 成员列表
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MembershipList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    post:
+      tags: [Memberships]
+      operationId: createMembership
+      summary: 邀请/添加成员
+      description: |
+        OWNER/ADMIN 可邀请新成员；ADMIN 不能授予 OWNER。邀请默认 7 天过期，
+        接受邀请需要目标账号已完成真实认证。已存在成员返回 409 MEMBERSHIP_CONFLICT。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: OWNER_OR_ADMIN
+      x-required-scope: workspaces:write
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MembershipCreateRequest'
+      responses:
+        '201':
+          description: 邀请/成员已创建
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Location:
+              description: 新成员 URL
+              schema:
+                type: string
+                format: uri
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Membership'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/memberships/{membership_id}:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/MembershipId'
+    patch:
+      tags: [Memberships]
+      operationId: updateMembership
+      summary: 修改成员角色/状态
+      description: |
+        仅 OWNER/ADMIN。OWNER 可转让所有权（必须同时指定新 OWNER 与原 OWNER 的新角色）；
+        任何时刻最多一个 ACTIVE OWNER。ADMIN 不能修改 OWNER，也不能授予 OWNER。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: OWNER_OR_ADMIN
+      x-required-scope: workspaces:write
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MembershipUpdateRequest'
+      responses:
+        '200':
+          description: 更新后的成员
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Membership'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    delete:
+      tags: [Memberships]
+      operationId: deleteMembership
+      summary: 撤销成员
+      description: 不能撤销唯一 ACTIVE OWNER；撤销后该成员的设备同步立即失效，已上传对象保留。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: OWNER_OR_ADMIN
+      x-required-scope: workspaces:write
+      responses:
+        '204':
+          description: 已撤销
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/devices:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    get:
+      tags: [Devices]
+      operationId: listDevices
+      summary: 列出工作区设备
+      description: MEMBER 只能看到自己的设备；ADMIN/OWNER 可看到全部。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: MEMBER
+      x-required-scope: devices:manage
+      responses:
+        '200':
+          description: 设备列表
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    post:
+      tags: [Devices]
+      operationId: registerDevice
+      summary: 注册/绑定设备到工作区
+      description: |
+        以 installation_id 幂等注册设备（同一账号同一安装实例复用 device 行），
+        并建立 workspace_device 授权；返回 workspace 级设备视图与当前游标。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ClientVersion'
+        - $ref: '#/components/parameters/ClientPlatform'
+      x-required-role: MEMBER
+      x-required-scope: devices:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceRegisterRequest'
+      responses:
+        '201':
+          description: 设备已注册/绑定
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Location:
+              description: 设备 URL
+              schema:
+                type: string
+                format: uri
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkspaceDevice'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/devices/{device_id}:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/DeviceId'
+    delete:
+      tags: [Devices]
+      operationId: revokeDevice
+      summary: 撤销设备在该工作区的授权
+      description: 本人设备或 ADMIN/OWNER 可撤销；撤销不删除任何业务数据，只停止该设备同步/访问。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: SELF_OR_ADMIN
+      x-required-scope: devices:manage
+      responses:
+        '204':
+          description: 已撤销
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/entitlements:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    get:
+      tags: [Entitlements]
+      operationId: listEntitlements
+      summary: 查询生效权益
+      description: |
+        返回账号级 + 工作区级权益的生效结果（工作区级覆盖账号级）。
+        缺少权益不等于本地功能不可用；客户端不得因权益缺失禁用本地核心功能。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: MEMBER
+      x-required-scope: entitlements:read
+      responses:
+        '200':
+          description: 生效权益
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntitlementList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/sync/changes:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    get:
+      tags: [Sync]
+      operationId: pullChanges
+      summary: 拉取增量变更（只读）
+      description: |
+        按 seq 升序返回 cursor 之后的变更，不推进设备游标、不产生写入。
+        cursor 为不透明字符串；首次拉取使用 start。游标过旧返回 409 CURSOR_EXPIRED。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CursorRequired'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: VIEWER
+      x-required-scope: sync:read
+      responses:
+        '200':
+          description: 变更列表
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncPullResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    post:
+      tags: [Sync]
+      operationId: pushChanges
+      summary: 推送变更并拉取增量（幂等）
+      description: |
+        在一个工作区锁内按请求顺序处理变更，返回每项 APPLIED/CONFLICT/REJECTED 与 seq 之后的服务器变更。
+        冲突不覆盖：CONFLICT 返回服务器 revision/hash，由客户端合并后重新提交。
+        客户端只在本地事务提交后推进 cursor；服务端不因未确认游标丢弃保留期内的变更。
+        单批最多 100 个对象、5 MiB 元数据、单对象内联 payload 256 KiB。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: MEMBER
+      x-required-scope: sync:write
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyncPushRequest'
+      responses:
+        '200':
+          description: 处理结果与增量变更
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Idempotent-Replayed:
+              $ref: '#/components/headers/Idempotent-Replayed'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncPushResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/sync/snapshot:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    get:
+      tags: [Sync]
+      operationId: getSyncSnapshot
+      summary: 获取快照引导（游标过旧时）
+      description: |
+        返回对象清单与短时效下载地址，供客户端在空工作区恢复后继续增量。
+        大工作区可异步生成并返回 202 + Retry-After；本契约先定义同步生成/小规模。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: MEMBER
+      x-required-scope: sync:read
+      responses:
+        '200':
+          description: 快照清单
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SnapshotResponse'
+        '202':
+          description: 快照生成中
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Retry-After:
+              $ref: '#/components/headers/Retry-After'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/sync/blobs:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    post:
+      tags: [Blobs]
+      operationId: createBlobUpload
+      summary: 申请大对象上传会话
+      description: |
+        返回短时效预签名 PUT 地址；客户端直接上传密文块到对象存储，
+        然后调用 /complete 让服务端校验大小/哈希。服务端不解析内容。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: MEMBER
+      x-required-scope: sync:write
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlobCreateRequest'
+      responses:
+        '201':
+          description: 上传会话
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlobCreateResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/sync/blobs/{blob_id}:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/BlobId'
+    get:
+      tags: [Blobs]
+      operationId: getBlobDownload
+      summary: 获取大对象下载地址
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: VIEWER
+      x-required-scope: sync:read
+      responses:
+        '200':
+          description: 下载地址
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlobDownloadResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/sync/blobs/{blob_id}/complete:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/BlobId'
+    post:
+      tags: [Blobs]
+      operationId: completeBlobUpload
+      summary: 完成大对象上传（服务端校验）
+      description: 服务端校验对象大小与 SHA-256 后置为 COMMITTED；不一致返回 409 并保留 PENDING 供重试/过期清理。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/ClientVersion'
+      x-required-role: MEMBER
+      x-required-scope: sync:write
+      responses:
+        '200':
+          description: 已提交
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Blob'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /workspaces/{workspace_id}/backups/uploads:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    post:
+      tags: [Backup]
+      operationId: createBackupUpload
+      summary: 创建或幂等返回备份上传会话
+      description: |
+        需要 OWNER 且 cloud_backup=ACTIVE（否则 403 entitlement_required）。同 workspace+
+        clientBackupId 且关键字段一致：COMMITTED→200 摘要；OPEN→200 进度；字段不一致 409
+        backup_conflict；新建 201。scope 仅允许 8 个布尔键且至少一个 true；
+        ciphertextBytes 是整个 FABK-1 容器字节数；chunkCount=ceil(ciphertextBytes/chunkSize)。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BackupCreateUploadRequest'
+      responses:
+        '201':
+          description: 新建上传会话
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Location:
+              description: 上传会话 URI
+              schema: {type: string}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupUploadProgress'
+        '200':
+          description: 幂等重试返回现有会话
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupUploadProgress'
+        '400':
+          $ref: '#/components/responses/BackupErrorBadRequest'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+        '409':
+          $ref: '#/components/responses/BackupErrorConflict'
+  /workspaces/{workspace_id}/backups/uploads/{upload_id}:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/BackupUploadId'
+    get:
+      tags: [Backup]
+      operationId: getBackupUpload
+      summary: 查询上传进度
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      responses:
+        '200':
+          description: 上传进度与已收到分块
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupUploadProgress'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+        '404':
+          $ref: '#/components/responses/BackupErrorNotFound'
+    delete:
+      tags: [Backup]
+      operationId: cancelBackupUpload
+      summary: 取消上传（无配额影响）
+      description: OPEN→ABORTED 并删除暂存对象；重复取消幂等 204；已提交 409 upload_closed。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      responses:
+        '204':
+          description: 已取消
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+        '404':
+          $ref: '#/components/responses/BackupErrorNotFound'
+        '409':
+          $ref: '#/components/responses/BackupErrorConflict'
+  /workspaces/{workspace_id}/backups/uploads/{upload_id}/chunks/{chunk_index}:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/BackupUploadId'
+      - $ref: '#/components/parameters/BackupChunkIndex'
+    put:
+      tags: [Backup]
+      operationId: uploadBackupChunk
+      summary: 上传一个密文分块（原始 application/octet-stream）
+      description: |
+        X-Chunk-SHA256 必填并与实际字节匹配；body 为 1..chunkSize 字节（最后一块可更小）。同 index 同 sha 幂等
+        200；不同内容 409 chunk_conflict；sha 不匹配 409 checksum_mismatch；过期 410。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+        - name: X-Chunk-SHA256
+          in: header
+          required: true
+          description: 分块密文 SHA-256（64 位小写十六进制）
+          schema:
+            type: string
+            pattern: '^[0-9a-f]{64}$'
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema: {type: string, format: binary}
+      responses:
+        '200':
+          description: 分块已接收或幂等重复
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupChunkUploadResponse'
+        '400':
+          $ref: '#/components/responses/BackupErrorBadRequest'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+        '404':
+          $ref: '#/components/responses/BackupErrorNotFound'
+        '409':
+          $ref: '#/components/responses/BackupErrorConflict'
+        '410':
+          $ref: '#/components/responses/BackupErrorGone'
+  /workspaces/{workspace_id}/backups/uploads/{upload_id}/commit:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/BackupUploadId'
+    post:
+      tags: [Backup]
+      operationId: commitBackupUpload
+      summary: 校验并提交上传
+      description: |
+        校验每块哈希与拼接容器 SHA-256；事务内配额原子 CAS（否则 409 quota_exceeded），
+        manifest/upload→COMMITTED，按保留策略把旧版本置 DELETING 并入队删除。重复提交 200。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BackupCommitRequest'
+      responses:
+        '200':
+          description: 已提交的备份摘要与配额
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupCommitResponse'
+        '400':
+          $ref: '#/components/responses/BackupErrorBadRequest'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+        '404':
+          $ref: '#/components/responses/BackupErrorNotFound'
+        '409':
+          $ref: '#/components/responses/BackupErrorConflict'
+        '410':
+          $ref: '#/components/responses/BackupErrorGone'
+  /workspaces/{workspace_id}/backups:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    get:
+      tags: [Backup]
+      operationId: listBackups
+      summary: 已提交备份历史（created_at DESC）
+      description: 仅 COMMITTED；cursor=base64url(createdAt|id)；limit 1..100。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+        - name: limit
+          in: query
+          required: false
+          schema: {type: integer, minimum: 1, maximum: 100, default: 20}
+        - name: cursor
+          in: query
+          required: false
+          schema: {type: string}
+      responses:
+        '200':
+          description: 备份历史页
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupList'
+        '400':
+          $ref: '#/components/responses/BackupErrorBadRequest'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+  /workspaces/{workspace_id}/backups/policy:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    get:
+      tags: [BackupSettings]
+      operationId: getBackupRetentionPolicy
+      summary: 读取保留策略（默认 maxVersions=10, maxBytes=1GiB, keepDays=90）
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      responses:
+        '200':
+          description: 保留策略
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupPolicy'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+    put:
+      tags: [BackupSettings]
+      operationId: updateBackupRetentionPolicy
+      summary: 更新保留策略（OWNER）
+      description: maxVersions 1..200；keepDays 1..3650；maxBytes<=100GiB。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BackupPolicyUpdateRequest'
+      responses:
+        '200':
+          description: 更新后的策略
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupPolicy'
+        '400':
+          $ref: '#/components/responses/BackupErrorBadRequest'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+  /workspaces/{workspace_id}/backups/{backup_id}:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/BackupId'
+    get:
+      tags: [Backup]
+      operationId: getBackup
+      summary: 备份详情（仅 COMMITTED）
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      responses:
+        '200':
+          description: 备份详情与服务端重建的公开清单
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupDetail'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+        '404':
+          $ref: '#/components/responses/BackupErrorNotFound'
+    delete:
+      tags: [Backup]
+      operationId: deleteBackup
+      summary: 删除备份（异步）
+      description: COMMITTED→DELETING（立即不可见）+ 入队 USER_DELETE；重复删除幂等 204。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      responses:
+        '204':
+          description: 已进入删除队列
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+        '404':
+          $ref: '#/components/responses/BackupErrorNotFound'
+  /workspaces/{workspace_id}/backups/{backup_id}/chunks/{chunk_index}:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/BackupId'
+      - $ref: '#/components/parameters/BackupChunkIndex'
+    get:
+      tags: [Backup]
+      operationId: downloadBackupChunk
+      summary: 下载单个密文分块
+      description: 返回 application/octet-stream + X-Chunk-SHA256 + Content-Length + no-store。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      responses:
+        '200':
+          description: 分块原始字节
+          headers:
+            X-Chunk-SHA256:
+              description: 分块 SHA-256
+              schema: {type: string}
+            Content-Length:
+              description: 分块字节数
+              schema: {type: integer}
+            Cache-Control:
+              description: 禁止缓存
+              schema: {type: string, example: no-store}
+          content:
+            application/octet-stream:
+              schema: {type: string, format: binary}
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+        '404':
+          $ref: '#/components/responses/BackupErrorNotFound'
+  /workspaces/{workspace_id}/backups/{backup_id}/download:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/BackupId'
+    get:
+      tags: [Backup]
+      operationId: downloadBackupContainer
+      summary: 下载完整备份容器（流式）
+      description: 顺序拼接全部密文分块；Content-Length=密文总字节；服务端不整体读入内存。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      responses:
+        '200':
+          description: 完整 FABK-1 容器流
+          headers:
+            Content-Length:
+              description: 密文总字节
+              schema: {type: integer}
+            Cache-Control:
+              description: 禁止缓存
+              schema: {type: string, example: no-store}
+          content:
+            application/octet-stream:
+              schema: {type: string, format: binary}
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+        '404':
+          $ref: '#/components/responses/BackupErrorNotFound'
+  /workspaces/{workspace_id}/backup-quota:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    get:
+      tags: [BackupSettings]
+      operationId: getBackupQuota
+      summary: 备份配额与当前计数
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      responses:
+        '200':
+          description: 配额、剩余空间、备份数量与策略摘要
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupQuota'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+  /workspaces/{workspace_id}/backup-keys:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+    get:
+      tags: [BackupKeys]
+      operationId: listBackupKeyEnvelopes
+      summary: 活跃与已撤销恢复密钥信封（keyVersion DESC）
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      responses:
+        '200':
+          description: 密钥信封列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupKeyEnvelopeList'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+    post:
+      tags: [BackupKeys]
+      operationId: createBackupKeyEnvelope
+      summary: 上传客户端加密的恢复密钥信封
+      description: 仅保存 base64 密文与 KDF 参数；服务端无法解密；同 keyVersion 允许多个信封。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BackupKeyEnvelopeCreateRequest'
+      responses:
+        '201':
+          description: 已创建
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BackupKeyEnvelope'
+        '400':
+          $ref: '#/components/responses/BackupErrorBadRequest'
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+  /workspaces/{workspace_id}/backup-keys/{envelope_id}:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/BackupEnvelopeId'
+    delete:
+      tags: [BackupKeys]
+      operationId: revokeBackupKeyEnvelope
+      summary: 撤销恢复密钥信封
+      description: |
+        该 keyVersion 仍有 COMMITTED 备份且撤销后没有其它活跃 RECOVERY 信封覆盖该版本时
+        409 envelope_in_use；force=true 可强制（审计 forced=true）。
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DeviceKey'
+        - name: force
+          in: query
+          required: false
+          schema: {type: boolean, default: false}
+      responses:
+        '204':
+          description: 已撤销（重复撤销幂等）
+        '401':
+          $ref: '#/components/responses/BackupErrorUnauthorized'
+        '403':
+          $ref: '#/components/responses/BackupErrorForbidden'
+        '404':
+          $ref: '#/components/responses/BackupErrorNotFound'
+        '409':
+          $ref: '#/components/responses/BackupErrorConflict'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        OIDC access token（RFC 9068 JWT）。桌面端通过系统浏览器 + Authorization Code +
+        PKCE(S256) + loopback 从外部 IdP 获取，再以 Bearer 调用本 API。
+        服务端校验签名/JWKS/iss/aud/exp/typ，并始终以数据库成员关系做最终授权。
+    oauth2:
+      type: oauth2
+      description: |
+        仅文档用途：桌面端为 public client（不使用 client_secret），
+        实际请求携带 bearerAuth；此处描述 token 获取流程供生成文档/联调参考。
+      flows:
+        authorizationCode:
+          authorizationUrl: https://idp.fitnessanalyzer.example/realms/fa/protocol/openid-connect/auth
+          tokenUrl: https://idp.fitnessanalyzer.example/realms/fa/protocol/openid-connect/token
+          refreshUrl: https://idp.fitnessanalyzer.example/realms/fa/protocol/openid-connect/token
+          scopes:
+            openid: OpenID 身份
+            profile: 基本资料
+            email: 邮箱
+            offline_access: 刷新令牌
+            workspaces:read: 读取工作区
+            workspaces:write: 管理工作区
+            devices:manage: 管理设备
+            sync:read: 拉取同步变更
+            sync:write: 推送同步变更
+            entitlements:read: 读取权益
+  parameters:
+    WorkspaceId:
+      name: workspace_id
+      in: path
+      required: true
+      description: 云工作区 UUID
+      schema:
+        type: string
+        format: uuid
+    MembershipId:
+      name: membership_id
+      in: path
+      required: true
+      description: 成员关系 UUID
+      schema:
+        type: string
+        format: uuid
+    DeviceId:
+      name: device_id
+      in: path
+      required: true
+      description: 设备 UUID
+      schema:
+        type: string
+        format: uuid
+    BlobId:
+      name: blob_id
+      in: path
+      required: true
+      description: 大对象会话 UUID
+      schema:
+        type: string
+        format: uuid
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      description: 不透明分页游标；客户端不得解析。缺省表示第一页。
+      schema:
+        type: string
+        maxLength: 512
+    CursorRequired:
+      name: cursor
+      in: query
+      required: true
+      description: 不透明同步游标；首次拉取使用 start。
+      schema:
+        type: string
+        maxLength: 512
+        example: start
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: 每页数量（1–200，默认 50）
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: 客户端生成的 UUID；相同 key + 相同请求体 24 小时内回放原响应，不同体返回 409。
+      schema:
+        type: string
+        format: uuid
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      description: 资源 ETag（形如 "rev-7"）；不匹配返回 412，避免陈旧删除/撤销。
+      schema:
+        type: string
+        example: '"rev-7"'
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      description: 客户端可选请求关联 ID（1–128 个安全字符）；服务端响应头回显。
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 128
+    ClientVersion:
+      name: X-Client-Version
+      in: header
+      required: false
+      description: 客户端版本（如 3.4.0）；用于最小版本/兼容策略与排障。
+      schema:
+        type: string
+        maxLength: 32
+        example: 3.4.0
+    ClientPlatform:
+      name: X-Client-Platform
+      in: header
+      required: false
+      description: 客户端平台
+      schema:
+        type: string
+        enum: [WINDOWS, MACOS, LINUX, ANDROID, IOS, BROWSER, OTHER]
+    DeviceKey:
+      name: X-Device-Key
+      in: header
+      required: true
+      description: 设备稳定 key（UUID）；必须对应本工作区 ACTIVE 设备会话，否则 403 device_not_active
+      schema:
+        type: string
+        format: uuid
+    BackupUploadId:
+      name: upload_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    BackupId:
+      name: backup_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    BackupEnvelopeId:
+      name: envelope_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    BackupChunkIndex:
+      name: chunk_index
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 4095
+  headers:
+    X-Request-Id:
+      description: 服务端请求关联 ID
+      schema:
+        type: string
+        example: req_01JABCDEF
+    RateLimit-Limit:
+      description: 当前窗口配额
+      schema:
+        type: integer
+        example: 300
+    RateLimit-Remaining:
+      description: 当前窗口剩余
+      schema:
+        type: integer
+        example: 297
+    RateLimit-Reset:
+      description: 窗口重置秒数
+      schema:
+        type: integer
+        example: 42
+    Retry-After:
+      description: 建议重试等待秒数
+      schema:
+        type: integer
+        minimum: 1
+        example: 30
+    ETag:
+      description: 资源版本强 ETag（形如 "rev-7"）
+      schema:
+        type: string
+        example: '"rev-7"'
+    Idempotent-Replayed:
+      description: true 表示本次响应来自幂等回放，未重复执行副作用
+      schema:
+        type: boolean
+        example: true
+  responses:
+    BackupErrorBadRequest:
+      description: 请求格式/字段/清单校验失败（invalid_request | validation_error）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BackupError'
+    BackupErrorUnauthorized:
+      description: 未认证或令牌无效（unauthenticated）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BackupError'
+    BackupErrorForbidden:
+      description: 非 OWNER（forbidden）、权益未激活（entitlement_required）或设备会话无效（device_not_active）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BackupError'
+    BackupErrorNotFound:
+      description: 资源不存在或跨工作区不可见（backup_not_found | upload_not_found | not_found）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BackupError'
+    BackupErrorConflict:
+      description: |
+        业务冲突：backup_conflict | chunk_conflict | checksum_mismatch | upload_incomplete |
+        upload_closed | quota_exceeded | envelope_in_use
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BackupError'
+    BackupErrorGone:
+      description: 上传会话已过期（upload_expired；需重新创建上传）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BackupError'
+    BadRequest:
+      description: 请求字段/格式错误
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/invalid-request
+            title: Invalid request
+            status: 400
+            code: INVALID_REQUEST
+            detail: The request body is invalid.
+            instance: /v1/workspaces
+            request_id: req_01JABCDEF
+            errors:
+              - field: name
+                code: REQUIRED
+                message: name is required.
+    Unauthorized:
+      description: 未认证或令牌无效/过期
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+        WWW-Authenticate:
+          description: Bearer 认证挑战
+          schema:
+            type: string
+            example: Bearer realm="fitnessanalyzer", error="invalid_token"
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/unauthenticated
+            title: Unauthenticated
+            status: 401
+            code: UNAUTHENTICATED
+            detail: A valid access token is required.
+            instance: /v1/accounts/me
+            request_id: req_01JABCDEF
+    Forbidden:
+      description: 已认证但无权限（角色/账号状态/设备状态）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/insufficient-role
+            title: Insufficient role
+            status: 403
+            code: INSUFFICIENT_ROLE
+            detail: The current role cannot perform this action.
+            instance: /v1/workspaces/3f2a.../memberships
+            request_id: req_01JABCDEF
+    NotFound:
+      description: 资源不存在或无权可见（避免枚举）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/not-found
+            title: Not found
+            status: 404
+            code: NOT_FOUND
+            detail: The requested resource was not found.
+            instance: /v1/workspaces/3f2a...
+            request_id: req_01JABCDEF
+    Conflict:
+      description: 业务冲突（revision/成员/幂等/游标/配额等，code 区分）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/sync-conflict
+            title: Sync conflict
+            status: 409
+            code: SYNC_CONFLICT
+            detail: One or more objects conflict with the server revision.
+            instance: /v1/workspaces/3f2a.../sync/changes
+            request_id: req_01JABCDEF
+    PreconditionFailed:
+      description: If-Match/revision 不匹配（陈旧写入）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+        ETag:
+          $ref: '#/components/headers/ETag'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/precondition-failed
+            title: Precondition failed
+            status: 412
+            code: PRECONDITION_FAILED
+            detail: The resource revision does not match If-Match.
+            instance: /v1/workspaces/3f2a...
+            request_id: req_01JABCDEF
+    PayloadTooLarge:
+      description: 请求体/对象/批量超过限制
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/payload-too-large
+            title: Payload too large
+            status: 413
+            code: PAYLOAD_TOO_LARGE
+            detail: The request exceeds the allowed size.
+            instance: /v1/workspaces/3f2a.../sync/changes
+            request_id: req_01JABCDEF
+    UnprocessableEntity:
+      description: 语义错误（非法角色/状态转换等）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/unprocessable-entity
+            title: Unprocessable entity
+            status: 422
+            code: UNPROCESSABLE_ENTITY
+            detail: The requested state transition is not allowed.
+            instance: /v1/workspaces/3f2a.../memberships/7c1a...
+            request_id: req_01JABCDEF
+    RateLimited:
+      description: 触发限流
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+        Retry-After:
+          $ref: '#/components/headers/Retry-After'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/rate-limited
+            title: Rate limited
+            status: 429
+            code: RATE_LIMITED
+            detail: Too many requests.
+            instance: /v1/workspaces
+            request_id: req_01JABCDEF
+    InternalError:
+      description: 未预期错误
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/internal-error
+            title: Internal error
+            status: 500
+            code: INTERNAL_ERROR
+            detail: An unexpected error occurred. Provide the request_id to support.
+            instance: /v1/workspaces
+            request_id: req_01JABCDEF
+    ServiceUnavailable:
+      description: 服务/依赖暂不可用（客户端应退避；本地功能不受影响）
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+        Retry-After:
+          $ref: '#/components/headers/Retry-After'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.fitnessanalyzer.example/problems/service-unavailable
+            title: Service unavailable
+            status: 503
+            code: SERVICE_UNAVAILABLE
+            detail: The service is temporarily unavailable.
+            instance: /v1/workspaces
+            request_id: req_01JABCDEF
+  schemas:
+    Health:
+      type: object
+      description: 健康检查响应；不含版本/区域/数据库细节。
+      required: [status, time]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+          example: ok
+        time:
+          type: string
+          format: date-time
+          example: '2026-12-05T04:43:38Z'
+
+    AuthConfig:
+      type: object
+      description: |
+        客户端云能力配置。cloud_enabled=false 时客户端必须隐藏/禁用云入口；
+        provider 仅描述登录方式，不包含任何密钥。
+      required: [cloud_enabled, provider, features, min_app_version, server_time]
+      properties:
+        cloud_enabled:
+          type: boolean
+        provider:
+          $ref: '#/components/schemas/ProviderConfig'
+        features:
+          $ref: '#/components/schemas/Features'
+        min_app_version:
+          type: string
+          example: 3.4.0
+        server_time:
+          type: string
+          format: date-time
+        region:
+          type: string
+          nullable: true
+          example: cn-east
+
+    ProviderConfig:
+      type: object
+      required: [id, type, scopes, pkce_methods]
+      properties:
+        id:
+          type: string
+          maxLength: 64
+          example: primary-oidc
+        type:
+          type: string
+          enum: [LOCAL_DEV, OIDC]
+        issuer:
+          type: string
+          format: uri
+          nullable: true
+          example: https://idp.fitnessanalyzer.example/realms/fa
+        client_id:
+          type: string
+          nullable: true
+          example: fitnessanalyzer-desktop
+        scopes:
+          type: array
+          items:
+            type: string
+          example: [openid, profile, email, offline_access]
+        redirect_uri_template:
+          type: string
+          nullable: true
+          description: 桌面端 loopback 重定向模板；必须含动态端口占位。
+          example: http://127.0.0.1:{port}/callback
+        pkce_methods:
+          type: array
+          items:
+            type: string
+            enum: [S256]
+          minItems: 1
+        end_session_endpoint:
+          type: string
+          format: uri
+          nullable: true
+        revocation_endpoint:
+          type: string
+          format: uri
+          nullable: true
+
+    Features:
+      type: object
+      required: [cloud_sync, cloud_backup]
+      properties:
+        cloud_sync:
+          type: boolean
+        cloud_backup:
+          type: boolean
+        max_workspaces:
+          type: integer
+          minimum: 1
+          nullable: true
+          example: 1
+        max_devices:
+          type: integer
+          minimum: 1
+          nullable: true
+          example: 2
+
+    AccountMe:
+      type: object
+      required: [id, display_name, status, created_at, updated_at, revision, provider_links]
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+          nullable: true
+        display_name:
+          type: string
+          maxLength: 200
+        status:
+          type: string
+          enum: [ACTIVE, DISABLED, DELETED]
+        locale:
+          type: string
+          nullable: true
+          example: zh-CN
+        timezone:
+          type: string
+          nullable: true
+          example: Asia/Shanghai
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        last_login_at:
+          type: string
+          format: date-time
+          nullable: true
+        revision:
+          type: integer
+          format: int64
+          minimum: 1
+        provider_links:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProviderLink'
+
+    ProviderLink:
+      type: object
+      description: 身份提供方链接摘要；不暴露 OIDC subject 原值。
+      required: [provider_id, issuer, linked_at]
+      properties:
+        provider_id:
+          type: string
+        issuer:
+          type: string
+          format: uri
+        linked_at:
+          type: string
+          format: date-time
+        last_login_at:
+          type: string
+          format: date-time
+          nullable: true
+        email_at_provider:
+          type: string
+          format: email
+          nullable: true
+
+    Role:
+      type: string
+      enum: [OWNER, ADMIN, MEMBER, VIEWER]
+      description: 工作区角色；权限矩阵见设计规范 §3.4.7。
+
+    MembershipState:
+      type: string
+      enum: [INVITED, ACTIVE, SUSPENDED, REVOKED]
+
+    DevicePlatform:
+      type: string
+      enum: [WINDOWS, MACOS, LINUX, ANDROID, IOS, BROWSER, OTHER]
+
+    ObjectType:
+      type: string
+      description: 同步对象粗粒度域，不是本地数据库表名。
+      enum: [profile, plan, session, body, nutrition, photo_index, report, agent_memory, settings, workout_draft]
+
+    SyncOp:
+      type: string
+      enum: [UPSERT, TOMBSTONE]
+
+    AckStatus:
+      type: string
+      enum: [APPLIED, CONFLICT, REJECTED]
+
+    Quota:
+      type: object
+      required: [limit_bytes, used_bytes]
+      properties:
+        limit_bytes:
+          type: integer
+          format: int64
+          minimum: 0
+        used_bytes:
+          type: integer
+          format: int64
+          minimum: 0
+
+    EncryptionInfo:
+      type: object
+      required: [e2e, key_version]
+      properties:
+        e2e:
+          type: boolean
+          description: true 表示服务端只存密文块；上线前必须为 true。
+        key_version:
+          type: integer
+          minimum: 1
+
+    Workspace:
+      type: object
+      required:
+        [id, name, state, caller_role, revision, region, sync_epoch, quota, encryption,
+         created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        state:
+          type: string
+          enum: [ACTIVE, ARCHIVED, DELETED]
+        caller_role:
+          $ref: '#/components/schemas/Role'
+        revision:
+          type: integer
+          format: int64
+          minimum: 1
+        region:
+          type: string
+          example: cn-east
+        sync_epoch:
+          type: integer
+          minimum: 1
+          description: 快照/重建纪元；变化时客户端旧快照失效。
+        quota:
+          $ref: '#/components/schemas/Quota'
+        encryption:
+          $ref: '#/components/schemas/EncryptionInfo'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        last_sync_at:
+          type: string
+          format: date-time
+          nullable: true
+        deleted_at:
+          type: string
+          format: date-time
+          nullable: true
+      example:
+        id: 3f2a9c4e-7b1d-4a6f-9c2e-1d8b5a7f0c31
+        name: 我的训练工作区
+        state: ACTIVE
+        caller_role: OWNER
+        revision: 7
+        region: cn-east
+        sync_epoch: 1
+        quota:
+          limit_bytes: 1073741824
+          used_bytes: 1048576
+        encryption:
+          e2e: true
+          key_version: 1
+        created_at: '2026-12-05T04:00:00Z'
+        updated_at: '2026-12-05T04:40:00Z'
+        last_sync_at: '2026-12-05T04:42:00Z'
+        deleted_at: null
+
+    WorkspaceList:
+      type: object
+      required: [items, has_more]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Workspace'
+        next_cursor:
+          type: string
+          nullable: true
+        has_more:
+          type: boolean
+
+    WorkspaceCreateRequest:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        region:
+          type: string
+          maxLength: 32
+          description: 数据驻留区域；缺省由服务端按账号/部署配置决定，创建后不可无提示迁移。
+        client_workspace_id:
+          type: string
+          maxLength: 128
+          description: 可选：本地工作区 ID（ws-<uuid>），仅用于审计/映射提示，不作为云主键。
+
+    WorkspaceUpdateRequest:
+      type: object
+      required: [base_revision]
+      properties:
+        base_revision:
+          type: integer
+          format: int64
+          minimum: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        state:
+          type: string
+          enum: [ACTIVE, ARCHIVED]
+          description: 只允许 ACTIVE/ARCHIVED；删除走 DELETE。
+
+    Membership:
+      type: object
+      required:
+        [id, workspace_id, role, state, created_at, updated_at, revision]
+      properties:
+        id:
+          type: string
+          format: uuid
+        workspace_id:
+          type: string
+          format: uuid
+        account_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: 已接受邀请的账号；邮箱邀请尚未接受时为 null。
+        display_name:
+          type: string
+          nullable: true
+        email:
+          type: string
+          format: email
+          nullable: true
+          description: 仅 OWNER/ADMIN 看到完整值；其他角色为掩码或 null。
+        role:
+          $ref: '#/components/schemas/Role'
+        state:
+          $ref: '#/components/schemas/MembershipState'
+        invited_by_account_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        accepted_at:
+          type: string
+          format: date-time
+          nullable: true
+        revoked_at:
+          type: string
+          format: date-time
+          nullable: true
+        revision:
+          type: integer
+          format: int64
+          minimum: 1
+
+    MembershipList:
+      type: object
+      required: [items, has_more]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Membership'
+        next_cursor:
+          type: string
+          nullable: true
+        has_more:
+          type: boolean
+
+    MembershipCreateRequest:
+      type: object
+      description: 必须提供 email 或 account_id 之一；创建 OWNER 不允许（所有权转让走 PATCH）。
+      required: [role]
+      properties:
+        email:
+          type: string
+          format: email
+          nullable: true
+        account_id:
+          type: string
+          format: uuid
+          nullable: true
+        role:
+          type: string
+          enum: [ADMIN, MEMBER, VIEWER]
+        send_invite:
+          type: boolean
+          default: true
+          description: true 时向 email 发送邀请；false 仅创建 INVITED 记录（由客户端自行发送）。
+
+    MembershipUpdateRequest:
+      type: object
+      required: [base_revision]
+      properties:
+        base_revision:
+          type: integer
+          format: int64
+          minimum: 1
+        role:
+          $ref: '#/components/schemas/Role'
+        state:
+          $ref: '#/components/schemas/MembershipState'
+        transfer_owner_to_account_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: |
+            所有权转让：必须同时提供目标成员 account_id；服务端在同一事务中先把目标设为 OWNER，
+            再把原 OWNER 降级为 ADMIN（或由 role 指定），保证任意时刻恰好一个 ACTIVE OWNER。
+
+    Device:
+      type: object
+      required: [id, account_id, installation_id, name, platform, state, created_at, revision]
+      properties:
+        id:
+          type: string
+          format: uuid
+        account_id:
+          type: string
+          format: uuid
+        installation_id:
+          type: string
+          maxLength: 128
+          description: 客户端生成的安装实例 ID；同一安装实例跨工作区复用 device 行。
+        name:
+          type: string
+          maxLength: 120
+        platform:
+          $ref: '#/components/schemas/DevicePlatform'
+        app_version:
+          type: string
+          maxLength: 32
+          nullable: true
+        public_key:
+          type: string
+          nullable: true
+          description: base64url 编码的设备公钥（目标 E2E）；服务端只用于包裹数据密钥，不持有私钥。
+        key_algorithm:
+          type: string
+          enum: [X25519, ED25519, P256]
+          nullable: true
+        state:
+          type: string
+          enum: [ACTIVE, REVOKED]
+        created_at:
+          type: string
+          format: date-time
+        last_seen_at:
+          type: string
+          format: date-time
+          nullable: true
+        revoked_at:
+          type: string
+          format: date-time
+          nullable: true
+        revision:
+          type: integer
+          format: int64
+          minimum: 1
+
+    WorkspaceDevice:
+      allOf:
+        - $ref: '#/components/schemas/Device'
+        - type: object
+          required: [workspace_state, cursor]
+          properties:
+            workspace_state:
+              type: string
+              enum: [ACTIVE, REVOKED]
+            last_sync_at:
+              type: string
+              format: date-time
+              nullable: true
+            cursor:
+              type: string
+              nullable: true
+              description: 该设备在该工作区的已确认同步游标；新设备为 null。
+
+    DeviceList:
+      type: object
+      required: [items, has_more]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/WorkspaceDevice'
+        next_cursor:
+          type: string
+          nullable: true
+        has_more:
+          type: boolean
+
+    DeviceRegisterRequest:
+      type: object
+      required: [installation_id, name, platform]
+      properties:
+        installation_id:
+          type: string
+          minLength: 8
+          maxLength: 128
+          description: 客户端生成并在重装前保持稳定的 ID；不同安装实例不得复用。
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        platform:
+          $ref: '#/components/schemas/DevicePlatform'
+        app_version:
+          type: string
+          maxLength: 32
+        public_key:
+          type: string
+          nullable: true
+        key_algorithm:
+          type: string
+          enum: [X25519, ED25519, P256]
+          nullable: true
+
+    Entitlement:
+      type: object
+      required: [id, feature, status, source, scope, granted_at, revision, effective]
+      properties:
+        id:
+          type: string
+          format: uuid
+        feature:
+          type: string
+          enum: [cloud_sync, cloud_backup, priority_support]
+        status:
+          type: string
+          enum: [ACTIVE, DISABLED, EXPIRED]
+        source:
+          type: string
+          enum: [TRIAL, SUBSCRIPTION, ADMIN, GRANT, PROMO]
+        scope:
+          type: string
+          enum: [ACCOUNT, WORKSPACE]
+        limits:
+          type: object
+          additionalProperties: true
+          description: 非敏感限制（配额/速率等）；不要放健康数据。
+        granted_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+        revision:
+          type: integer
+          format: int64
+          minimum: 1
+        effective:
+          type: boolean
+          description: 服务端按 工作区级 > 账号级 > 无 计算后的生效结果。
+
+    EntitlementList:
+      type: object
+      required: [items, evaluated_at]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Entitlement'
+        evaluated_at:
+          type: string
+          format: date-time
+
+    SyncChange:
+      type: object
+      required:
+        [object_type, object_id, op, base_revision, client_updated_at, content_hash, size_bytes]
+      properties:
+        object_type:
+          $ref: '#/components/schemas/ObjectType'
+        object_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: 客户端稳定 ID（建议 UUID）；服务端只按不透明字符串处理。
+        op:
+          $ref: '#/components/schemas/SyncOp'
+        base_revision:
+          type: integer
+          format: int64
+          minimum: 0
+          description: 客户端看到的服务器版本；0 表示新建。
+        client_updated_at:
+          type: string
+          format: date-time
+        content_hash:
+          type: string
+          pattern: '^sha256:[0-9a-f]{64}$'
+          description: 密文块 SHA-256；服务端用于完整性校验，不解析内容。
+        size_bytes:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 2147483648
+        payload:
+          type: string
+          format: byte
+          nullable: true
+          description: |
+            加密信封的 base64（≤256 KiB）；与 blob_id 二选一。
+            信封至少包含 version/key_version/algorithm/nonce/ciphertext，AAD 绑定
+            workspace_id|object_type|object_id|revision，服务端不可解密。
+        blob_id:
+          type: string
+          format: uuid
+          nullable: true
+          description: 已 COMMITTED 的大对象会话；与 payload 二选一。
+
+    SyncPushRequest:
+      type: object
+      required: [device_id, changes]
+      properties:
+        device_id:
+          type: string
+          format: uuid
+        cursor:
+          type: string
+          nullable: true
+          maxLength: 512
+          description: 设备已确认的同步游标；null 表示从当前开始（仅限新设备）。
+        changes:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/SyncChange'
+
+    SyncAck:
+      type: object
+      required: [object_type, object_id, status]
+      properties:
+        object_type:
+          $ref: '#/components/schemas/ObjectType'
+        object_id:
+          type: string
+          maxLength: 128
+        status:
+          $ref: '#/components/schemas/AckStatus'
+        server_revision:
+          type: integer
+          format: int64
+          nullable: true
+        server_seq:
+          type: integer
+          format: int64
+          nullable: true
+        code:
+          type: string
+          nullable: true
+          description: CONFLICT/REJECTED 时的稳定错误码（如 STALE_REVISION、QUOTA_EXCEEDED）。
+        message:
+          type: string
+          nullable: true
+
+    SyncServerChange:
+      type: object
+      required: [seq, object_type, object_id, op, server_revision, changed_at, size_bytes]
+      properties:
+        seq:
+          type: integer
+          format: int64
+          minimum: 1
+        object_type:
+          $ref: '#/components/schemas/ObjectType'
+        object_id:
+          type: string
+          maxLength: 128
+        op:
+          $ref: '#/components/schemas/SyncOp'
+        server_revision:
+          type: integer
+          format: int64
+          minimum: 1
+        content_hash:
+          type: string
+          nullable: true
+          pattern: '^sha256:[0-9a-f]{64}$'
+        size_bytes:
+          type: integer
+          format: int64
+          minimum: 0
+        payload:
+          type: string
+          format: byte
+          nullable: true
+        blob_id:
+          type: string
+          format: uuid
+          nullable: true
+        changed_at:
+          type: string
+          format: date-time
+        changed_by_device_id:
+          type: string
+          format: uuid
+          nullable: true
+
+    SyncPushResponse:
+      type: object
+      required:
+        [server_cursor, acknowledged, changes, has_more, server_time, quota]
+      properties:
+        server_cursor:
+          type: string
+          maxLength: 512
+        acknowledged:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyncAck'
+        changes:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyncServerChange'
+        has_more:
+          type: boolean
+        next_cursor:
+          type: string
+          nullable: true
+        server_time:
+          type: string
+          format: date-time
+        quota:
+          $ref: '#/components/schemas/Quota'
+
+    SyncPullResponse:
+      type: object
+      required: [server_cursor, changes, has_more, server_time]
+      properties:
+        server_cursor:
+          type: string
+          maxLength: 512
+        changes:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyncServerChange'
+        has_more:
+          type: boolean
+        next_cursor:
+          type: string
+          nullable: true
+        server_time:
+          type: string
+          format: date-time
+
+    SnapshotObject:
+      type: object
+      required: [object_type, object_id, server_revision, size_bytes]
+      properties:
+        object_type:
+          $ref: '#/components/schemas/ObjectType'
+        object_id:
+          type: string
+          maxLength: 128
+        server_revision:
+          type: integer
+          format: int64
+          minimum: 1
+        content_hash:
+          type: string
+          nullable: true
+          pattern: '^sha256:[0-9a-f]{64}$'
+        size_bytes:
+          type: integer
+          format: int64
+          minimum: 0
+        blob_id:
+          type: string
+          format: uuid
+          nullable: true
+        download_url:
+          type: string
+          format: uri
+          nullable: true
+          description: 短时效预签名下载地址；不得写入日志。
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+
+    SnapshotResponse:
+      type: object
+      required:
+        [snapshot_id, cursor, sync_epoch, object_count, total_bytes, generated_at,
+         objects, has_more]
+      properties:
+        snapshot_id:
+          type: string
+          format: uuid
+        cursor:
+          type: string
+          maxLength: 512
+        sync_epoch:
+          type: integer
+          minimum: 1
+        object_count:
+          type: integer
+          format: int64
+          minimum: 0
+        total_bytes:
+          type: integer
+          format: int64
+          minimum: 0
+        generated_at:
+          type: string
+          format: date-time
+        objects:
+          type: array
+          items:
+            $ref: '#/components/schemas/SnapshotObject'
+        next_cursor:
+          type: string
+          nullable: true
+        has_more:
+          type: boolean
+
+    Blob:
+      type: object
+      required: [id, workspace_id, sha256, size_bytes, state, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        workspace_id:
+          type: string
+          format: uuid
+        sha256:
+          type: string
+          pattern: '^[0-9a-f]{64}$'
+        size_bytes:
+          type: integer
+          format: int64
+          minimum: 0
+        state:
+          type: string
+          enum: [PENDING, COMMITTED, DELETED]
+        created_at:
+          type: string
+          format: date-time
+        committed_at:
+          type: string
+          format: date-time
+          nullable: true
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+
+    BlobCreateRequest:
+      type: object
+      required: [sha256, size_bytes, object_type]
+      properties:
+        sha256:
+          type: string
+          pattern: '^[0-9a-f]{64}$'
+        size_bytes:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 2147483648
+        object_type:
+          $ref: '#/components/schemas/ObjectType'
+        content_type:
+          type: string
+          enum: [application/octet-stream]
+          default: application/octet-stream
+
+    BlobCreateResponse:
+      type: object
+      required: [blob_id, upload_url, expires_at, required_headers]
+      properties:
+        blob_id:
+          type: string
+          format: uuid
+        upload_url:
+          type: string
+          format: uri
+          description: 预签名 PUT 地址，短时效；客户端不得持久化/记录。
+        expires_at:
+          type: string
+          format: date-time
+        required_headers:
+          type: object
+          additionalProperties:
+            type: string
+          description: 上传时必须附带的头（例如 Content-Type / x-amz-*）。
+
+    BlobDownloadResponse:
+      type: object
+      required: [blob_id, download_url, expires_at, size_bytes]
+      properties:
+        blob_id:
+          type: string
+          format: uuid
+        download_url:
+          type: string
+          format: uri
+        expires_at:
+          type: string
+          format: date-time
+        size_bytes:
+          type: integer
+          format: int64
+          minimum: 0
+
+    ErrorItem:
+      type: object
+      required: [code, message]
+      properties:
+        field:
+          type: string
+          nullable: true
+        code:
+          type: string
+        message:
+          type: string
+
+    Problem:
+      type: object
+      description: RFC 9457 problem details；code 为稳定机器可读错误码。
+      required: [type, title, status, code]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        code:
+          type: string
+          description: 稳定错误码（客户端据此本地化，不依赖 title/detail 文本）。
+        detail:
+          type: string
+          nullable: true
+        instance:
+          type: string
+          format: uri-reference
+          nullable: true
+        request_id:
+          type: string
+          nullable: true
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/ErrorItem'
+
+    BackupScope:
+      type: object
+      description: |
+        数据范围摘要。只允许以下键且值为 boolean；未知键 400；至少一个 true。
+      additionalProperties: false
+      properties:
+        training: {type: boolean}
+        diet: {type: boolean}
+        body: {type: boolean}
+        goals: {type: boolean}
+        decisions: {type: boolean}
+        photos: {type: boolean}
+        aiChat: {type: boolean}
+        agentMemory: {type: boolean}
+
+    BackupManifestInput:
+      type: object
+      description: 客户端提交的备份清单；服务端校验后重建公开清单，不保存客户端任意内容。
+      required:
+        [containerFormat, cipherSuite, schemaVersion, keyVersion, chunkSize, chunkCount,
+         plaintextBytes, ciphertextBytes, contentSha256, scope]
+      additionalProperties: false
+      properties:
+        containerFormat: {type: string, enum: [FABK-1]}
+        cipherSuite: {type: string, enum: [AES-256-GCM-CHUNKED-1]}
+        schemaVersion: {type: integer, minimum: 1, maximum: 10000}
+        keyVersion: {type: integer, minimum: 1}
+        chunkSize: {type: integer, minimum: 65536, maximum: 4194304, description: 传输分块大小（客户端固定 1048576）}
+        chunkCount: {type: integer, minimum: 1, maximum: 4096}
+        plaintextBytes:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 85899345920
+          description: 容器内归档明文字节数（客户端报告）；服务端仅校验 0..80GiB，不解析容器内部结构
+        ciphertextBytes:
+          type: integer
+          format: int64
+          minimum: 0
+          description: 整个 FABK-1 容器字节数（含认证头与加密块）；服务端在提交时校验分块字节总和
+        contentSha256: {type: string, pattern: '^[0-9a-fA-F]{64}$'}
+        scope:
+          $ref: '#/components/schemas/BackupScope'
+        createdAt: {type: string, format: date-time, nullable: true}
+        deviceLabel: {type: string, maxLength: 120, nullable: true}
+
+    BackupCreateUploadRequest:
+      type: object
+      required: [clientBackupId, manifest]
+      additionalProperties: false
+      properties:
+        clientBackupId: {type: string, format: uuid}
+        manifest:
+          $ref: '#/components/schemas/BackupManifestInput'
+
+    BackupUploadProgress:
+      type: object
+      required:
+        [uploadId, backupId, state, chunkSize, expectedChunks, receivedChunks, bytesReceived,
+         expiresAt, revision]
+      properties:
+        uploadId: {type: string, format: uuid}
+        backupId: {type: string, format: uuid}
+        state: {type: string, enum: [OPEN, COMMITTING, COMMITTED, ABORTED, EXPIRED]}
+        chunkSize: {type: integer, minimum: 65536, maximum: 4194304, description: 传输分块大小（客户端固定 1048576）}
+        expectedChunks: {type: integer, minimum: 1, maximum: 4096}
+        receivedChunks:
+          type: array
+          items: {type: integer, minimum: 0}
+        bytesReceived: {type: integer, format: int64, minimum: 0}
+        expiresAt: {type: string, format: date-time}
+        revision: {type: integer, format: int64}
+
+    BackupChunkUploadResponse:
+      type: object
+      required:
+        [uploadId, backupId, chunkIndex, sha256, ciphertextBytes, bytesReceived,
+         receivedChunks, revision]
+      properties:
+        uploadId: {type: string, format: uuid}
+        backupId: {type: string, format: uuid}
+        chunkIndex: {type: integer, minimum: 0}
+        sha256: {type: string, pattern: '^[0-9a-f]{64}$'}
+        ciphertextBytes: {type: integer, minimum: 1}
+        bytesReceived: {type: integer, format: int64, minimum: 0}
+        receivedChunks:
+          type: array
+          items: {type: integer, minimum: 0}
+        revision: {type: integer, format: int64}
+
+    BackupCommitRequest:
+      type: object
+      required: [chunkHashes, contentSha256]
+      additionalProperties: false
+      properties:
+        chunkHashes:
+          type: array
+          minItems: 1
+          maxItems: 4096
+          items: {type: string, pattern: '^[0-9a-fA-F]{64}$'}
+        contentSha256: {type: string, pattern: '^[0-9a-fA-F]{64}$'}
+
+    BackupSummary:
+      type: object
+      required:
+        [backupId, state, createdAt, schemaVersion, scope, keyVersion, chunkCount,
+         plaintextBytes, ciphertextBytes, deviceLabel]
+      properties:
+        backupId: {type: string, format: uuid}
+        state: {type: string, enum: [COMMITTED]}
+        createdAt: {type: string, format: date-time}
+        committedAt: {type: string, format: date-time, nullable: true}
+        schemaVersion: {type: integer}
+        scope:
+          $ref: '#/components/schemas/BackupScope'
+        keyVersion: {type: integer}
+        chunkCount: {type: integer}
+        plaintextBytes: {type: integer, format: int64}
+        ciphertextBytes: {type: integer, format: int64}
+        deviceLabel: {type: string}
+        retentionExpiresAt: {type: string, format: date-time, nullable: true}
+
+    BackupList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BackupSummary'
+        nextCursor: {type: string, nullable: true}
+
+    BackupDetail:
+      allOf:
+        - $ref: '#/components/schemas/BackupSummary'
+        - type: object
+          required: [contentSha256, containerFormat, cipherSuite, chunkSize, manifest]
+          properties:
+            contentSha256: {type: string, pattern: '^[0-9a-f]{64}$'}
+            containerFormat: {type: string, enum: [FABK-1]}
+            cipherSuite: {type: string, enum: [AES-256-GCM-CHUNKED-1]}
+            chunkSize: {type: integer}
+            manifest:
+              type: object
+              description: 服务端重建的公开清单（format/containerFormat/cipherSuite/schemaVersion/keyVersion/chunkSize/chunkCount/plaintextBytes/ciphertextBytes/contentSha256/scope/createdAt/deviceLabel）
+
+    BackupCommitResponse:
+      type: object
+      required: [backup, quota]
+      properties:
+        backup:
+          $ref: '#/components/schemas/BackupDetail'
+        quota:
+          type: object
+          required: [usedBytes, quotaBytes, backupCount]
+          properties:
+            usedBytes: {type: integer, format: int64}
+            quotaBytes: {type: integer, format: int64}
+            backupCount: {type: integer, format: int64}
+
+    BackupQuota:
+      type: object
+      required:
+        [usedBytes, quotaBytes, remainingBytes, backupCount, maxVersions, maxBytes, keepDays]
+      properties:
+        usedBytes: {type: integer, format: int64, minimum: 0}
+        quotaBytes: {type: integer, format: int64}
+        remainingBytes: {type: integer, format: int64, minimum: 0}
+        backupCount: {type: integer, format: int64}
+        maxVersions: {type: integer, minimum: 1, maximum: 200}
+        maxBytes: {type: integer, format: int64}
+        keepDays: {type: integer, minimum: 1, maximum: 3650}
+
+    BackupPolicy:
+      type: object
+      required: [maxVersions, maxBytes, keepDays]
+      properties:
+        maxVersions: {type: integer, minimum: 1, maximum: 200}
+        maxBytes: {type: integer, format: int64, minimum: 1, maximum: 107374182400}
+        keepDays: {type: integer, minimum: 1, maximum: 3650}
+
+    BackupPolicyUpdateRequest:
+      type: object
+      required: [maxVersions, keepDays, maxBytes]
+      additionalProperties: false
+      properties:
+        maxVersions: {type: integer, minimum: 1, maximum: 200}
+        keepDays: {type: integer, minimum: 1, maximum: 3650}
+        maxBytes: {type: integer, format: int64, minimum: 1, maximum: 107374182400}
+
+    BackupKeyEnvelope:
+      type: object
+      required:
+        [envelopeId, envelopeType, keyVersion, kdf, kdfIterations, kdfSalt, cipher,
+         ciphertext, nonce, createdAt]
+      properties:
+        envelopeId: {type: string, format: uuid}
+        envelopeType: {type: string, enum: [RECOVERY]}
+        keyVersion: {type: integer, minimum: 1}
+        kdf: {type: string, enum: [PBKDF2-HMAC-SHA256]}
+        kdfIterations: {type: integer, minimum: 100000, maximum: 2000000}
+        kdfSalt: {type: string, maxLength: 512, description: base64}
+        cipher: {type: string, enum: [AES-256-GCM]}
+        ciphertext: {type: string, maxLength: 16384, description: base64}
+        nonce: {type: string, maxLength: 64, description: base64}
+        aad: {type: string, maxLength: 512, nullable: true, description: base64}
+        label: {type: string, maxLength: 120, nullable: true}
+        createdAt: {type: string, format: date-time}
+        revokedAt: {type: string, format: date-time, nullable: true}
+
+    BackupKeyEnvelopeCreateRequest:
+      type: object
+      required:
+        [envelopeType, keyVersion, kdf, kdfIterations, kdfSalt, cipher, ciphertext, nonce]
+      additionalProperties: false
+      properties:
+        envelopeId:
+          type: string
+          format: uuid
+          description: |
+            Optional client-generated stable id. The client AAD binds this id, so the
+            server keeps it verbatim when supplied; omitted means server generates one.
+        envelopeType: {type: string, enum: [RECOVERY]}
+        keyVersion: {type: integer, minimum: 1}
+        kdf: {type: string, enum: [PBKDF2-HMAC-SHA256]}
+        kdfIterations: {type: integer, minimum: 100000, maximum: 2000000}
+        kdfSalt: {type: string, maxLength: 512}
+        cipher: {type: string, enum: [AES-256-GCM]}
+        ciphertext: {type: string, maxLength: 16384}
+        nonce: {type: string, maxLength: 64}
+        aad: {type: string, maxLength: 512, nullable: true}
+        label: {type: string, maxLength: 120, nullable: true}
+
+    BackupKeyEnvelopeList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BackupKeyEnvelope'
+
+    BackupError:
+      type: object
+      description: |
+        3.5-A 备份端点统一错误信封（application/json）。稳定 code：
+        entitlement_required(403), forbidden(403), device_not_active(403),
+        backup_not_found(404), upload_not_found(404), upload_expired(410),
+        upload_closed(409), backup_conflict(409), chunk_conflict(409),
+        checksum_mismatch(409), upload_incomplete(409), quota_exceeded(409),
+        envelope_in_use(409), invalid_request(400), validation_error(400)。
+      required: [code, message]
+      properties:
+        code: {type: string, description: 稳定机器可读错误码}
+        message: {type: string, description: 人类可读说明；不含内部异常、密文或密钥}
+        requestId: {type: string, description: 与服务端 X-Request-Id 一致}

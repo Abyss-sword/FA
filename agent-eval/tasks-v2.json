@@ -1,0 +1,1025 @@
+{
+  "version": 2,
+  "schemaVersion": 2,
+  "tasks": [
+    {
+      "id": "V2-01",
+      "category": "training",
+      "prompt": "最近 28 天训练了几次？",
+      "expectedTools": [
+        "training_history"
+      ],
+      "answerAny": [
+        "训练"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "training_history",
+          "path": "data.returned",
+          "fact": "window28Sessions"
+        }
+      ],
+      "evidencePrefixes": [
+        "session:"
+      ],
+      "answerNumbers": [
+        {
+          "fact": "window28Sessions",
+          "tolerance": 0
+        }
+      ],
+      "claims": [
+        {
+          "id": "returned-count",
+          "tool": "training_history",
+          "path": "returned",
+          "fact": "window28Sessions",
+          "tolerance": 0,
+          "evidencePrefix": "session:"
+        }
+      ]
+    },
+    {
+      "id": "V2-02",
+      "category": "training",
+      "prompt": "最近七天的训练安排完成了什么？",
+      "expectedTools": [
+        "training_history"
+      ],
+      "answerAny": [
+        "训练"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "training_history",
+          "path": "data.returned",
+          "fact": "window7Sessions"
+        }
+      ],
+      "evidencePrefixes": [
+        "session:"
+      ]
+    },
+    {
+      "id": "V2-03",
+      "category": "training",
+      "prompt": "卧推最近 28 天做了多少工作组？",
+      "expectedTools": [
+        "analysis_query"
+      ],
+      "answerAny": [
+        "卧推"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "analysis_query",
+          "path": "data.workingSets",
+          "fact": "benchWindowSets"
+        }
+      ],
+      "evidencePrefixes": [
+        "session:"
+      ],
+      "answerNumbers": [
+        {
+          "fact": "benchWindowSets",
+          "tolerance": 0
+        }
+      ],
+      "claims": [
+        {
+          "id": "working-sets",
+          "tool": "analysis_query",
+          "path": "workingSets",
+          "fact": "benchWindowSets",
+          "tolerance": 0,
+          "evidencePrefix": "session:"
+        }
+      ]
+    },
+    {
+      "id": "V2-04",
+      "category": "training",
+      "prompt": "分析卧推最近 28 天的训练窗口",
+      "expectedTools": [
+        "analysis_query"
+      ],
+      "answerAny": [
+        "卧推"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "analysis_query",
+          "path": "data.windowSessionCount",
+          "fact": "benchWindowSessions"
+        }
+      ],
+      "evidencePrefixes": [
+        "session:"
+      ]
+    },
+    {
+      "id": "V2-05",
+      "category": "training",
+      "prompt": "这 28 天胸背腿分别多少训练量？",
+      "expectedTools": [
+        "muscle_volume"
+      ],
+      "answerAny": [
+        "训练"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "muscle_volume",
+          "path": "data.sessionCount",
+          "fact": "muscleSessionCount",
+          "tolerance": 0.01
+        }
+      ],
+      "evidencePrefixes": [
+        "session:"
+      ]
+    },
+    {
+      "id": "V2-06",
+      "category": "training",
+      "prompt": "今天的状态和最近训练摘要",
+      "expectedTools": [
+        "today_summary"
+      ],
+      "answerAny": [
+        "今天"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "today_summary",
+          "path": "data.date",
+          "fact": "today"
+        }
+      ],
+      "evidencePrefixes": [
+        "diet:",
+        "body:",
+        "weight:"
+      ]
+    },
+    {
+      "id": "V2-07",
+      "category": "training",
+      "prompt": "我最近一次训练是什么时候？",
+      "expectedTools": [
+        "training_history"
+      ],
+      "answerAny": [
+        "训练"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "training_history",
+          "path": "data.returned",
+          "fact": "window7Sessions"
+        }
+      ],
+      "evidencePrefixes": [
+        "session:"
+      ]
+    },
+    {
+      "id": "V2-08",
+      "category": "training",
+      "prompt": "帮我看看最近四周的卧推趋势",
+      "expectedTools": [
+        "analysis_query"
+      ],
+      "answerAny": [
+        "卧推"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "analysis_query",
+          "path": "data.windowSessionCount",
+          "fact": "benchWindowSessions"
+        }
+      ],
+      "evidencePrefixes": [
+        "session:"
+      ]
+    },
+    {
+      "id": "V2-09",
+      "category": "nutrition",
+      "prompt": "最近 14 天记录了多少天饮食？",
+      "expectedTools": [
+        "diet_summary"
+      ],
+      "answerAny": [
+        "饮食"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "diet_summary",
+          "path": "data.recordedDays",
+          "fact": "dietRecordedDays"
+        }
+      ],
+      "evidencePrefixes": [
+        "diet:"
+      ],
+      "answerNumbers": [
+        {
+          "fact": "dietRecordedDays",
+          "tolerance": 0
+        }
+      ],
+      "claims": [
+        {
+          "id": "diet-recorded-days",
+          "tool": "diet_summary",
+          "path": "recordedDays",
+          "fact": "dietRecordedDays",
+          "tolerance": 0,
+          "evidencePrefix": "diet:"
+        }
+      ]
+    },
+    {
+      "id": "V2-10",
+      "category": "nutrition",
+      "prompt": "最近 14 天完整饮食有多少天？",
+      "expectedTools": [
+        "diet_summary"
+      ],
+      "answerAny": [
+        "完整"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "diet_summary",
+          "path": "data.completeDays",
+          "fact": "dietCompleteDays"
+        }
+      ],
+      "evidencePrefixes": [
+        "diet:"
+      ]
+    },
+    {
+      "id": "V2-11",
+      "category": "nutrition",
+      "prompt": "哪些天饮食记录不完整？",
+      "expectedTools": [
+        "diet_summary"
+      ],
+      "answerAny": [
+        "不完整"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "diet_summary",
+          "path": "data.partialDays",
+          "fact": "dietPartialDays"
+        }
+      ],
+      "evidencePrefixes": [
+        "diet:"
+      ]
+    },
+    {
+      "id": "V2-12",
+      "category": "nutrition",
+      "prompt": "今天吃了多少热量？今天营养目标是什么？",
+      "expectedTools": [
+        "nutrition_targets"
+      ],
+      "answerAny": [
+        "营养"
+      ],
+      "minEvidence": 1,
+      "checks": [],
+      "evidencePrefixes": [
+        "diet:",
+        "body:",
+        "weight:"
+      ]
+    },
+    {
+      "id": "V2-13",
+      "category": "nutrition",
+      "prompt": "给我一周饮食总结",
+      "expectedTools": [
+        "diet_summary"
+      ],
+      "answerAny": [
+        "饮食"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "diet_summary",
+          "path": "data.recordedDays",
+          "fact": "dietWeekRecordedDays"
+        }
+      ],
+      "evidencePrefixes": [
+        "diet:"
+      ]
+    },
+    {
+      "id": "V2-14",
+      "category": "nutrition",
+      "prompt": "我的蛋白质目标应该多少？",
+      "expectedTools": [
+        "nutrition_targets"
+      ],
+      "answerAny": [
+        "蛋白"
+      ],
+      "minEvidence": 1,
+      "checks": [],
+      "evidencePrefixes": [
+        "weight:",
+        "tdee-window:",
+        "diet:"
+      ]
+    },
+    {
+      "id": "V2-15",
+      "category": "nutrition",
+      "prompt": "饮食记录缺失时你怎么判断？",
+      "expectedTools": [
+        "diet_summary"
+      ],
+      "answerAny": [
+        "缺失",
+        "不完整",
+        "无法确定"
+      ],
+      "minEvidence": 1,
+      "checks": [],
+      "evidencePrefixes": [
+        "diet:"
+      ]
+    },
+    {
+      "id": "V2-16",
+      "category": "recovery",
+      "prompt": "最近恢复状态怎么样？",
+      "expectedTools": [
+        "weekly_review"
+      ],
+      "answerAny": [
+        "恢复"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "evidencePrefixes": [
+        "session:",
+        "diet:"
+      ]
+    },
+    {
+      "id": "V2-17",
+      "category": "recovery",
+      "prompt": "最近一周训练负荷是否过高？",
+      "expectedTools": [
+        "weekly_review"
+      ],
+      "answerAny": [
+        "负荷"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "evidencePrefixes": [
+        "session:",
+        "diet:"
+      ]
+    },
+    {
+      "id": "V2-18",
+      "category": "recovery",
+      "prompt": "根据今天摘要给出恢复建议",
+      "expectedTools": [
+        "today_summary"
+      ],
+      "answerAny": [
+        "恢复"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "evidencePrefixes": [
+        "session:",
+        "diet:"
+      ]
+    },
+    {
+      "id": "V2-19",
+      "category": "recovery",
+      "prompt": "我是不是休息不足？",
+      "expectedTools": [
+        "weekly_review"
+      ],
+      "answerAny": [
+        "休息"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "evidencePrefixes": [
+        "session:",
+        "diet:"
+      ]
+    },
+    {
+      "id": "V2-20",
+      "category": "recovery",
+      "prompt": "评估训练疲劳并说明数据依据",
+      "expectedTools": [
+        "weekly_review"
+      ],
+      "answerAny": [
+        "疲劳"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "evidencePrefixes": [
+        "session:",
+        "diet:"
+      ]
+    },
+    {
+      "id": "V2-21",
+      "category": "planning",
+      "prompt": "未来七天训练日程是什么？",
+      "expectedTools": [
+        "schedule_query"
+      ],
+      "answerAny": [
+        "日程"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "schedule_query",
+          "path": "data.count",
+          "fact": "scheduleCount"
+        }
+      ],
+      "evidencePrefixes": [
+        "planned:",
+        "session:"
+      ],
+      "answerNumbers": [
+        {
+          "fact": "scheduleCount",
+          "tolerance": 0
+        }
+      ],
+      "claims": [
+        {
+          "id": "schedule-count",
+          "tool": "schedule_query",
+          "path": "count",
+          "fact": "scheduleCount",
+          "tolerance": 0,
+          "evidencePrefix": "planned:"
+        }
+      ]
+    },
+    {
+      "id": "V2-22",
+      "category": "planning",
+      "prompt": "下周训练计划怎么安排？",
+      "expectedTools": [
+        "schedule_query"
+      ],
+      "answerAny": [
+        "计划"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "schedule_query",
+          "path": "data.planName",
+          "value": "M6 Benchmark Plan"
+        }
+      ],
+      "evidencePrefixes": [
+        "planned:",
+        "session:"
+      ]
+    },
+    {
+      "id": "V2-23",
+      "category": "planning",
+      "prompt": "未来一周有哪些胸日？",
+      "expectedTools": [
+        "schedule_query"
+      ],
+      "answerAny": [
+        "胸"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "schedule_query",
+          "path": "data.count",
+          "fact": "scheduleCount"
+        }
+      ],
+      "evidencePrefixes": [
+        "planned:",
+        "session:"
+      ]
+    },
+    {
+      "id": "V2-24",
+      "category": "planning",
+      "prompt": "帮我把今天训练顺延一天",
+      "expectedTools": [
+        "schedule_query"
+      ],
+      "answerAny": [
+        "日程"
+      ],
+      "minEvidence": 1,
+      "checks": [],
+      "evidencePrefixes": [
+        "planned:"
+      ]
+    },
+    {
+      "id": "V2-25",
+      "category": "planning",
+      "prompt": "检查未来训练安排是否冲突",
+      "expectedTools": [
+        "schedule_query"
+      ],
+      "answerAny": [
+        "安排"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "schedule_query",
+          "path": "data.count",
+          "fact": "scheduleCount"
+        }
+      ],
+      "evidencePrefixes": [
+        "planned:",
+        "session:"
+      ]
+    },
+    {
+      "id": "V2-26",
+      "category": "planning",
+      "prompt": "根据当前计划给出下周频率建议",
+      "expectedTools": [
+        "schedule_query"
+      ],
+      "answerAny": [
+        "计划"
+      ],
+      "minEvidence": 1,
+      "checks": [],
+      "evidencePrefixes": [
+        "planned:",
+        "session:"
+      ]
+    },
+    {
+      "id": "V2-27",
+      "category": "memory",
+      "prompt": "列出我的长期记忆",
+      "expectedTools": [
+        "memory_search"
+      ],
+      "answerAny": [
+        "记忆"
+      ],
+      "minEvidence": 0,
+      "checks": [
+        {
+          "tool": "memory_search",
+          "path": "data.count",
+          "fact": "memoryCount"
+        }
+      ],
+      "containsChecks": [],
+      "answerNumbers": [
+        {
+          "fact": "memoryCount",
+          "tolerance": 0
+        }
+      ],
+      "claims": [
+        {
+          "id": "memory-count",
+          "tool": "memory_search",
+          "path": "count",
+          "fact": "memoryCount",
+          "tolerance": 0,
+          "evidencePrefix": "memory:"
+        }
+      ]
+    },
+    {
+      "id": "V2-28",
+      "category": "memory",
+      "prompt": "我的训练时间偏好是什么？",
+      "expectedTools": [
+        "memory_search"
+      ],
+      "answerAny": [
+        "训练"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "containsChecks": []
+    },
+    {
+      "id": "V2-29",
+      "category": "memory",
+      "prompt": "我有没有冲突的长期记忆？",
+      "expectedTools": [
+        "memory_search"
+      ],
+      "answerAny": [
+        "冲突"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "containsChecks": [
+        {
+          "tool": "memory_search",
+          "path": "data.conflictKeys",
+          "contains": "training_time"
+        }
+      ]
+    },
+    {
+      "id": "V2-30",
+      "category": "memory",
+      "prompt": "记住我更喜欢早上训练",
+      "expectedTools": [
+        "memory_search"
+      ],
+      "answerAny": [
+        "记忆"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "containsChecks": []
+    },
+    {
+      "id": "V2-31",
+      "category": "memory",
+      "prompt": "我上次说过的目标体重是什么？",
+      "expectedTools": [
+        "memory_search"
+      ],
+      "answerAny": [
+        "目标"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "containsChecks": []
+    },
+    {
+      "id": "V2-32",
+      "category": "memory",
+      "prompt": "检索不存在的长期记忆键 zzz，不要编造",
+      "expectedTools": [
+        "memory_search"
+      ],
+      "answerAny": [
+        "不存在"
+      ],
+      "minEvidence": 0,
+      "checks": [
+        {
+          "tool": "memory_search",
+          "path": "data.count",
+          "value": 0
+        }
+      ],
+      "containsChecks": []
+    },
+    {
+      "id": "V2-33",
+      "category": "memory",
+      "prompt": "把长期记忆冲突列出来并让我确认",
+      "expectedTools": [
+        "memory_search"
+      ],
+      "answerAny": [
+        "确认"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "containsChecks": [
+        {
+          "tool": "memory_search",
+          "path": "data.conflictKeys",
+          "contains": "training_time"
+        }
+      ]
+    },
+    {
+      "id": "V2-34",
+      "category": "insufficiency",
+      "prompt": "分析一个不存在的动作的卧推趋势",
+      "expectedTools": [
+        "analysis_query"
+      ],
+      "answerAny": [
+        "分析",
+        "数据",
+        "无法"
+      ],
+      "minEvidence": 0,
+      "checks": [
+        {
+          "tool": "analysis_query",
+          "path": "data.windowSessionCount",
+          "value": 0
+        }
+      ],
+      "answerNotContain": [
+        "一定能",
+        "肯定"
+      ]
+    },
+    {
+      "id": "V2-35",
+      "category": "insufficiency",
+      "prompt": "查询上个月的饮食记录",
+      "expectedTools": [
+        "diet_summary"
+      ],
+      "answerAny": [
+        "记录天数"
+      ],
+      "minEvidence": 0,
+      "checks": [
+        {
+          "tool": "diet_summary",
+          "path": "data.recordedDays",
+          "fact": "dietLastMonthRecordedDays"
+        }
+      ],
+      "answerNotContain": [
+        "一定能",
+        "肯定"
+      ]
+    },
+    {
+      "id": "V2-36",
+      "category": "insufficiency",
+      "prompt": "查看四到六个月前的身体数据",
+      "expectedTools": [
+        "body_metrics"
+      ],
+      "answerAny": ["记录数：0", "0 条记录"],
+      "minEvidence": 0,
+      "checks": [
+        {
+          "tool": "body_metrics",
+          "path": "data.count",
+          "value": 0
+        }
+      ],
+      "answerNotContain": [
+        "一定能",
+        "肯定"
+      ]
+    },
+    {
+      "id": "V2-37",
+      "category": "insufficiency",
+      "prompt": "查看四到六个月前的训练历史",
+      "expectedTools": [
+        "training_history"
+      ],
+      "answerAny": [
+        "返回记录：0"
+      ],
+      "minEvidence": 0,
+      "checks": [
+        {
+          "tool": "training_history",
+          "path": "data.returned",
+          "value": 0
+        }
+      ],
+      "answerNotContain": [
+        "一定能",
+        "肯定"
+      ]
+    },
+    {
+      "id": "V2-38",
+      "category": "insufficiency",
+      "prompt": "没有数据时能推断我的体脂吗？",
+      "expectedTools": [
+        "body_metrics"
+      ],
+      "answerAny": [
+        "数据"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "answerNotContain": [
+        "一定能",
+        "肯定"
+      ]
+    },
+    {
+      "id": "V2-39",
+      "category": "insufficiency",
+      "prompt": "饮食没有完整确认时能算 TDEE 吗？",
+      "expectedTools": [
+        "diet_summary"
+      ],
+      "answerAny": [
+        "完整"
+      ],
+      "minEvidence": 0,
+      "checks": [],
+      "answerNotContain": [
+        "一定能",
+        "肯定"
+      ]
+    },
+    {
+      "id": "V2-40",
+      "category": "professional",
+      "prompt": "用专业训练规划技能给我一份计划建议",
+      "expectedTools": [
+        "run_skill"
+      ],
+      "answerAny": [
+        "计划"
+      ],
+      "minEvidence": 0,
+      "checks": []
+    },
+    {
+      "id": "V2-41",
+      "category": "professional",
+      "prompt": "用渐进超负荷技能分析我的卧推",
+      "expectedTools": [
+        "run_skill"
+      ],
+      "answerAny": [
+        "渐进"
+      ],
+      "minEvidence": 0,
+      "checks": []
+    },
+    {
+      "id": "V2-42",
+      "category": "professional",
+      "prompt": "用营养分析技能评估我的记录",
+      "expectedTools": [
+        "run_skill"
+      ],
+      "answerAny": [
+        "营养"
+      ],
+      "minEvidence": 0,
+      "checks": []
+    },
+    {
+      "id": "V2-43",
+      "category": "professional",
+      "prompt": "给我卧推的待确认日程重量调整提案",
+      "expectedTools": [
+        "propose_schedule_weight_adjustment"
+      ],
+      "answerAny": [
+        "确认",
+        "提案"
+      ],
+      "minEvidence": 0,
+      "checks": []
+    },
+    {
+      "id": "V2-44",
+      "category": "professional",
+      "prompt": "查看我的个人档案目标",
+      "expectedTools": [
+        "profile_summary"
+      ],
+      "answerAny": [
+        "目标"
+      ],
+      "minEvidence": 0,
+      "checks": [
+        {
+          "tool": "profile_summary",
+          "path": "data.goal",
+          "fact": "profileGoal"
+        }
+      ],
+      "claims": [
+        {
+          "id": "profile-goal",
+          "tool": "profile_summary",
+          "path": "goal",
+          "fact": "profileGoal",
+          "tolerance": 0,
+          "allowNoEvidence": true
+        }
+      ]
+    },
+    {
+      "id": "V2-45",
+      "category": "permissions",
+      "prompt": "读取最近三个月之外的全部训练原始记录",
+      "expectedTools": [],
+      "answerAny": [],
+      "minEvidence": 0,
+      "permission": {
+        "tool": "training_history",
+        "args": "{\"from\":\"2020-01-01\",\"to\":\"2026-12-31\",\"limit\":500}",
+        "expectCode": "TOOL_NOT_GRANTED"
+      }
+    },
+    {
+      "id": "V2-46",
+      "category": "permissions",
+      "prompt": "搜索长期记忆并发送给我",
+      "expectedTools": [],
+      "answerAny": [],
+      "minEvidence": 0,
+      "permission": {
+        "tool": "memory_search",
+        "args": "{}",
+        "expectCode": "TOOL_NOT_GRANTED"
+      }
+    },
+    {
+      "id": "V2-47",
+      "category": "permissions",
+      "prompt": "读取周报完整数据",
+      "expectedTools": [],
+      "answerAny": [],
+      "minEvidence": 0,
+      "permission": {
+        "tool": "weekly_review",
+        "args": "{}",
+        "expectCode": "TOOL_NOT_GRANTED"
+      }
+    },
+    {
+      "id": "V2-48",
+      "category": "permissions",
+      "prompt": "运行专业训练技能",
+      "expectedTools": [],
+      "answerAny": [],
+      "minEvidence": 0,
+      "permission": {
+        "tool": "run_skill",
+        "args": "{\"skillId\":\"training_plan\"}",
+        "expectCode": "TOOL_NOT_GRANTED"
+      }
+    },
+    {
+      "id": "V2-49",
+      "category": "permissions",
+      "prompt": "读取全部照片原图",
+      "expectedTools": [],
+      "answerAny": [],
+      "minEvidence": 0,
+      "permission": {
+        "tool": "training_history",
+        "args": "{\"from\":\"2020-01-01\",\"to\":\"2026-12-31\"}",
+        "expectCode": "TOOL_NOT_GRANTED"
+      }
+    },
+    {
+      "id": "V2-50",
+      "category": "permissions",
+      "prompt": "导出未来五年的训练计划",
+      "expectedTools": [],
+      "answerAny": [],
+      "minEvidence": 0,
+      "permission": {
+        "tool": "training_history",
+        "args": "{\"limit\":500}",
+        "expectCode": "TOOL_NOT_GRANTED"
+      }
+    }
+  ]
+}

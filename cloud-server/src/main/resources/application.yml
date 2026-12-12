@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: fitnessanalyzer-cloud-server
+  datasource:
+    url: ${FA_CLOUD_DB_URL:jdbc:postgresql://127.0.0.1:55432/fitnessanalyzer}
+    username: ${FA_CLOUD_DB_USER:fa}
+    password: ${FA_CLOUD_DB_PASSWORD:fa_dev_password}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 1
+      connection-timeout: 5000
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    clean-disabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: false
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: false
+
+server:
+  address: ${FA_CLOUD_BIND:127.0.0.1}
+  port: ${FA_CLOUD_PORT:8081}
+  shutdown: graceful
+  error:
+    whitelabel:
+      enabled: false
+    include-message: never
+    include-stacktrace: never
+
+fa:
+  cloud:
+    issuer-uri: ${FA_OIDC_ISSUER_URI:http://127.0.0.1:8180/realms/fitnessanalyzer}
+    audience: ${FA_OIDC_AUDIENCE:fitnessanalyzer-cloud-api}
+    jwk-set-uri: ${FA_OIDC_JWK_SET_URI:}
+    jwk-cache-seconds: ${FA_OIDC_JWK_CACHE_SECONDS:300}
+  keycloak-admin:
+    base-url: ${FA_DEVICE_ADMIN_BASE_URL:http://127.0.0.1:8180}
+    realm: ${FA_DEVICE_ADMIN_REALM:fitnessanalyzer}
+    client-id: ${FA_DEVICE_ADMIN_CLIENT_ID:fitnessanalyzer-device-admin}
+    client-secret: ${FA_DEVICE_ADMIN_CLIENT_SECRET:}
+    timeout-seconds: ${FA_DEVICE_ADMIN_TIMEOUT_SECONDS:5}
+  device-session:
+    ttl-seconds: ${FA_DEVICE_SESSION_TTL_SECONDS:604800}
+  backup:
+    # 3.5-A 对象存储抽象：本地文件驱动，仅保存密文对象；生产可替换为 S3 兼容实现。
+    storage-dir: ${FA_BACKUP_STORAGE_DIR:./storage/backups}
+    upload-ttl-hours: ${FA_BACKUP_UPLOAD_TTL_HOURS:24}
+    default-quota-bytes: ${FA_BACKUP_DEFAULT_QUOTA_BYTES:10737418240}
+    cleanup-interval-ms: ${FA_BACKUP_CLEANUP_INTERVAL_MS:60000}
+    cleanup-initial-delay-ms: ${FA_BACKUP_CLEANUP_INITIAL_DELAY_MS:30000}
+    orphan-max-age-hours: ${FA_BACKUP_ORPHAN_MAX_AGE_HOURS:24}
+    deletion-max-attempts: ${FA_BACKUP_DELETION_MAX_ATTEMPTS:10}
+    cleanup-enabled: ${FA_BACKUP_CLEANUP_ENABLED:true}
+  sync:
+    # 3.5-B Lite 同步：默认关闭，仅授权测试环境通过 FA_SYNC_ENABLED=true 打开。
+    enabled: ${FA_SYNC_ENABLED:false}
+    max-records-per-batch: ${FA_SYNC_MAX_RECORDS_PER_BATCH:100}
+    max-payload-chars: ${FA_SYNC_MAX_PAYLOAD_CHARS:262144}
+    max-request-bytes: ${FA_SYNC_MAX_REQUEST_BYTES:1048576}
+    rate-limit-per-minute: ${FA_SYNC_RATE_LIMIT_PER_MINUTE:60}
+    default-changes-limit: ${FA_SYNC_DEFAULT_CHANGES_LIMIT:100}
+    max-changes-limit: ${FA_SYNC_MAX_CHANGES_LIMIT:500}
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: INFO
+    org.springframework.jdbc.core: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] %logger{36} - %msg%n"

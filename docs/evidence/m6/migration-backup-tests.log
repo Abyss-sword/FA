@@ -1,0 +1,171 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.fitnessanalyzer:FitnessAnalyzer >-----------------
+[INFO] Building FitnessAnalyzer 3.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ FitnessAnalyzer ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ FitnessAnalyzer ---
+[INFO] Copying 19 resources from src to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ FitnessAnalyzer ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ FitnessAnalyzer ---
+[INFO] skip non existing resourceDirectory D:\Programs\FitnessAnalyzer\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ FitnessAnalyzer ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ FitnessAnalyzer ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running service.BackupServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.241 s -- in service.BackupServiceTest
+[INFO] Running service.PhotoKeyRecoveryServiceTest
+数据目录: D:\Programs\FitnessAnalyzer\target\junit12382201650571180708\data
+数据目录: D:\Programs\FitnessAnalyzer\target\junit9748576414031771686\data
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.433 s -- in service.PhotoKeyRecoveryServiceTest
+[INFO] Running storage.MigrationRunnerTest
+数据目录: D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data
+2026-12-01 19:43:15.746 [INFO] 数据库基线结构已创建：v7（v8+ 交给 MigrationRunner）
+2026-12-01 19:43:15.833 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\backup\migrations\pre-v8-20261201-194315-758.db）
+2026-12-01 19:43:16.354 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\backup\migrations\pre-v9-20261201-194315-835.db）
+2026-12-01 19:43:16.459 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\backup\migrations\pre-v10-20261201-194316-357.db）
+2026-12-01 19:43:16.563 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\backup\migrations\pre-v11-20261201-194316-464.db）
+2026-12-01 19:43:16.655 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\backup\migrations\pre-v12-20261201-194316-566.db）
+2026-12-01 19:43:16.687 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\backup\migrations\pre-v8-20261201-194315-758.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\backup\migrations\pre-v9-20261201-194315-835.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\backup\migrations\pre-v10-20261201-194316-357.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\backup\migrations\pre-v11-20261201-194316-464.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\backup\migrations\pre-v12-20261201-194316-566.db）
+2026-12-01 19:43:16.688 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit879884219145745887\data\fitness_analyzer.db
+数据目录: D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data
+2026-12-01 19:43:16.964 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\backup\migrations\pre-v8-20261201-194316-914.db）
+2026-12-01 19:43:17.261 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\backup\migrations\pre-v9-20261201-194316-966.db）
+2026-12-01 19:43:17.328 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\backup\migrations\pre-v10-20261201-194317-263.db）
+2026-12-01 19:43:17.398 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\backup\migrations\pre-v11-20261201-194317-329.db）
+2026-12-01 19:43:17.470 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\backup\migrations\pre-v12-20261201-194317-400.db）
+2026-12-01 19:43:17.495 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\backup\migrations\pre-v8-20261201-194316-914.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\backup\migrations\pre-v9-20261201-194316-966.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\backup\migrations\pre-v10-20261201-194317-263.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\backup\migrations\pre-v11-20261201-194317-329.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\backup\migrations\pre-v12-20261201-194317-400.db）
+2026-12-01 19:43:17.496 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit11229263670203186170\data\fitness_analyzer.db
+数据目录: D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data
+2026-12-01 19:43:17.785 [WARN] 迁移前已存在 3 行逻辑孤儿数据，按原样保留：training_set.record_id -> training_record.id 有 1 行；training_record.session_id -> training_session.id 有 1 行；training_session.plan_id -> training_plan.id 有 1 行
+2026-12-01 19:43:17.786 [WARN] 迁移前已存在 2 行声明外键孤儿数据，按原样保留
+2026-12-01 19:43:17.795 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\backup\migrations\pre-v8-20261201-194317-754.db）
+2026-12-01 19:43:17.931 [WARN] 迁移前已存在 3 行逻辑孤儿数据，按原样保留：training_set.record_id -> training_record.id 有 1 行；training_record.session_id -> training_session.id 有 1 行；training_session.plan_id -> training_plan.id 有 1 行
+2026-12-01 19:43:17.932 [WARN] 迁移前已存在 2 行声明外键孤儿数据，按原样保留
+2026-12-01 19:43:18.043 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\backup\migrations\pre-v9-20261201-194317-796.db）
+2026-12-01 19:43:18.098 [WARN] 迁移前已存在 3 行逻辑孤儿数据，按原样保留：training_set.record_id -> training_record.id 有 1 行；training_record.session_id -> training_session.id 有 1 行；training_session.plan_id -> training_plan.id 有 1 行
+2026-12-01 19:43:18.099 [WARN] 迁移前已存在 2 行声明外键孤儿数据，按原样保留
+2026-12-01 19:43:18.113 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\backup\migrations\pre-v10-20261201-194318-045.db）
+2026-12-01 19:43:18.166 [WARN] 迁移前已存在 3 行逻辑孤儿数据，按原样保留：training_set.record_id -> training_record.id 有 1 行；training_record.session_id -> training_session.id 有 1 行；training_session.plan_id -> training_plan.id 有 1 行
+2026-12-01 19:43:18.167 [WARN] 迁移前已存在 2 行声明外键孤儿数据，按原样保留
+2026-12-01 19:43:18.180 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\backup\migrations\pre-v11-20261201-194318-115.db）
+2026-12-01 19:43:18.231 [WARN] 迁移前已存在 3 行逻辑孤儿数据，按原样保留：training_set.record_id -> training_record.id 有 1 行；training_record.session_id -> training_session.id 有 1 行；training_session.plan_id -> training_plan.id 有 1 行
+2026-12-01 19:43:18.232 [WARN] 迁移前已存在 2 行声明外键孤儿数据，按原样保留
+2026-12-01 19:43:18.247 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\backup\migrations\pre-v12-20261201-194318-181.db）
+2026-12-01 19:43:18.273 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\backup\migrations\pre-v8-20261201-194317-754.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\backup\migrations\pre-v9-20261201-194317-796.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\backup\migrations\pre-v10-20261201-194318-045.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\backup\migrations\pre-v11-20261201-194318-115.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\backup\migrations\pre-v12-20261201-194318-181.db）
+2026-12-01 19:43:18.275 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit10859032828689466194\data\fitness_analyzer.db
+数据目录: D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data
+2026-12-01 19:43:18.501 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\backup\migrations\pre-v8-20261201-194318-470.db）
+2026-12-01 19:43:18.749 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\backup\migrations\pre-v9-20261201-194318-503.db）
+2026-12-01 19:43:18.809 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\backup\migrations\pre-v10-20261201-194318-751.db）
+2026-12-01 19:43:18.868 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\backup\migrations\pre-v11-20261201-194318-811.db）
+2026-12-01 19:43:18.937 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\backup\migrations\pre-v12-20261201-194318-870.db）
+2026-12-01 19:43:18.959 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\backup\migrations\pre-v8-20261201-194318-470.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\backup\migrations\pre-v9-20261201-194318-503.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\backup\migrations\pre-v10-20261201-194318-751.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\backup\migrations\pre-v11-20261201-194318-811.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\backup\migrations\pre-v12-20261201-194318-870.db）
+2026-12-01 19:43:18.960 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit6108468223757401892\data\fitness_analyzer.db
+数据目录: D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data
+2026-12-01 19:43:19.245 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\backup\migrations\pre-v8-20261201-194319-210.db）
+2026-12-01 19:43:19.462 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\backup\migrations\pre-v9-20261201-194319-247.db）
+2026-12-01 19:43:19.531 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\backup\migrations\pre-v10-20261201-194319-464.db）
+2026-12-01 19:43:19.596 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\backup\migrations\pre-v11-20261201-194319-533.db）
+2026-12-01 19:43:19.843 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\backup\migrations\pre-v12-20261201-194319-598.db）
+2026-12-01 19:43:19.865 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\backup\migrations\pre-v8-20261201-194319-210.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\backup\migrations\pre-v9-20261201-194319-247.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\backup\migrations\pre-v10-20261201-194319-464.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\backup\migrations\pre-v11-20261201-194319-533.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\backup\migrations\pre-v12-20261201-194319-598.db）
+2026-12-01 19:43:19.866 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit15836951897573060261\data\fitness_analyzer.db
+数据目录: D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data
+2026-12-01 19:43:19.963 [INFO] 数据库基线结构已创建：v7（v8+ 交给 MigrationRunner）
+2026-12-01 19:43:19.998 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\backup\migrations\pre-v8-20261201-194319-966.db）
+2026-12-01 19:43:20.181 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\backup\migrations\pre-v9-20261201-194319-998.db）
+2026-12-01 19:43:20.247 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\backup\migrations\pre-v10-20261201-194320-183.db）
+2026-12-01 19:43:20.314 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\backup\migrations\pre-v11-20261201-194320-250.db）
+2026-12-01 19:43:20.381 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\backup\migrations\pre-v12-20261201-194320-317.db）
+2026-12-01 19:43:20.404 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\backup\migrations\pre-v8-20261201-194319-966.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\backup\migrations\pre-v9-20261201-194319-998.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\backup\migrations\pre-v10-20261201-194320-183.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\backup\migrations\pre-v11-20261201-194320-250.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\backup\migrations\pre-v12-20261201-194320-317.db）
+2026-12-01 19:43:20.404 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit8259742704187731039\data\fitness_analyzer.db
+2026-12-01 19:43:20.415 [INFO] SQLite JDBC 驱动加载成功
+数据目录: D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data
+2026-12-01 19:43:20.710 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\backup\migrations\pre-v8-20261201-194320-675.db）
+2026-12-01 19:43:20.942 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\backup\migrations\pre-v9-20261201-194320-713.db）
+2026-12-01 19:43:21.007 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\backup\migrations\pre-v10-20261201-194320-944.db）
+2026-12-01 19:43:21.074 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\backup\migrations\pre-v11-20261201-194321-008.db）
+2026-12-01 19:43:21.137 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\backup\migrations\pre-v12-20261201-194321-077.db）
+2026-12-01 19:43:21.159 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\backup\migrations\pre-v8-20261201-194320-675.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\backup\migrations\pre-v9-20261201-194320-713.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\backup\migrations\pre-v10-20261201-194320-944.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\backup\migrations\pre-v11-20261201-194321-008.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\backup\migrations\pre-v12-20261201-194321-077.db）
+2026-12-01 19:43:21.160 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\fitness_analyzer.db
+2026-12-01 19:43:21.187 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit10062925144076335552\data\fitness_analyzer.db
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.571 s -- in storage.MigrationRunnerTest
+[INFO] Running storage.PhotoMigrationV10Test
+数据目录: D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data
+2026-12-01 19:43:21.228 [INFO] 数据库基线结构已创建：v7（v8+ 交给 MigrationRunner）
+2026-12-01 19:43:21.265 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\backup\migrations\pre-v8-20261201-194321-230.db）
+2026-12-01 19:43:21.458 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\backup\migrations\pre-v9-20261201-194321-266.db）
+2026-12-01 19:43:21.518 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\backup\migrations\pre-v10-20261201-194321-460.db）
+2026-12-01 19:43:21.581 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\backup\migrations\pre-v11-20261201-194321-520.db）
+2026-12-01 19:43:21.642 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\backup\migrations\pre-v12-20261201-194321-583.db）
+2026-12-01 19:43:21.664 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\backup\migrations\pre-v8-20261201-194321-230.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\backup\migrations\pre-v9-20261201-194321-266.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\backup\migrations\pre-v10-20261201-194321-460.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\backup\migrations\pre-v11-20261201-194321-520.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\backup\migrations\pre-v12-20261201-194321-583.db）
+2026-12-01 19:43:21.665 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit3920358194719632372\data\fitness_analyzer.db
+数据目录: D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data
+2026-12-01 19:43:21.729 [INFO] 数据库基线结构已创建：v7（v8+ 交给 MigrationRunner）
+2026-12-01 19:43:21.764 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\backup\migrations\pre-v8-20261201-194321-731.db）
+2026-12-01 19:43:21.935 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\backup\migrations\pre-v9-20261201-194321-766.db）
+2026-12-01 19:43:21.998 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\backup\migrations\pre-v10-20261201-194321-937.db）
+2026-12-01 19:43:22.059 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\backup\migrations\pre-v11-20261201-194322-000.db）
+2026-12-01 19:43:22.127 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\backup\migrations\pre-v12-20261201-194322-061.db）
+2026-12-01 19:43:22.151 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\backup\migrations\pre-v8-20261201-194321-731.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\backup\migrations\pre-v9-20261201-194321-766.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\backup\migrations\pre-v10-20261201-194321-937.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\backup\migrations\pre-v11-20261201-194322-000.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\backup\migrations\pre-v12-20261201-194322-061.db）
+2026-12-01 19:43:22.152 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\fitness_analyzer.db
+2026-12-01 19:43:22.185 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit7978334072715166495\data\fitness_analyzer.db
+数据目录: D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data
+2026-12-01 19:43:22.237 [INFO] 数据库基线结构已创建：v7（v8+ 交给 MigrationRunner）
+2026-12-01 19:43:22.271 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\backup\migrations\pre-v8-20261201-194322-240.db）
+2026-12-01 19:43:22.539 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\backup\migrations\pre-v9-20261201-194322-272.db）
+2026-12-01 19:43:22.839 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\backup\migrations\pre-v10-20261201-194322-540.db）
+2026-12-01 19:43:23.093 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\backup\migrations\pre-v11-20261201-194322-842.db）
+2026-12-01 19:43:23.366 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\backup\migrations\pre-v12-20261201-194323-095.db）
+2026-12-01 19:43:23.691 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\backup\migrations\pre-v8-20261201-194322-240.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\backup\migrations\pre-v9-20261201-194322-272.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\backup\migrations\pre-v10-20261201-194322-540.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\backup\migrations\pre-v11-20261201-194322-842.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\backup\migrations\pre-v12-20261201-194323-095.db）
+2026-12-01 19:43:23.693 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit1353854296566141012\data\fitness_analyzer.db
+数据目录: D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data
+2026-12-01 19:43:24.932 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v8-20261201-194324-759.db）
+2026-12-01 19:43:25.167 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v9-20261201-194324-934.db）
+2026-12-01 19:43:25.246 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v10-20261201-194325-170.db）
+2026-12-01 19:43:25.447 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v11-20261201-194325-256.db）
+2026-12-01 19:43:25.520 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v12-20261201-194325-449.db）
+2026-12-01 19:43:25.524 [WARN] 创建索引失败（历史数据可能重复）：CREATE UNIQUE INDEX IF NOT EXISTS ux_training_session_client_id ON training_session(client_id) WHERE client_id IS NOT NULL -> [SQLITE_ERROR] SQL error or missing database (no such column: client_id)
+2026-12-01 19:43:25.525 [WARN] 创建索引失败（历史数据可能重复）：CREATE UNIQUE INDEX IF NOT EXISTS ux_training_set_client_id ON training_set(client_id) WHERE client_id IS NOT NULL -> [SQLITE_ERROR] SQL error or missing database (no such column: client_id)
+2026-12-01 19:43:25.543 [INFO] 数据库结构迁移完成：v7 -> v12：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v8-20261201-194324-759.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v9-20261201-194324-934.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v10-20261201-194325-170.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v11-20261201-194325-256.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v12-20261201-194325-449.db）
+2026-12-01 19:43:25.545 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\fitness_analyzer.db
+2026-12-01 19:43:25.649 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v10-20261201-194325-572.db）
+2026-12-01 19:43:25.725 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v11-20261201-194325-651.db）
+2026-12-01 19:43:25.798 [INFO] 数据库迁移完成：v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v12-20261201-194325-727.db）
+2026-12-01 19:43:25.799 [WARN] 创建索引失败（历史数据可能重复）：CREATE UNIQUE INDEX IF NOT EXISTS ux_training_session_client_id ON training_session(client_id) WHERE client_id IS NOT NULL -> [SQLITE_ERROR] SQL error or missing database (no such column: client_id)
+2026-12-01 19:43:25.800 [WARN] 创建索引失败（历史数据可能重复）：CREATE UNIQUE INDEX IF NOT EXISTS ux_training_set_client_id ON training_set(client_id) WHERE client_id IS NOT NULL -> [SQLITE_ERROR] SQL error or missing database (no such column: client_id)
+2026-12-01 19:43:25.812 [INFO] 数据库结构迁移完成：v9 -> v12：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v10-20261201-194325-572.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v11-20261201-194325-651.db），v12 v12-sync-receipt（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\backup\migrations\pre-v12-20261201-194325-727.db）
+2026-12-01 19:43:25.813 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit510567563077619079\data\fitness_analyzer.db
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.651 s -- in storage.PhotoMigrationV10Test
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ FitnessAnalyzer ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check) @ FitnessAnalyzer ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.739 s
+[INFO] Finished at: 2026-12-01T19:43:25+08:00
+[INFO] ------------------------------------------------------------------------

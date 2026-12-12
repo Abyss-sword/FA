@@ -1,0 +1,198 @@
+{
+  "task": "3.4-C 生产环境预演（隔离、无 Docker 的等价运行）",
+  "baseline": "17cedf7425af9ec8c26b718e886bc1f4df6353eb",
+  "generatedAt": "2026-12-06T04:48:39.799Z",
+  "hostLimitations": [
+    "no docker/podman/nerdctl",
+    "no WSL distribution",
+    "no nginx",
+    "no gpg"
+  ],
+  "tables": {
+    "configValidated": [
+      {
+        "id": "CFG-1",
+        "claim": "render-config.mjs 使用测试域名+专用测试 SMTP 主机名生成 realm.json 与 compose.env",
+        "status": "PASS",
+        "command": "SITE_HOST=site.qual-test.example AUTH_HOST=auth.qual-test.example API_HOST=api.qual-test.example FA_SMTP_HOST=smtp.qual-test.example node deploy/production/render-config.mjs",
+        "evidence": [
+          "01-config/render-config.log",
+          "01-config/realm.json.redacted",
+          "01-config/compose.env.redacted",
+          "01-config/artifacts-sha256.txt"
+        ]
+      },
+      {
+        "id": "CFG-2",
+        "claim": "生产配置测试 2/2 通过（realm 无密码授权/隐式流/HTTP 重定向，compose 限流/verify-full/备份）",
+        "status": "PASS",
+        "command": "node deploy/production/test/config.test.mjs",
+        "evidence": [
+          "01-config/config-test.log"
+        ]
+      },
+      {
+        "id": "CFG-3",
+        "claim": "nginx.conf.template 静态渲染 + 19 项指令断言通过，明确未运行 nginx、未承接流量",
+        "status": "PASS",
+        "command": "node .runtime-tmp/qual-3.4/prod/scripts/validate-nginx.mjs <repo> .runtime-tmp/qual-3.4/prod/generated",
+        "evidence": [
+          "01-config/nginx-summary.txt",
+          "01-config/nginx-validation.json",
+          "01-config/nginx.conf.rendered"
+        ]
+      },
+      {
+        "id": "CFG-4",
+        "claim": "内部 CA 签发 server/client 证书，SAN 覆盖 localhost/127.0.0.1/测试域名，CA 链与 clientAuth 用途校验通过",
+        "status": "PASS",
+        "command": "openssl verify -CAfile ca.pem <cert>; openssl verify -CAfile ca.pem -purpose sslclient client.crt",
+        "evidence": [
+          "02-certs/certs-verify.txt",
+          "02-certs/certs-x509.txt",
+          "02-certs/keytool-truststore.txt"
+        ]
+      }
+    ],
+    "componentRuntime": [
+      {
+        "id": "RUN-1",
+        "claim": "隔离 PostgreSQL 16.8 在 55433 启动，ssl=on、SCRAM-SHA-256、TLS 强制（明文被 pg_hba 拒绝），keycloak/fitnessanalyzer 两库与最小权限账号按 init-db.sh 语义创建",
+        "status": "PASS",
+        "command": "powershell -File .runtime-tmp/qual-3.4/prod/scripts/setup-postgres.ps1",
+        "evidence": [
+          "03-postgres/postgres-setup.log",
+          "03-postgres/server-settings.txt",
+          "03-postgres/roles-databases.txt",
+          "03-postgres/plaintext-rejection.txt",
+          "03-postgres/pg-hba.conf",
+          "03-postgres/app-tls-connection.txt"
+        ]
+      },
+      {
+        "id": "RUN-2",
+        "claim": "Keycloak 26.8.2 生产模式（start 非 start-dev，HTTPS 8543，独立 PG，导入生成的 realm）运行；discovery 走 https；password grant 对 desktop/web 均为 unauthorized_client；Admin API 显示 sslRequired=all 且所有 client directAccessGrantsEnabled=false",
+        "status": "PASS",
+        "command": "powershell -File .runtime-tmp/qual-3.4/prod/scripts/start-keycloak.ps1",
+        "evidence": [
+          "04-keycloak/keycloak.out.log",
+          "04-keycloak/verification-summary.txt",
+          "04-keycloak/discovery.json",
+          "04-keycloak/password-grant-desktop.json",
+          "04-keycloak/password-grant-web.json",
+          "04-keycloak/admin-realm.redacted.json",
+          "04-keycloak/client-fitnessanalyzer-desktop.redacted.json",
+          "04-keycloak/tls-verify.txt"
+        ]
+      },
+      {
+        "id": "RUN-3",
+        "claim": "Cloud Server prod profile 从隔离副本启动到 9443：HTTPS 生效、DB sslmode=verify-full、Flyway V1-V4 成功、/ready 与 /internal/health 返回 200",
+        "status": "PASS",
+        "command": "powershell -File .runtime-tmp/qual-3.4/prod/scripts/start-cloud.ps1",
+        "evidence": [
+          "05-cloud/cloud-firstboot.out.log",
+          "05-cloud/endpoints-summary.txt",
+          "05-cloud/flyway-firstboot-excerpt.txt",
+          "03-postgres/flyway-history.txt",
+          "05-cloud/tls-verify.txt",
+          "05-cloud/startup-environment.txt"
+        ]
+      },
+      {
+        "id": "RUN-4",
+        "claim": "Cloud prod profile 缺配置即失败：非 verify-full DB URL、HTTP issuer、弱密码分别被 ProductionConfiguration 拒绝",
+        "status": "PASS",
+        "command": "java -jar artifacts/cloud-server.jar (SPRING_PROFILES_ACTIVE=prod, one invalid env at a time)",
+        "evidence": [
+          "05-cloud/cloud-negative-db-url-without-verify-full.out.log",
+          "05-cloud/cloud-negative-http-issuer.out.log",
+          "05-cloud/cloud-negative-weak-secret-guard.out.log"
+        ]
+      },
+      {
+        "id": "RUN-5",
+        "claim": "Website BFF production 模式启动到 9444：/healthz 200、OIDC discovery 走 https 成功、/login 302 到 Keycloak 且 Set-Cookie 带 HttpOnly/Secure/SameSite=Lax、未认证 /api/me 返回 401+loginUrl；prod 配置守卫拒绝 HTTP issuer",
+        "status": "PASS",
+        "command": "powershell -File .runtime-tmp/qual-3.4/prod/scripts/start-bff.ps1",
+        "evidence": [
+          "06-bff/verification-summary.txt",
+          "06-bff/login.headers",
+          "06-bff/healthz.json",
+          "06-bff/api-me-unauth.json",
+          "06-bff/tls-verify.txt",
+          "06-bff/bff-negative-config.log",
+          "06-bff/bff.out.log"
+        ]
+      },
+      {
+        "id": "RUN-6",
+        "claim": "备份加密与恢复演练：两库 pg_dump -Fc + openssl AES-256-CBC + SHA-256 校验；恢复到 fa_restore_* 后表数/行数一致；篡改校验和可被发现",
+        "status": "PASS",
+        "command": "powershell -File .runtime-tmp/qual-3.4/prod/scripts/backup-restore.ps1",
+        "evidence": [
+          "07-backup-restore/restore-comparison.txt",
+          "07-backup-restore/backup-restore.log",
+          "07-backup-restore/fa-fitnessanalyzer-20261206T043513Z.dump.enc",
+          "07-backup-restore/fa-keycloak-20261206T043513Z.dump.enc",
+          "03-postgres/restore-databases.txt",
+          "07-backup-restore/restore-comparison.txt"
+        ]
+      }
+    ],
+    "notVerified": [
+      {
+        "id": "UNV-1",
+        "item": "docker compose 编排（compose.yml 全栈启动/健康检查/网络隔离）",
+        "reason": "本机无 docker/podman/nerdctl，无 WSL 发行版；禁止安装。",
+        "evidence": [
+          "08-limitations/compose-not-run.md",
+          "08-limitations/tools-availability.txt"
+        ]
+      },
+      {
+        "id": "UNV-2",
+        "item": "nginx 反代实际承接流量",
+        "reason": "本机无 nginx；仅静态渲染与指令断言，443/8443 未监听。",
+        "evidence": [
+          "01-config/nginx-summary.txt",
+          "01-config/nginx.conf.rendered",
+          "08-limitations/tools-availability.txt"
+        ]
+      },
+      {
+        "id": "UNV-3",
+        "item": "真实 DNS/公网域名/受信 CA 证书",
+        "reason": "使用 qual-test.example 测试域名与内部 CA，不改 hosts、不开放公网。",
+        "evidence": [
+          "01-config/render-config.log",
+          "02-certs/certs-verify.txt"
+        ]
+      },
+      {
+        "id": "UNV-4",
+        "item": "真实 SMTP 投递（验证邮件/重置密码）",
+        "reason": "仅校验生产 SMTP 主机名黑名单，未连接、未发送邮件。",
+        "evidence": [
+          "04-keycloak/verification-summary.txt"
+        ]
+      },
+      {
+        "id": "UNV-5",
+        "item": "监控告警真实触达 / 证书轮换 / 灾备跨机恢复",
+        "reason": "无外部通知通道与第二台主机，超出本机隔离预演范围。",
+        "evidence": [
+          "08-limitations/compose-not-run.md"
+        ]
+      },
+      {
+        "id": "UNV-6",
+        "item": "完整浏览器 OIDC 登录回调（BFF→Keycloak→Cloud API）",
+        "reason": "回调域名 site.qual-test.example 未做 DNS/hosts 映射，B 组已在 8180/8080 链路做端到端认证验收；本预演只验证生产模式下的启动、TLS、discovery、授权跳转与安全 Cookie。",
+        "evidence": [
+          "06-bff/verification-summary.txt"
+        ]
+      }
+    ]
+  }
+}

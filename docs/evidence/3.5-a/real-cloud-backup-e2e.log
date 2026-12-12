@@ -1,0 +1,138 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.fitnessanalyzer:FitnessAnalyzer >-----------------
+[INFO] Building FitnessAnalyzer 3.5.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ FitnessAnalyzer ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ FitnessAnalyzer ---
+[INFO] Copying 21 resources from src to target\classes
+[INFO] Copying 1 resource from src\resources to target\classes
+[INFO] The encoding used to copy filtered properties files have not been set. This means that the same encoding will be used to copy filtered properties files as when copying other filtered resources. This might not be what you want! Run your build with --debug to see which files might be affected. Read more at https://maven.apache.org/plugins/maven-resources-plugin/examples/filtering-properties-files.html
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ FitnessAnalyzer ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ FitnessAnalyzer ---
+[INFO] skip non existing resourceDirectory D:\Programs\FitnessAnalyzer\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ FitnessAnalyzer ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 312 source files with javac [debug target 22] to target\test-classes
+[INFO] /D:/Programs/FitnessAnalyzer/test/api/ApiWorkspaceServerTest.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /D:/Programs/FitnessAnalyzer/test/api/ApiWorkspaceServerTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ FitnessAnalyzer ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running e2e.RealCloudBackupE2ETest
+����Ŀ¼: D:\Programs\FitnessAnalyzer\target\junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be
+mvn.cmd : 2026-12-07 07:44:23.293 [INFO] ���ݿ���߽ṹ�Ѵ�����v7��v8+ ���� MigrationRunner��
+At D:\Programs\FitnessAnalyzer\scripts\e2e\Run-Backup-E2E.ps1:37 char:11
++ $output = & mvn.cmd -B -s 'D:\Java\_m2settings.xml' '-Djacoco.skip=tr ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-07 07:4...grationRunner��:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-07 07:44:23.427 [INFO] ���ݿ�Ǩ����ɣ�v8 v8-domain��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit7842605288951
+507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v8-20261207-074423-328.db�
+�
+2026-12-07 07:44:24.176 [INFO] ���ݿ�Ǩ����ɣ�v9 v9-exercise��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit78426052889
+51507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v9-20261207-074423-430.d
+b��
+2026-12-07 07:44:24.300 [INFO] ���ݿ�Ǩ����ɣ�v10 v10-progress-photo��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit784
+2605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v10-20261207-074
+424-180.db��
+2026-12-07 07:44:24.416 [INFO] ���ݿ�Ǩ����ɣ�v11 v11-agent-memory��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit78426
+05288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v11-20261207-07442
+4-305.db��
+2026-12-07 07:44:24.552 [INFO] ���ݿ�Ǩ����ɣ�v12 v12-sync-receipt��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit78426
+05288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v12-20261207-07442
+4-423.db��
+2026-12-07 07:44:24.656 [INFO] ���ݿ�Ǩ����ɣ�v13 v13-adaptive-loop-and-record-uuid��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\
+target\junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v
+13-20261207-074424-556.db��
+2026-12-07 07:44:24.771 [INFO] ���ݿ�Ǩ����ɣ�v14 v14-dataset-rehydrate��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit
+7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v14-20261207-
+074424-660.db��
+2026-12-07 07:44:24.957 [INFO] ���ݿ�Ǩ����ɣ�v15 v15-adaptive-hardening��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\juni
+t7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v15-20261207
+-074424-775.db��
+2026-12-07 07:44:25.092 [INFO] ���ݿ�Ǩ����ɣ�v16 v16-adaptive-outcome-scope��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\
+junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v16-2026
+1207-074424-961.db��
+2026-12-07 07:44:25.200 [INFO] ���ݿ�Ǩ����ɣ�v17 v17-outcome-intervention-split��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\tar
+get\junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v17-
+20261207-074425-095.db��
+2026-12-07 07:44:25.337 [INFO] ���ݿ�Ǩ����ɣ�v18 v18-outcome-execution-times��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target
+\junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v18-202
+61207-074425-203.db��
+2026-12-07 07:44:25.465 [INFO] ���ݿ�Ǩ����ɣ�v19 v19-stable-execution-link��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\j
+unit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v19-20261
+207-074425-339.db��
+2026-12-07 07:44:25.596 [INFO] ���ݿ�Ǩ����ɣ�v20 v20-workout-source-date��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\jun
+it7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v20-2026120
+7-074425-471.db��
+2026-12-07 07:44:25.636 [INFO] ���ݿ�ṹǨ����ɣ�v7 -> v20��v8 v8-domain��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit7
+842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v8-20261207-07
+4423-328.db����v9 v9-exercise��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit7842605288951507640\client-a\workspaces
+\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v9-20261207-074423-430.db����v10 v10-progress-photo�
+�Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b36
+1-b9fd5947f8be\backup\migrations\pre-v10-20261207-074424-180.db����v11 v11-agent-memory��Ǩ��ǰ���ݣ�D:\Programs\FitnessAn
+alyzer\target\junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migration
+s\pre-v11-20261207-074424-305.db����v12 v12-sync-receipt��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit784260528895
+1507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v12-20261207-074424-423.d
+b����v13 v13-adaptive-loop-and-record-uuid��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit7842605288951507640\client
+-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v13-20261207-074424-556.db����v14 v14-d
+ataset-rehydrate��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49
+662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v14-20261207-074424-660.db����v15 v15-adaptive-hardening��Ǩ��ǰ���
+ݣ�D:\Programs\FitnessAnalyzer\target\junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd59
+47f8be\backup\migrations\pre-v15-20261207-074424-775.db����v16 v16-adaptive-outcome-scope��Ǩ��ǰ���ݣ�D:\Programs\Fitness
+Analyzer\target\junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrati
+ons\pre-v16-20261207-074424-961.db����v17 v17-outcome-intervention-split��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\j
+unit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v17-20261
+207-074425-095.db����v18 v18-outcome-execution-times��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit7842605288951507
+640\client-a\workspaces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v18-20261207-074425-203.db���
+�v19 v19-stable-execution-link��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit7842605288951507640\client-a\workspace
+s\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\backup\migrations\pre-v19-20261207-074425-339.db����v20 v20-workout-sourc
+e-date��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\target\junit7842605288951507640\client-a\workspaces\ws-e2e-ffb49662-00ab-4
+f5e-b361-b9fd5947f8be\backup\migrations\pre-v20-20261207-074425-471.db��
+2026-12-07 07:44:25.638 [INFO] ���ݿ��ʼ����ɣ�D:\Programs\FitnessAnalyzer\target\junit7842605288951507640\client-a\worksp
+aces\ws-e2e-ffb49662-00ab-4f5e-b361-b9fd5947f8be\fitness_analyzer.db
+[E2E] workspace registered: ab6e4da1-dece-4b14-9fb4-2ff28c332461
+[E2E] device A registered: 6997067d-f634-41d8-8c34-30c0784129e0
+[E2E] recovery credential initialized: keyVersion=1
+[E2E] backup committed: 5764bbc7-773c-4a95-b778-0a938eb322ba containerBytes=626900 chunks=1
+[E2E] idempotency and manifest validation verified
+[E2E] client B rejected wrong recovery credential
+[E2E] client B restored to new workspace ws-bd4e9058-169e-401e-8020-4033edfaf64d
+[E2E] cross-account access denied: FORBIDDEN
+[E2E] revoked device denied: FORBIDDEN
+[E2E] workspace unbind linked cloud backup deletion
+[E2E] evidence: D:\Programs\FitnessAnalyzer\target\e2e-3.5a\evidence-1796600722423.log
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 59.87 s -- in e2e.RealCloudBackupE2ETest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ FitnessAnalyzer ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check) @ FitnessAnalyzer ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:13 min
+[INFO] Finished at: 2026-12-07T07:45:23+08:00
+[INFO] ------------------------------------------------------------------------
+--- started=2026-12-07 07:44:07 +08:00 finished=2026-12-07 07:45:23 +08:00 exit=0 ---

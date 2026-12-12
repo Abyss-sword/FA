@@ -1,0 +1,19 @@
+spring:
+  config:
+    import: "configtree:/run/secrets/"
+  datasource:
+    url: ${FA_CLOUD_DB_URL}
+    username: ${FA_CLOUD_DB_USER}
+    password: ${FA_CLOUD_DB_PASSWORD}
+server:
+  address: 0.0.0.0
+  ssl:
+    enabled: true
+    certificate: ${FA_TLS_CERT}
+    certificate-private-key: ${FA_TLS_KEY}
+fa:
+  cloud:
+    issuer-uri: ${FA_OIDC_ISSUER_URI}
+  keycloak-admin:
+    base-url: ${FA_DEVICE_ADMIN_BASE_URL}
+    client-secret: ${FA_DEVICE_ADMIN_CLIENT_SECRET}

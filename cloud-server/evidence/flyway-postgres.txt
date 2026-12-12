@@ -1,0 +1,31 @@
+﻿=== Flyway V1 on real PostgreSQL 16.8 (temporary local cluster, port 55433) ===
+time=2026-12-05T15:47:50+08:00
+command: java -jar cloud-server/target/fitnessanalyzer-cloud-server.jar (FA_CLOUD_DB_URL=jdbc:postgresql://127.0.0.1:55433/postgres)
+
+--- migration log ---
+2026-12-05T15:47:50.450+08:00 INFO  [main] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://127.0.0.1:55433/postgres (PostgreSQL 16.8)
+2026-12-05T15:47:50.526+08:00 INFO  [main] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-05T15:47:50.562+08:00 INFO  [main] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-05T15:47:50.694+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+2026-12-05T15:47:50.909+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.187s)
+
+--- schema verification (JDBC) ---
+== public tables ==
+fa_account
+fa_audit_event
+fa_device
+fa_entitlement
+fa_identity_link
+fa_workspace
+fa_workspace_membership
+flyway_schema_history
+== flyway history ==
+rank=1 version=1 desc=init success=true
+== row counts ==
+fa_account=0
+fa_identity_link=0
+fa_workspace=0
+fa_workspace_membership=0
+fa_device=0
+fa_entitlement=0
+fa_audit_event=0

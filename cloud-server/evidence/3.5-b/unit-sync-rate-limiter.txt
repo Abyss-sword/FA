@@ -1,0 +1,12 @@
+# 3.5-B Lite 服务端 · 非 DB 单测（SyncRateLimiterTest）
+# 命令: $env:JAVA_HOME='D:\Java\jdk-22'; mvn -B -s D:\Java\_m2settings.xml test -Dtest=SyncRateLimiterTest -DfailIfNoTests=false
+# 工作目录: cloud-server（分支 feat/b-sync-server）
+# 执行时间: 2026-12-07 08:58 +08:00
+
+[INFO] Building FitnessAnalyzer Cloud Server 0.1.0
+[INFO] Running com.fitnessanalyzer.cloud.sync.SyncRateLimiterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.150 s -- in com.fitnessanalyzer.cloud.sync.SyncRateLimiterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  4.179 s
+[INFO] Finished at: 2026-12-07T08:58:08+08:00

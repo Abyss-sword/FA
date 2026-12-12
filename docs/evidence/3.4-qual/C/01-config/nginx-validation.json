@@ -1,0 +1,110 @@
+{
+  "tool": "validate-nginx.mjs (static assertions; nginx binary absent, no traffic served)",
+  "template": "deploy/production/nginx.conf.template",
+  "rendered": "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\qual-3.4\\prod\\generated\\nginx.conf",
+  "hosts": {
+    "SITE_HOST": "site.qual-test.example",
+    "AUTH_HOST": "auth.qual-test.example",
+    "API_HOST": "api.qual-test.example"
+  },
+  "checks": [
+    {
+      "name": "no unresolved template placeholders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "three production hostnames present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "default TLS vhost returns 444",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "TLS protocols 1.2 + 1.3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "HSTS enabled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "proxy verifies upstream TLS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rate limiting returns 429",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "connection limiting enabled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body size 64k",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "admin/management/metrics/internal blocked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "access log omits query strings",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auth realm routes to keycloak",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "API routes to cloud",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "account deletion routes to cloud",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "website routes to BFF",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forwarded proto forced https",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "client-supplied Forwarded stripped",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "braces balanced",
+      "pass": true,
+      "detail": "open=8 close=8"
+    },
+    {
+      "name": "every server block has listen 443 ssl",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "verdict": "PASS"
+}

@@ -1,0 +1,15 @@
+HTTP/1.1 302 Found
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+X-Request-Id: 439fdb1a-a791-42ca-a064-33ec2feb5c49
+Set-Cookie: fa_web_oauth=ckOvp1lFFLtPZjSrM0XMVEm0vjfBdlSqgh9oikUvgBA; Max-Age=600; Path=/; HttpOnly; Secure; SameSite=Lax
+Location: https://localhost:8543/realms/fitnessanalyzer/protocol/openid-connect/auth?client_id=fitnessanalyzer-web&redirect_uri=https%3A%2F%2Fsite.qual-test.example%2Fauth%2Fcallback&response_type=code&scope=openid+profile+email&state=ckOvp1lFFLtPZjSrM0XMVEm0vjfBdlSqgh9oikUvgBA&nonce=j_poeT6LSRSJOU0IeYTn3PFKJockROA3pxUrO_cWYC4&code_challenge=zq1xOkND99vya70aLxZ2qJ1rRAujdFIRGSOoBwj-Ozw&code_challenge_method=S256
+Cache-Control: no-store
+Date: Sun, 06 Dec 2026 04:45:59 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 0
+

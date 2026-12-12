@@ -1,0 +1,1 @@
+[website-bff] local HTTP mode: session cookie is HttpOnly + SameSite=Lax but not Secure; set FA_WEB_COOKIE_SECURE=1 behind HTTPS

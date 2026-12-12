@@ -1,0 +1,12 @@
+public.fa_account|0
+public.fa_account_operation|0
+public.fa_account_session_epoch|0
+public.fa_audit_event|0
+public.fa_device|0
+public.fa_device_session|0
+public.fa_entitlement|0
+public.fa_identity_link|0
+public.fa_idp_session_guard|0
+public.fa_workspace|0
+public.fa_workspace_membership|0
+public.flyway_schema_history|4

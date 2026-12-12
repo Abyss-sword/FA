@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "kind": "installed-rc2-interactive-ui",
+  "timestamp": "2026-12-06T16:01:36+08:00",
+  "method": "Current-user silent MSI install of the real RC2 package; installed exe launched with an isolated FITNESSANALYZER_DATA_DIR; UI driven with UI Automation; uninstalled afterwards.",
+  "msi": {
+    "path": "dist/release-3.4-rc2/FitnessAnalyzer-3.4.2-rc2-user.msi",
+    "sha256": "ce5338856500fff23f8bc682f611e7a2a5f4439acad1c545feec84db5aa85729",
+    "exitCode": 0,
+    "installedExe": "C:/Users/shenm/AppData/Local/FitnessAnalyzer/FitnessAnalyzer.exe",
+    "exeVersion": "3.4.2"
+  },
+  "firstRun": {
+    "dialogTitle": "FitnessAnalyzer",
+    "action": "直接开始使用",
+    "windowsAfter": [
+      "欢迎使用 FitnessAnalyzer",
+      "Fitness Analyzer 健身训练分析系统"
+    ],
+    "mainWindow": "Fitness Analyzer 健身训练分析系统",
+    "mainRect": "1303x884",
+    "screenshot": "docs/evidence/3.4-qual/D4/interactive/installed-rc2-main-20261206-160136.png",
+    "screenshotSha256": "c809978b39e97d84ae8c8851d7e410b2715f98d75c22c61215b01e11195c3b75"
+  },
+  "trainingEntry": {
+    "clicked": "记录训练",
+    "dialogTitle": "添加训练记录",
+    "fields": [
+      "训练标题",
+      "训练日期=2026-12-06",
+      "训练动作列表",
+      "添加动作",
+      "确定",
+      "取消"
+    ],
+    "screenshot": "docs/evidence/3.4-qual/D4/interactive/installed-rc2-add-training-dialog.png",
+    "screenshotSha256": "001c74642391e07ba09ded518c3bdc87941de673f1ea079f3f4a91a6b86b99b0",
+    "recordCreated": false,
+    "limitation": "JavaFX dialog accessibility tree FindAll timed out (COMException 0x80131505); record creation was not automated. Training/report data paths remain covered by the 1201-test suite and workspace fixtures."
+  },
+  "data": {
+    "dir": ".runtime-tmp/qual-3.4/D4-interactive-20261206-160136/data",
+    "identityDb": true,
+    "workspaceDb": "workspaces/ws-94784d53-d71f-42e3-996f-53dda4d8965a/fitness_analyzer.db",
+    "workspaceDbBytes": 3174400
+  },
+  "uninstall": {
+    "exitCode": 0,
+    "installDirRemoved": true,
+    "hkcuProductEntries": 0,
+    "dataDirRetained": true
+  },
+  "realAppDataUntouched": {
+    "path": "%APPDATA%/FitnessAnalyzer",
+    "newestFileTimestamp": "2026-12-05T13:00:10",
+    "note": "All files pre-date this session; the app used the isolated data dir."
+  },
+  "pass": true
+}

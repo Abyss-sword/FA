@@ -1,0 +1,1 @@
+{"status":"UP","service":"website-bff","version":"0.1.0-local","configured":true,"oidc":{"issuer":"https://localhost:8543/realms/fitnessanalyzer","discovered":true},"cloud":{"base":"https://localhost:9443"},"sessionStore":"memory","sessionCount":0,"uptimeSeconds":853}

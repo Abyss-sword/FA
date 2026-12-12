@@ -1,0 +1,9 @@
+# command: D:/Java/jdk-22/bin/keytool.exe -list -keystore D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\secrets\internal-truststore.p12 -storetype PKCS12 -storepass changeit
+# exit: 0
+��Կ������: PKCS12
+��Կ���ṩ��: SUN
+
+������Կ����� 1 ����Ŀ
+
+fa-qual-ca, 2026��12��6��, trustedCertEntry, 
+֤��ָ�� (SHA-256): 4C:CD:D2:17:32:16:17:DC:9B:3D:CF:96:FB:E5:B9:14:F9:1A:7B:22:A3:7B:C0:8B:DA:EB:88:F7:DA:E5:CE:15

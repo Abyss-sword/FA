@@ -1,0 +1,24 @@
+{
+  "kind": "rc4-install-smoke",
+  "msi": "dist/release-3.3-rc4/FitnessAnalyzer-3.3.0-rc4-user.msi",
+  "msiBytes": 84414464,
+  "msiSha256": "9735C734C32A915D43B29097169BEE65FF535CC41CB6BE65A6C9D4C778583D83",
+  "installPath": "C:/Users/shenm/AppData/Local/FitnessAnalyzer",
+  "installExit": 0,
+  "installedRuntimeJava": true,
+  "smokeCreateExit": 0,
+  "smokeVerifyExit": 0,
+  "smokeCreate": "RC4_SMOKE create OK plan=RC4 Smoke Plan reportBytes=5157",
+  "smokeVerify": "RC4_SMOKE verify OK schema=19 reportBytes=5157",
+  "guiStarted": true,
+  "windowTitle": "欢迎使用 FitnessAnalyzer",
+  "isolatedDatabase": true,
+  "isolatedSqliteTemp": true,
+  "uninstallExit": 0,
+  "installDirRemoved": true,
+  "portable": {
+    "sha256": "5C86C6DCECECA6A4A294EDA1D3DA70C34976683168B02E79F60B3547FE8CF0AA",
+    "smokeCreateExit": 0,
+    "smokeVerifyExit": 0
+  }
+}

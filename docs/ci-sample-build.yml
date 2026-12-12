@@ -1,0 +1,37 @@
+# 示例 CI 配置（当前未启用）
+#
+# 本仓库按约定只在本地提交，没有 remote，也不会 push（见 AGENT.md §11），
+# 因此 .github/workflows 下的流水线永远不会触发。
+# 这段配置作为参考保留：若将来真的接入远端，把它复制回
+# .github/workflows/build.yml 即可。
+#
+# 注意：测试里的 UI 冒烟在无显示环境会自动跳过；本地验证请用
+#   mvn -B -s D:\Java\_m2settings.xml clean package
+
+name: build
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  build:
+    name: Build & test (JDK 22)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 22
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "22"
+          cache: maven
+
+      - name: Run tests
+        run: mvn -B test
+
+      - name: Build Fat JAR (default profile, no jpackage)
+        run: mvn -B package -DskipTests

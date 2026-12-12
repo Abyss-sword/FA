@@ -1,0 +1,16 @@
+status	lang	theme	size	shot	layout	pixels	cost
+OK	zh	day	1440x900	adaptive	two	OK(colors=2776,mean=0.933,sd=0.087)	548ms
+OK	zh	night	1440x900	adaptive	two	OK(colors=2997,mean=0.132,sd=0.090)	237ms
+OK	zh	cool	1440x900	adaptive	two	OK(colors=3187,mean=0.242,sd=0.087)	195ms
+OK	zh	warm	1440x900	adaptive	two	OK(colors=3279,mean=0.211,sd=0.090)	200ms
+OK	en	day	1440x900	adaptive	two	OK(colors=2908,mean=0.929,sd=0.095)	201ms
+OK	en	night	1440x900	adaptive	two	OK(colors=3159,mean=0.135,sd=0.099)	163ms
+OK	en	cool	1440x900	adaptive	two	OK(colors=3366,mean=0.245,sd=0.094)	149ms
+OK	en	warm	1440x900	adaptive	two	OK(colors=3413,mean=0.214,sd=0.098)	148ms
+OK	zh	day	1024x768	adaptive-narrow	single	OK(colors=1873,mean=0.935,sd=0.092)	122ms
+OK	en	night	1024x768	adaptive-narrow	single	OK(colors=2148,mean=0.126,sd=0.099)	95ms
+OK	zh	day	1440x900	decision-selected	two	OK(colors=2438,mean=0.933,sd=0.092)	152ms
+OK	zh	day	1440x900	proposal-compare	two	OK(colors=2632,mean=0.942,sd=0.088)	157ms
+OK	zh	day	1440x900	proposal-status	two	OK(colors=2628,mean=0.942,sd=0.088)	147ms
+OK	zh	day	1440x900	proposal-reversal	two	OK(colors=2726,mean=0.942,sd=0.088)	149ms
+OK	zh	day	1440x900	outcome-evaluation	two	OK(colors=1958,mean=0.944,sd=0.082)	137ms

@@ -1,0 +1,99 @@
+/* 冷色调风格 - 现有设计（蓝紫色调） */
+
+/* 标题栏样式 */
+.title-header {
+    -fx-background-color: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50 0%, #34495e 100%);
+}
+
+/* 底部面板样式 */
+.bottom-panel {
+    -fx-background-color: linear-gradient(to top, #34495e 0%, #2c3e50 100%);
+}
+
+.bottom-toggle-button {
+    -fx-background-color: linear-gradient(to bottom, #34495e 0%, #2c3e50 100%);
+}
+
+.bottom-toggle-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #3d566e 0%, #34495e 100%);
+}
+
+.bottom-toggle-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50 0%, #1a252f 100%);
+}
+
+/* 表格表头样式 */
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50 0%, #34495e 100%);
+}
+
+.dialog-pane .table-view .column-header-background,
+.panel .table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50 0%, #34495e 100%);
+}
+
+/* 标签页选中样式 */
+.tab-pane .tab:selected {
+    -fx-background-color: linear-gradient(to bottom, #667eea, #764ba2);
+}
+
+.tab-pane .tab:selected:hover {
+    -fx-background-color: linear-gradient(to bottom, #5568d3, #6a3d8f);
+}
+
+/* 对话框标题栏 */
+.dialog-pane .header-panel {
+    -fx-background-color: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+}
+
+.alert .header-panel {
+    -fx-background-color: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+}
+
+/* 按钮默认样式 */
+.dialog-pane .button.default {
+    -fx-background-color: linear-gradient(to right, #667eea, #764ba2);
+}
+
+.dialog-pane .button.default:hover {
+    -fx-background-color: linear-gradient(to right, #5568d3, #6a3d8f);
+}
+
+/* 列表选中样式 */
+.list-cell:selected {
+    -fx-background-color: linear-gradient(to right, #667eea, #764ba2);
+}
+
+/* 冷色调：背景与表面色 */
+.root { -fx-background-color: #f4f6fb; }
+.tab-pane .tab-header-background, .tab-pane .tab-header-area { -fx-background-color: #e8edf6; }
+.tab-pane .tab { -fx-background-color: #dbe3f2; }
+.tab-pane .tab .text { -fx-fill: #3b4d63; }
+.tab-pane .tab:selected { -fx-background-color: linear-gradient(to bottom, #667eea, #764ba2); }
+.tab-pane .tab:selected .text { -fx-fill: #ffffff; }
+.tab-content-area { -fx-background-color: #f4f6fb; }
+.table-view { -fx-background-color: #ffffff; }
+.table-view .column-header-background { -fx-background-color: linear-gradient(to bottom, #2c3e50 0%, #34495e 100%); }
+.table-row-cell { -fx-background-color: #ffffff; }
+.table-row-cell:odd { -fx-background-color: #f7f9fc; }
+.table-row-cell:hover { -fx-background-color: #eef3fb; }
+.table-row-cell:selected { -fx-background-color: #dce6f7; -fx-text-background-color: #22303f; }
+
+.tab-pane .tab-content-area {
+    -fx-background-color: #f4f6fb;
+}
+
+/* 冷色调：对话框按钮配色 */
+.dialog-pane .button.default {
+    -fx-background-color: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: transparent;
+}
+.dialog-pane .button.default:hover {
+    -fx-background-color: linear-gradient(to right, #5568d3 0%, #6a3d8f 100%);
+}

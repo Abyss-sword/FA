@@ -1,0 +1,63 @@
+﻿����Ŀ¼: D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\data-workflow
+java.exe : 2026-12-07 10:30:06.077 [INFO] ���ݿ���߽ṹ�Ѵ�����v7��v8+ ���� MigrationRunner��
+At D:\Programs\FitnessAnalyzer\scripts\release\verify-3.5-beta.ps1:98 char:16
++   try { $out = & $java @javaArgs 2>&1 } finally { $ErrorActionPrefere ...
++                ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-07 10:3...grationRunner��:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-07 10:30:06.178 [INFO] ���ݿ�Ǩ����ɣ�v8 v8-domain��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\porta
+ble-3.5-beta\data-workflow\backup\migrations\pre-v8-20261207-103006-098.db��
+2026-12-07 10:30:06.613 [INFO] ���ݿ�Ǩ����ɣ�v9 v9-exercise��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\por
+table-3.5-beta\data-workflow\backup\migrations\pre-v9-20261207-103006-180.db��
+2026-12-07 10:30:06.689 [INFO] ���ݿ�Ǩ����ɣ�v10 v10-progress-photo��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\ve
+rify\portable-3.5-beta\data-workflow\backup\migrations\pre-v10-20261207-103006-616.db��
+2026-12-07 10:30:06.757 [INFO] ���ݿ�Ǩ����ɣ�v11 v11-agent-memory��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\veri
+fy\portable-3.5-beta\data-workflow\backup\migrations\pre-v11-20261207-103006-692.db��
+2026-12-07 10:30:06.841 [INFO] ���ݿ�Ǩ����ɣ�v12 v12-sync-receipt��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\veri
+fy\portable-3.5-beta\data-workflow\backup\migrations\pre-v12-20261207-103006-760.db��
+2026-12-07 10:30:07.071 [INFO] ���ݿ�Ǩ����ɣ�v13 v13-adaptive-loop-and-record-uuid��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\
+.runtime-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v13-20261207-103006-844.db��
+2026-12-07 10:30:07.510 [INFO] ���ݿ�Ǩ����ɣ�v14 v14-dataset-rehydrate��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp
+\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v14-20261207-103007-073.db��
+2026-12-07 10:30:07.823 [INFO] ���ݿ�Ǩ����ɣ�v15 v15-adaptive-hardening��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tm
+p\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v15-20261207-103007-512.db��
+2026-12-07 10:30:08.107 [INFO] ���ݿ�Ǩ����ɣ�v16 v16-adaptive-outcome-scope��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtim
+e-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v16-20261207-103007-825.db��
+2026-12-07 10:30:08.405 [INFO] ���ݿ�Ǩ����ɣ�v17 v17-outcome-intervention-split��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.ru
+ntime-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v17-20261207-103008-109.db��
+2026-12-07 10:30:08.699 [INFO] ���ݿ�Ǩ����ɣ�v18 v18-outcome-execution-times��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runti
+me-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v18-20261207-103008-407.db��
+2026-12-07 10:30:08.938 [INFO] ���ݿ�Ǩ����ɣ�v19 v19-stable-execution-link��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime
+-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v19-20261207-103008-701.db��
+2026-12-07 10:30:09.211 [INFO] ���ݿ�Ǩ����ɣ�v20 v20-workout-source-date��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-t
+mp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v20-20261207-103008-940.db��
+2026-12-07 10:30:09.436 [INFO] ���ݿ�Ǩ����ɣ�v21 v21-sync-conflict��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\ver
+ify\portable-3.5-beta\data-workflow\backup\migrations\pre-v21-20261207-103009-213.db��
+2026-12-07 10:30:09.465 [INFO] ���ݿ�ṹǨ����ɣ�v7 -> v21��v8 v8-domain��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\
+verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v8-20261207-103006-098.db����v9 v9-exercise��Ǩ��ǰ���ݣ�D:\P
+rograms\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v9-20261207-103006-18
+0.db����v10 v10-progress-photo��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\data-workflo
+w\backup\migrations\pre-v10-20261207-103006-616.db����v11 v11-agent-memory��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runti
+me-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v11-20261207-103006-692.db����v12 v12-sync-receipt�
+�Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v12-202
+61207-103006-760.db����v13 v13-adaptive-loop-and-record-uuid��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\
+portable-3.5-beta\data-workflow\backup\migrations\pre-v13-20261207-103006-844.db����v14 v14-dataset-rehydrate��Ǩ��ǰ���ݣ
+�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v14-20261207-103
+007-073.db����v15 v15-adaptive-hardening��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\da
+ta-workflow\backup\migrations\pre-v15-20261207-103007-512.db����v16 v16-adaptive-outcome-scope��Ǩ��ǰ���ݣ�D:\Programs\Fi
+tnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v16-20261207-103007-825.db����v
+17 v17-outcome-intervention-split��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\data-work
+flow\backup\migrations\pre-v17-20261207-103008-109.db����v18 v18-outcome-execution-times��Ǩ��ǰ���ݣ�D:\Programs\FitnessA
+nalyzer\.runtime-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v18-20261207-103008-407.db����v19 v19
+-stable-execution-link��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\data-workflow\backup
+\migrations\pre-v19-20261207-103008-701.db����v20 v20-workout-source-date��Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtim
+e-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v20-20261207-103008-940.db����v21 v21-sync-conflict�
+�Ǩ��ǰ���ݣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\data-workflow\backup\migrations\pre-v21-202
+61207-103009-213.db��
+2026-12-07 10:30:09.466 [INFO] ���ݿ��ʼ����ɣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\data-work
+flow\fitness_analyzer.db
+2026-12-07 10:30:09.507 [INFO] SQLite JDBC �������سɹ�
+2026-12-07 10:30:09.612 [INFO] �ɹ���classpath������Դ�ļ�: messages_zh_CN.properties
+RC4_SMOKE create OK plan=RC4 Smoke Plan reportBytes=5169
+

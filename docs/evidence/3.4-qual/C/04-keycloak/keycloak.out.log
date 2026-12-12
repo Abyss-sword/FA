@@ -1,0 +1,40 @@
+"Appending additional Java properties to JAVA_OPTS"
+2026-12-06 12:43:18,942 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-06 12:43:22,104 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: enabled
+2026-12-06 12:43:24,864 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-06 12:43:24,934 WARNING [io.opentelemetry.usage] (main) OpenTelemetry API usage issue detected. To see more details, enable FINEST logging for io.opentelemetry.usage. Stacktraces are includes to identify the offending call site.
+2026-12-06 12:43:25,129 WARN  [org.keycloak.common.Profile] (executor-thread-1) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-06 12:43:25,414 INFO  [io.quarkus] (main) Keycloak 26.8.2 on JVM (powered by Quarkus 3.40.1.1) started in 9.987s. Listening on: https://127.0.0.1:8543. Management interface listening on https://127.0.0.1:9000.
+2026-12-06 12:43:25,415 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-06 12:43:25,415 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-postgresql, keycloak, micrometer, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-06 12:43:25,761 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (executor-thread-1) Workflow runner task scheduled: next execution at 00:43:25, then every PT12H
+2026-12-06 12:43:26,134 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (db-index-checker) JGroups JDBC_PING discovery enabled.
+2026-12-06 12:43:26,145 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (db-index-checker) JGroups Encryption enabled (mTLS).
+2026-12-06 12:43:26,548 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (db-index-checker) Starting JGroups certificate reload manager
+2026-12-06 12:43:27,352 INFO  [org.infinispan.CONTAINER] (db-index-checker) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-06 12:43:27,532 INFO  [org.infinispan.CLUSTER] (db-index-checker) ISPN000078: Starting JGroups channel `ISPN` with stack `jdbc-ping`
+2026-12-06 12:43:27,533 INFO  [org.jgroups.JChannel] (db-index-checker) local_addr: 00000000-0000-0000-0000-000000000003(v=16.0.15), name: abyssword-56959
+2026-12-06 12:43:27,546 INFO  [org.jgroups.protocols.FD_SOCK2] (db-index-checker) server listening on *:57800
+2026-12-06 12:43:29,587 WARN  [org.jgroups.protocols.pbcast.GMS] (db-index-checker) abyssword-56959(v=16.0.15): JOIN(abyssword-56959(v=16.0.15)) sent to abyssword-37399 timed out (after 2000 ms), on try 1
+2026-12-06 12:43:31,596 WARN  [org.jgroups.protocols.pbcast.GMS] (db-index-checker) abyssword-56959(v=16.0.15): JOIN(abyssword-56959(v=16.0.15)) sent to abyssword-37399 timed out (after 2000 ms), on try 2
+2026-12-06 12:43:33,603 WARN  [org.jgroups.protocols.pbcast.GMS] (db-index-checker) abyssword-56959(v=16.0.15): JOIN(abyssword-56959(v=16.0.15)) sent to abyssword-37399 timed out (after 2000 ms), on try 3
+2026-12-06 12:43:35,621 WARN  [org.jgroups.protocols.pbcast.GMS] (db-index-checker) abyssword-56959(v=16.0.15): JOIN(abyssword-56959(v=16.0.15)) sent to abyssword-37399 timed out (after 2000 ms), on try 4
+2026-12-06 12:43:37,633 WARN  [org.jgroups.protocols.pbcast.GMS] (db-index-checker) abyssword-56959(v=16.0.15): JOIN(abyssword-56959(v=16.0.15)) sent to abyssword-37399 timed out (after 2000 ms), on try 5
+2026-12-06 12:43:39,650 WARN  [org.jgroups.protocols.pbcast.GMS] (db-index-checker) abyssword-56959(v=16.0.15): JOIN(abyssword-56959(v=16.0.15)) sent to abyssword-37399 timed out (after 2000 ms), on try 6
+2026-12-06 12:43:41,676 WARN  [org.jgroups.protocols.pbcast.GMS] (db-index-checker) abyssword-56959(v=16.0.15): JOIN(abyssword-56959(v=16.0.15)) sent to abyssword-37399 timed out (after 2000 ms), on try 7
+2026-12-06 12:43:43,683 WARN  [org.jgroups.protocols.pbcast.GMS] (db-index-checker) abyssword-56959(v=16.0.15): JOIN(abyssword-56959(v=16.0.15)) sent to abyssword-37399 timed out (after 2000 ms), on try 8
+2026-12-06 12:43:45,693 WARN  [org.jgroups.protocols.pbcast.GMS] (db-index-checker) abyssword-56959(v=16.0.15): JOIN(abyssword-56959(v=16.0.15)) sent to abyssword-37399 timed out (after 2000 ms), on try 9
+2026-12-06 12:43:45,693 WARN  [org.jgroups.protocols.pbcast.GMS] (db-index-checker) abyssword-56959(v=16.0.15): too many JOIN attempts (10): becoming singleton
+2026-12-06 12:43:45,805 INFO  [org.infinispan.CLUSTER] (db-index-checker) ISPN000094: Received new cluster view for channel ISPN: [abyssword-56959(v=16.0.15)|0] (1) [abyssword-56959(v=16.0.15)]
+2026-12-06 12:43:45,810 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] () Reloading JGroups Certificate
+2026-12-06 12:43:45,929 INFO  [org.infinispan.CLUSTER] (db-index-checker) ISPN000079: Channel `ISPN` local address is `abyssword-56959`, physical addresses are `[10.194.110.82:7800]`
+2026-12-06 12:43:49,492 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (db-index-checker) Node name: abyssword-56959, Site name: null, Cluster name: ISPN
+2026-12-06 12:43:51,145 INFO  [org.keycloak.exportimport.dir.DirImportProvider] (executor-thread-1) Importing from directory D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\keycloak\dist\bin\..\data\import
+2026-12-06 12:43:52,878 INFO  [org.keycloak.exportimport.singlefile.SingleFileImportProvider] (executor-thread-1) Full importing from file D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\keycloak\dist\bin\..\data\import\realm.json
+2026-12-06 12:43:53,306 INFO  [org.keycloak.exportimport.util.ImportUtils] (executor-thread-1) Realm 'fitnessanalyzer' already exists. Import skipped
+2026-12-06 12:43:53,315 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0030: Full model import requested. Strategy: IGNORE_EXISTING
+2026-12-06 12:43:53,316 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0032: Import finished successfully
+2026-12-06 12:43:53,529 INFO  [org.keycloak.services.resources.KeycloakApplication] (executor-thread-1) Bootstrap completed in 28.399000 seconds
+2026-12-06 12:45:53,650 WARN  [org.keycloak.protocol.oidc.endpoints.TokenEndpoint.full-scope-allowed] (executor-thread-1) Client 'fitnessanalyzer-desktop' in the realm 'fitnessanalyzer' has 'Full scope allowed' switch enabled. This client switch is deprecated and will be removed in the future. Please update your client settings to disable the switch and configure needed roles, which this client application needs, to the client role scope
+2026-12-06 12:45:53,713 WARN  [org.keycloak.events] (executor-thread-1) type="LOGIN_ERROR", realmId="cf67ecdb-4708-4daa-95df-3764b18a102d", realmName="fitnessanalyzer", clientId="fitnessanalyzer-desktop", userId="null", ipAddress="127.0.0.1", error="not_allowed", reason="Client not allowed for direct access grants", auth_method="oauth_credentials", grant_type="password", client_auth_method="client-secret"
+2026-12-06 12:45:54,033 WARN  [org.keycloak.events] (executor-thread-1) type="LOGIN_ERROR", realmId="cf67ecdb-4708-4daa-95df-3764b18a102d", realmName="fitnessanalyzer", clientId="fitnessanalyzer-web", userId="null", ipAddress="127.0.0.1", error="invalid_client_credentials", grant_type="password"

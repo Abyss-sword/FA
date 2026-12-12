@@ -1,0 +1,19 @@
+# command: D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\pgsql-client\pgsql\bin\psql.exe -w -c "SELECT rolname, rolcanlogin, rolsuper, rolcreatedb, rolcreaterole, rolbypassrls FROM pg_roles WHERE rolname IN ('postgres','fitnessanalyzer','keycloak') ORDER BY rolname;" -c "SELECT datname, pg_get_userbyid(datdba) AS owner, datacl FROM pg_database ORDER BY datname;" "host=127.0.0.1 port=55433 dbname=postgres user=postgres connect_timeout=5 sslmode=verify-full sslrootcert=D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/internal-ca.pem"
+# exit: 0
+     rolname     | rolcanlogin | rolsuper | rolcreatedb | rolcreaterole | rolbypassrls 
+-----------------+-------------+----------+-------------+---------------+--------------
+ fitnessanalyzer | t           | f        | f           | f             | f
+ keycloak        | t           | f        | f           | f             | f
+ postgres        | t           | t        | t           | t             | t
+(3 rows)
+
+          datname           |      owner      |                datacl                 
+----------------------------+-----------------+---------------------------------------
+ fa_restore_fitnessanalyzer | postgres        | 
+ fa_restore_keycloak        | postgres        | 
+ fitnessanalyzer            | fitnessanalyzer | {fitnessanalyzer=CTc/fitnessanalyzer}
+ keycloak                   | keycloak        | {keycloak=CTc/keycloak}
+ postgres                   | postgres        | 
+ template0                  | postgres        | {=c/postgres,postgres=CTc/postgres}
+ template1                  | postgres        | {=c/postgres,postgres=CTc/postgres}
+(7 rows)

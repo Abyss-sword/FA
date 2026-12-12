@@ -1,0 +1,85 @@
+﻿=== FitnessAnalyzer cloud-server runtime verification (real Keycloak token + real PostgreSQL) ===
+time=2026-12-05T15:54:42.7639935+08:00
+base=http://127.0.0.1:8081 issuer=http://127.0.0.1:8180/realms/fitnessanalyzer
+
+token A claims: iss=http://127.0.0.1:8180/realms/fitnessanalyzer aud=fitnessanalyzer-cloud-api,account azp=fitnessanalyzer-desktop sub=dc0fd635-b608-4030-b26d-a33a348a8672
+token A length=1513, token B length=1513 (tokens not stored)
+
+[PASS] GET /health (anonymous) -> HTTP 200 (expected 200) requestId=1ff4b648-49e9-4cd0-8e34-24c9354560e1
+       body: {"status":"UP","time":"2026-12-05T07:54:43.719002100Z"}
+
+[PASS] GET /v1/accounts/me (A real token) -> HTTP 200 (expected 200) requestId=5f7812f1-7b47-4970-8416-1b027b7ca8ee
+       body: {"id":"15a67fc1-11d3-41e5-804f-5d77803434ad","email":"fa.test.a@fitnessanalyzer.example","displayName":"Account A (IT)","status":"ACTIVE","locale":null,"timezone":null,"createdAt":"2026-12-05T07:53:52.610675Z","updatedAt":"2026-12-05T07:53:52.836545Z"}
+
+[PASS] GET /v1/accounts/me (B real token, distinct account) -> HTTP 200 (expected 200) requestId=c05447dc-b40d-467b-bc08-3609394e93fc
+       body: {"id":"9b9b3eb8-8c7f-4dde-90b8-e3ed8c3e5789","email":"fa.test.b@fitnessanalyzer.example","displayName":"FA TestB","status":"ACTIVE","locale":null,"timezone":null,"createdAt":"2026-12-05T07:53:52.697386Z","updatedAt":"2026-12-05T07:53:52.697386Z"}
+
+[PASS] GET /v1/accounts/me (no token) -> HTTP 401 (expected 401) requestId=84014723-018d-4f08-bab2-c52684ecc09d
+
+[PASS] PATCH /v1/accounts/me (body injects B accountId/role) -> HTTP 200 (expected 200) requestId=26c31099-5210-415f-b452-07a78a73762f
+       body: {"id":"15a67fc1-11d3-41e5-804f-5d77803434ad","email":"fa.test.a@fitnessanalyzer.example","displayName":"Account A (runtime evidence)","status":"ACTIVE","locale":null,"timezone":null,"createdAt":"2026-12-05T07:53:52.610675Z","updatedAt":"2026-12-05T07:54:44.311999Z"}
+
+[PASS] POST /v1/workspaces (A, body injects B ownerAccountId) -> HTTP 201 (expected 201) requestId=3acf1ec7-1593-48cc-bb84-1bdcdfabcd34
+       body: {"id":"d107f748-c095-4df9-a292-b0379f663ab0","clientWorkspaceId":"evidence-ws-1796457284","displayName":"Evidence Workspace","schemaVersion":1,"state":"ACTIVE","role":"OWNER","createdAt":"2026-12-05T07:54:44.378255Z","updatedAt":"2026-12-05T07:54:44.378255Z"}
+
+[PASS] POST /v1/workspaces repeated by A (idempotent) -> HTTP 200 (expected 200) requestId=8b350aed-3186-4607-a9b3-d8de50277254
+       body: {"id":"d107f748-c095-4df9-a292-b0379f663ab0","clientWorkspaceId":"evidence-ws-1796457284","displayName":"Evidence Workspace","schemaVersion":1,"state":"ACTIVE","role":"OWNER","createdAt":"2026-12-05T07:54:44.378255Z","updatedAt":"2026-12-05T07:54:44.378255Z"}
+
+[PASS] POST /v1/workspaces same clientWorkspaceId by B (conflict) -> HTTP 409 (expected 409) requestId=de93d2bd-fa7c-4cab-9f75-c0c89f70d429,de93d2bd-fa7c-4cab-9f75-c0c89f70d429
+       body: {"code":"workspace_conflict","message":"clientWorkspaceId is already bound to another account","requestId":"de93d2bd-fa7c-4cab-9f75-c0c89f70d429"}
+
+[PASS] GET /v1/workspaces/{id} by A -> HTTP 200 (expected 200) requestId=5de8b69c-ab78-4ac0-9a1f-0ce1d4ced009
+       body: {"id":"d107f748-c095-4df9-a292-b0379f663ab0","clientWorkspaceId":"evidence-ws-1796457284","displayName":"Evidence Workspace","schemaVersion":1,"state":"ACTIVE","role":"OWNER","createdAt":"2026-12-05T07:54:44.378255Z","updatedAt":"2026-12-05T07:54:44.378255Z"}
+
+[PASS] GET /v1/workspaces/{id} by B (non-member) -> HTTP 403 (expected 403) requestId=74d1c650-6428-4b5d-a937-3c1de5965f8d,74d1c650-6428-4b5d-a937-3c1de5965f8d
+       body: {"code":"forbidden","message":"You do not have access to this workspace","requestId":"74d1c650-6428-4b5d-a937-3c1de5965f8d"}
+
+[PASS] POST /v1/workspaces/{id}/devices by A -> HTTP 201 (expected 201) requestId=ed815de7-e56d-493b-874a-ae054437a3be
+       body: {"id":"de390812-56f0-4527-a80d-941da3c191cf","workspaceId":"d107f748-c095-4df9-a292-b0379f663ab0","name":"Evidence Desktop","platform":"WINDOWS","state":"ACTIVE","createdAt":"2026-12-05T07:54:44.508556Z","revokedAt":null}
+
+[PASS] GET /v1/workspaces/{id}/devices by A -> HTTP 200 (expected 200) requestId=cf61ddf0-e1a6-456d-ad2a-a422141fd48d
+       body: [{"id":"de390812-56f0-4527-a80d-941da3c191cf","workspaceId":"d107f748-c095-4df9-a292-b0379f663ab0","name":"Evidence Desktop","platform":"WINDOWS","state":"ACTIVE","createdAt":"2026-12-05T07:54:44.508556Z","revokedAt":null}]
+
+[PASS] GET /v1/workspaces/{id}/devices by B -> HTTP 403 (expected 403) requestId=aec6ae6a-2cba-4dd8-9022-c0392baae034,aec6ae6a-2cba-4dd8-9022-c0392baae034
+       body: {"code":"forbidden","message":"You do not have access to this workspace","requestId":"aec6ae6a-2cba-4dd8-9022-c0392baae034"}
+
+[PASS] POST /v1/workspaces/{id}/devices by B -> HTTP 403 (expected 403) requestId=7cef9358-2e9e-4ba9-94af-6de9e712cc51,7cef9358-2e9e-4ba9-94af-6de9e712cc51
+       body: {"code":"forbidden","message":"You do not have access to this workspace","requestId":"7cef9358-2e9e-4ba9-94af-6de9e712cc51"}
+
+[PASS] DELETE /v1/workspaces/{id}/devices/{deviceId} by A -> HTTP 204 (expected 204) requestId=2dd2fbf7-542c-451d-8d95-5ee4d1da9f57
+
+[PASS] GET devices after revoke by A -> HTTP 200 (expected 200) requestId=365d9fb8-ba0d-4935-a705-c1f40d298b5c
+       body: [{"id":"de390812-56f0-4527-a80d-941da3c191cf","workspaceId":"d107f748-c095-4df9-a292-b0379f663ab0","name":"Evidence Desktop","platform":"WINDOWS","state":"REVOKED","createdAt":"2026-12-05T07:54:44.508556Z","revokedAt":"2026-12-05T07:54:44.612926Z"}]
+
+[PASS] GET /v1/workspaces/{id}/entitlements by A -> HTTP 200 (expected 200) requestId=61df7b29-f9eb-4a6c-aeab-1b9650585994
+       body: [{"id":"92053599-e63f-458e-a8e6-1399c310a587","feature":"local_core","status":"ACTIVE","source":"LOCAL_DEFAULT","updatedAt":"2026-12-05T07:54:44.378255Z"},{"id":"de89118f-9629-44bd-a9a7-4b61862f4230","feature":"local_agent","status":"ACTIVE","source":"LOCAL_DEFAULT","updatedAt":"2026-12-05T07:54:44.378255Z"},{"id":"e781049d-6415-46c4-a44c-d5cb881036fb","feature":"cloud_sync","status":"NOT_CONNECTED","source":"LOCAL_DEFAULT","updatedAt":"2026-12-05T07:54:44.378255Z"},{"id":"98a5eba7-d952-46dc-9834-09cce49895eb","feature":"cloud_backup","status":"NOT_CONNECTED","source":"LOCAL_DEFAULT","updatedAt":"2026-12-05T07:54:44.378255Z"}]
+
+       entitlement statuses: local_core=ACTIVE local_agent=ACTIVE cloud_sync=NOT_CONNECTED cloud_backup=NOT_CONNECTED
+
+[PASS] GET /v1/workspaces/{id}/entitlements by B -> HTTP 403 (expected 403) requestId=b07ad6fd-18a6-431e-965d-66ff927851e3,b07ad6fd-18a6-431e-965d-66ff927851e3
+       body: {"code":"forbidden","message":"You do not have access to this workspace","requestId":"b07ad6fd-18a6-431e-965d-66ff927851e3"}
+
+[PASS] GET /v1/accounts/me/audit?limit=50 by A -> HTTP 200 (expected 200) requestId=aa8770f6-58d6-44b6-84f1-2cd268b092db
+       body: {"items":[{"id":"05fb3162-c367-4907-a674-b4680e0f1f60","action":"device.revoke","resourceType":"device","resourceId":"de390812-56f0-4527-a80d-941da3c191cf","workspaceId":"d107f748-c095-4df9-a292-b0379f663ab0","outcome":"SUCCESS","requestId":"2dd2fbf7-542c-451d-8d95-5ee4d1da9f57","detail":{"state":"REVOKED","previousState":"ACTIVE"},"createdAt":"2026-12-05T07:54:44.612926Z"},{"id":"05cb0ce0-71d1-42a5-b112-9bf75ec09679","action":"device.register","resourceType":"device","resourceId":"de390812-56f0-4527-a80d-941da3c191cf","workspaceId":"d107f748-c095-4df9-a292-b0379f663ab0","outcome":"SUCCESS","requestId":"ed815de7-e56d-493b-874a-ae054437a3be","detail":{"name":"Evidence Desktop","platform":"WINDOWS"},"createdAt":"2026-12-05T07:54:44.508556Z"},{"id":"331130b5-86c6-4a36-819f-a07baaf2453f","action":"workspace.register","resourceType":"workspace","resourceId":"d107f748-c095-4df9-a292-b0379f663a
+
+[PASS] GET /v1/accounts/me/audit?limit=50 by B -> HTTP 200 (expected 200) requestId=dbc81706-e3ed-40e7-a428-ec97c61fbe92
+       body: {"items":[{"id":"9d05b848-defb-49d9-86d8-7cbafc3b572b","action":"workspace.access","resourceType":"workspace","resourceId":"d107f748-c095-4df9-a292-b0379f663ab0","workspaceId":"d107f748-c095-4df9-a292-b0379f663ab0","outcome":"DENIED","requestId":"b07ad6fd-18a6-431e-965d-66ff927851e3","detail":{"reason":"not_a_member"},"createdAt":"2026-12-05T07:54:44.708007Z"},{"id":"d563e4f7-fc43-4185-adf7-e07a3f409ac9","action":"workspace.access","resourceType":"workspace","resourceId":"d107f748-c095-4df9-a292-b0379f663ab0","workspaceId":"d107f748-c095-4df9-a292-b0379f663ab0","outcome":"DENIED","requestId":"7cef9358-2e9e-4ba9-94af-6de9e712cc51","detail":{"reason":"not_a_member"},"createdAt":"2026-12-05T07:54:44.596526Z"},{"id":"206d8d0d-5cf1-4a05-a67a-0da19a51410b","action":"workspace.access","resourceType":"workspace","resourceId":"d107f748-c095-4df9-a292-b0379f663ab0","workspaceId":"d107f748-c095-4df
+
+       A audit items=14 B audit items=12
+
+[PASS] DELETE /v1/workspaces/{id}/binding by A -> HTTP 204 (expected 204) requestId=be00046f-268c-45f4-b4dd-77762ac1f2ee
+
+[PASS] GET /v1/workspaces/{id} after unbind by A -> HTTP 404 (expected 404) requestId=5d39b958-b990-4254-9c6c-bcae2818fa26,5d39b958-b990-4254-9c6c-bcae2818fa26
+       body: {"code":"not_found","message":"Workspace not found","requestId":"5d39b958-b990-4254-9c6c-bcae2818fa26"}
+
+[PASS] GET devices after unbind by A -> HTTP 404 (expected 404) requestId=fd2c3ec6-ee3c-4a08-ac8d-cc4d6aebc355,fd2c3ec6-ee3c-4a08-ac8d-cc4d6aebc355
+       body: {"code":"not_found","message":"Workspace not found","requestId":"fd2c3ec6-ee3c-4a08-ac8d-cc4d6aebc355"}
+
+[PASS] POST /v1/workspaces same clientWorkspaceId by A (rebind) -> HTTP 200 (expected 200) requestId=09c05c06-84ba-4dc0-8f09-73600b0074a9
+       body: {"id":"d107f748-c095-4df9-a292-b0379f663ab0","clientWorkspaceId":"evidence-ws-1796457284","displayName":"Evidence Workspace","schemaVersion":1,"state":"ACTIVE","role":"OWNER","createdAt":"2026-12-05T07:54:44.378255Z","updatedAt":"2026-12-05T07:54:44.840238Z"}
+
+[PASS] GET /v1/workspaces/{id} after rebind by A -> HTTP 200 (expected 200) requestId=b804f8fb-7620-4398-be94-4a6ecbc5f4a4
+       body: {"id":"d107f748-c095-4df9-a292-b0379f663ab0","clientWorkspaceId":"evidence-ws-1796457284","displayName":"Evidence Workspace","schemaVersion":1,"state":"ACTIVE","role":"OWNER","createdAt":"2026-12-05T07:54:44.378255Z","updatedAt":"2026-12-05T07:54:44.840238Z"}
+
+
+RESULT: PASS (all runtime checks passed)

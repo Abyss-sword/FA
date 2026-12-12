@@ -1,0 +1,9 @@
+[verify] temporary user: FA_RC1_124929
+[verify] worker profile: C:\Users\FA_RC1_124929
+[verify] installing from MSI (3.4.1) as temp user
+[verify] SkipUi: creating isolated data marker and snapshot without launching the app
+[verify] installing to MSI (3.4.2, upgrade) as temp user
+[verify] data snapshot after upgrade, before to-version launch
+[verify] uninstalling to-version as temp user
+REPORT=D:\Programs\FitnessAnalyzer\.runtime-tmp\rc1\accept-20261206-124928\acceptance-report.json
+PASS=True

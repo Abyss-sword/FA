@@ -1,0 +1,10 @@
+# command: D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\pgsql-client\pgsql\bin\psql.exe -w -c "SELECT a.datname, a.usename, a.application_name, s.ssl, coalesce(s.version,'') AS tls_version FROM pg_stat_activity a JOIN pg_stat_ssl s USING (pid) WHERE a.datname IS NOT NULL ORDER BY a.datname, a.pid;" "host=127.0.0.1 port=55433 dbname=postgres user=postgres connect_timeout=5 sslmode=verify-full sslrootcert=D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/internal-ca.pem"
+# exit: 0
+     datname     |     usename     |    application_name    | ssl | tls_version 
+-----------------+-----------------+------------------------+-----+-------------
+ fitnessanalyzer | fitnessanalyzer | PostgreSQL JDBC Driver | t   | TLSv1.3
+ fitnessanalyzer | fitnessanalyzer | PostgreSQL JDBC Driver | t   | TLSv1.3
+ keycloak        | keycloak        | PostgreSQL JDBC Driver | t   | TLSv1.3
+ keycloak        | keycloak        | PostgreSQL JDBC Driver | t   | TLSv1.3
+ postgres        | postgres        | psql                   | t   | TLSv1.3
+(5 rows)

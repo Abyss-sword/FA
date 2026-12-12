@@ -1,0 +1,47 @@
+# 3.5-B Lite 鏈嶅姟绔?路 cloud-server 鍏ㄩ噺鍥炲綊锛堟湭璁剧疆 FA_CLOUD_IT锛孠eycloak 闆嗘垚鎸夐棬绂佽烦杩囷級
+# 鍛戒护: mvn -B -s D:\Java\_m2settings.xml test
+# 宸ヤ綔鐩綍: cloud-server锛堝垎鏀?feat/b-sync-server锛?
+# 鎵ц鏃堕棿: 2026-12-07 08:57 +08:00
+# 璇存槑: 12 涓?skipped 鍏ㄩ儴鏄棦鏈?FA_CLOUD_IT=1 鎵嶈繍琛岀殑 Keycloak 闆嗘垚娴嬭瘯锛汼ync 鐨?DB 娴嬭瘯鎸夋暟鎹簱鍙敤鎬ц繍琛屻€?
+
+[INFO] Building FitnessAnalyzer Cloud Server 0.1.0
+[INFO] Running com.fitnessanalyzer.cloud.backup.BackupManifestValidatorTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.771 s -- in com.fitnessanalyzer.cloud.backup.BackupManifestValidatorTest
+[INFO] Running com.fitnessanalyzer.cloud.backup.BackupObjectStoreTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.398 s -- in com.fitnessanalyzer.cloud.backup.BackupObjectStoreTest
+[INFO] Running com.fitnessanalyzer.cloud.integration.CloudApiIntegrationTest
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 8, Time elapsed: 0.001 s -- in com.fitnessanalyzer.cloud.integration.CloudApiIntegrationTest
+[INFO] Running com.fitnessanalyzer.cloud.integration.CloudBackupApiIntegrationTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.fitnessanalyzer.cloud.integration.CloudBackupApiIntegrationTest
+[INFO] Running com.fitnessanalyzer.cloud.integration.DeviceRevocationOfflineIntegrationTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.fitnessanalyzer.cloud.integration.DeviceRevocationOfflineIntegrationTest
+[INFO] Running com.fitnessanalyzer.cloud.integration.SessionSecurityIntegrationTest
+[WARNING] Tests run: 2, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0 s -- in com.fitnessanalyzer.cloud.integration.SessionSecurityIntegrationTest
+[INFO] Running com.fitnessanalyzer.cloud.integration.SyncApiIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.97 s -- in com.fitnessanalyzer.cloud.integration.SyncApiIntegrationTest
+[INFO] Running com.fitnessanalyzer.cloud.security.JwtValidationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.661 s -- in com.fitnessanalyzer.cloud.security.JwtValidationTest
+[INFO] Running com.fitnessanalyzer.cloud.service.AuditServiceSanitizationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.344 s -- in com.fitnessanalyzer.cloud.service.AuditServiceSanitizationTest
+[INFO] Running com.fitnessanalyzer.cloud.service.BackupFlowDatabaseTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.463 s -- in com.fitnessanalyzer.cloud.service.BackupFlowDatabaseTest
+[INFO] Running com.fitnessanalyzer.cloud.service.DeviceServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.777 s -- in com.fitnessanalyzer.cloud.service.DeviceServiceTest
+[INFO] Running com.fitnessanalyzer.cloud.service.DeviceSessionServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in com.fitnessanalyzer.cloud.service.DeviceSessionServiceTest
+[INFO] Running com.fitnessanalyzer.cloud.service.KeycloakAdminClientTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.770 s -- in com.fitnessanalyzer.cloud.service.KeycloakAdminClientTest
+[INFO] Running com.fitnessanalyzer.cloud.service.SyncFlowDatabaseTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.591 s -- in com.fitnessanalyzer.cloud.service.SyncFlowDatabaseTest
+[INFO] Running com.fitnessanalyzer.cloud.service.WorkspaceAuthorizationTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.202 s -- in com.fitnessanalyzer.cloud.service.WorkspaceAuthorizationTest
+[INFO] Running com.fitnessanalyzer.cloud.sync.SyncRateLimiterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.fitnessanalyzer.cloud.sync.SyncRateLimiterTest
+[INFO] Running com.fitnessanalyzer.cloud.web.BackupControllerSliceTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.350 s -- in com.fitnessanalyzer.cloud.web.BackupControllerSliceTest
+[INFO] Running com.fitnessanalyzer.cloud.web.SecuritySliceTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.172 s -- in com.fitnessanalyzer.cloud.web.SecuritySliceTest
+[WARNING] Tests run: 133, Failures: 0, Errors: 0, Skipped: 12
+[INFO] BUILD SUCCESS
+[INFO] Total time:  35.706 s
+[INFO] Finished at: 2026-12-07T08:57:12+08:00

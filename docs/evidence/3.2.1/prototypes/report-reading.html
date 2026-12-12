@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>FA 3.2.1 · 综合报告</title>
+<link rel="stylesheet" href="proto.css">
+<style>
+  .page { padding: 22px 28px 36px; max-width: 1180px; }
+  .report { max-width: 780px; margin: 0; }
+  .summary { display:flex; gap:10px; margin: 14px 0 6px; flex-wrap:wrap; }
+  .metric { flex:1; min-width:150px; border:1px solid var(--border); border-radius:12px; background:var(--surface); padding:12px 14px; }
+  .metric .k { font-size:11px; color:var(--text-3); font-weight:700; letter-spacing:.3px; }
+  .metric .v { font-size:26px; font-weight:700; margin-top:3px; }
+  .metric .h { font-size:11px; color:var(--text-3); margin-top:3px; }
+  .lead { font-size:15.5px; line-height:1.85; color:var(--text); border-left:2px solid var(--accent); padding-left:14px; margin: 14px 0 6px; }
+  .sec { margin-top: 22px; }
+  .sec h2 { font-size:18px; line-height:1.4; margin-bottom:8px; }
+  .sec p { font-size:15.5px; line-height:1.85; color:var(--text); margin: 8px 0; }
+  .sec ul { margin: 8px 0 8px 20px; }
+  .sec li { font-size:15.5px; line-height:1.85; margin: 3px 0; }
+  .table { width:100%; border-collapse:collapse; margin:10px 0; }
+  .table th, .table td { padding:8px 10px; border-bottom:1px solid var(--border); font-size:13px; text-align:left; }
+  .table th { font-size:11px; color:var(--text-3); }
+  .table td.n { text-align:right; font-variant-numeric: tabular-nums; }
+  .callout { border:1px solid var(--border); background:var(--surface-2); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:14px; line-height:1.75; }
+  .callout b { color: var(--accent); }
+  .evidence { margin-top:24px; border-top:1px solid var(--border); padding-top:12px; font-size:12px; color:var(--text-3); line-height:1.8; }
+  .evidence b { color: var(--text-2); }
+  .chart { height:170px; border:1px solid var(--border); border-radius:10px; background:var(--surface); margin:10px 0; position:relative; }
+  .chart .line { position:absolute; left:34px; right:20px; bottom:34px; height:2px; background:var(--accent); transform: rotate(-6deg); }
+</style>
+<script>if (location.search.includes("theme=light")) document.documentElement.dataset.theme="light";</script>
+</head><body>
+<header class="titlebar">
+  <div class="brand"><span class="mark">FA</span><strong>Fitness Analyzer</strong></div>
+  <nav class="menu"><button>文件</button><button>编辑</button><button>视图</button><button>帮助</button></nav>
+  <div class="drag"></div>
+  <div class="win"><button>—</button><button>□</button><button class="close">✕</button></div>
+</header>
+<div class="shell">
+<aside class="rail">
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg><span>今日</span><span class="kbd">1</span></button>
+  <button class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3v6H3zM18 9h3v6h-3zM6 12h12"/><path d="M8 7v10M16 7v10"/></svg><span>训练</span><span class="kbd">2</span></button>
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 8c0-2 1.5-2.5 1.5-4M14 8c0-2 1.5-2.5 1.5-4"/></svg><span>饮食</span><span class="kbd">3</span></button>
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-5 3 3 5-6"/></svg><span>进展</span><span class="kbd">4</span></button>
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.5 6.5l2 2M3 13h3M18.5 8.5l-2 2M21 13h-3"/><path d="M8 21h8M9 17h6a5 5 0 0 0 0-10H9a5 5 0 0 0 0 10Z"/></svg><span>AI 教练</span><span class="kbd">5</span></button>
+  <div class="nav-group">数据管理</div>
+  <button class="nav-item"><span>回收站</span></button>
+  <button class="nav-item"><span>备份与导入</span></button>
+  <div class="spacer"></div>
+  <button class="nav-item"><span>设置</span></button>
+  <div class="foot-note"><span class="dot"></span>本地数据 · 离线可用</div>
+</aside>
+<main class="content">
+<div class="page wide">
+  <div class="page-head">
+    <div class="titles"><div class="eyebrow">AI 教练 / 综合报告</div><h1>综合训练报告</h1>
+      <div class="sub">2026-11-01 至 2026-12-03 · 12 次训练 · 数据完整度 部分</div></div>
+    <div class="actions"><button class="btn secondary">存档</button><button class="btn secondary">导出 Markdown</button><button class="btn primary">更新报告</button></div>
+  </div>
+  <div class="segmented" style="margin-bottom:6px"><button class="active">综合报告</button><button>深度分析</button></div>
+  <div class="report">
+    <div class="summary">
+      <div class="metric"><div class="k">计划评分</div><div class="v">78 / 100</div><div class="h">结构均衡，频率略高</div></div>
+      <div class="metric"><div class="k">本周训练量</div><div class="v">2,985 kg</div><div class="h">较上周 +8%</div></div>
+      <div class="metric"><div class="k">疲劳指数</div><div class="v">中</div><div class="h">连续 3 天高强度</div></div>
+      <div class="metric"><div class="k">风险提示</div><div class="v">2 项</div><div class="h">肩部/下背</div></div>
+    </div>
+    <div class="lead">你的训练结构整体稳定：推拉比例接近 1:1，深蹲与硬拉进步明显。当前更值得调整的是频率与恢复，而不是继续加组。</div>
+    <div class="sec"><h2>核心结论</h2>
+      <p>过去 4 周共完成 12 次训练，平均每周 3 次，训练量呈缓慢上升趋势。卧推与深蹲的 e1RM 分别提升 4.2% 与 6.1%，但硬拉在最近两次训练中出现次数下滑。</p>
+      <div class="callout"><b>建议先稳住频率</b>：未来两周保持每周 3 次，把硬拉从 3×6 调整为 3×5 @ 80%，避免在恢复不足时追加高强度组。</div>
+    </div>
+    <div class="sec"><h2>训练量趋势</h2>
+      <div class="chart"><div class="line"></div></div>
+      <p>训练量在 11 月下旬达到峰值，最近一周略有回落，属于计划内减量；不建议以单周波动判断退步。</p>
+    </div>
+    <div class="sec"><h2>分项分析</h2>
+      <table class="table"><tr><th>动作</th><th>最佳组</th><th class="n">e1RM</th><th class="n">变化</th></tr>
+        <tr><td>深蹲</td><td>100 kg × 5</td><td class="n">116.7 kg</td><td class="n">+6.1%</td></tr>
+        <tr><td>卧推</td><td>72.5 kg × 6</td><td class="n">88.7 kg</td><td class="n">+4.2%</td></tr>
+        <tr><td>硬拉</td><td>82.5 kg × 6</td><td class="n">101.3 kg</td><td class="n">−1.0%</td></tr></table>
+      <p>硬拉的下滑与最近两次训练 RPE 偏高同时出现，优先排查恢复与动作技术，而不是直接降重量。</p>
+    </div>
+    <div class="sec"><h2>行动建议</h2>
+      <ul><li>本周剩余训练保持 2 次，硬拉强度降到 75–80%。</li><li>肩部训练后增加 5 分钟外旋与胸小肌放松。</li><li>下周复查硬拉 e1RM 与主观恢复评分，再决定是否加量。</li></ul>
+    </div>
+    <div class="evidence"><b>数据依据</b> · 12 次已完成训练 · 窗口 2026-11-01 — 2026-12-03 · 报告算法 M3-ALG-05 v1 · 数据快照 sha256: 7c1f…9a2e<br>本报告由本地规则生成，不构成医疗建议；数据不足的结论已标注。</div>
+  </div>
+</div></main>
+</div>
+</body></html>

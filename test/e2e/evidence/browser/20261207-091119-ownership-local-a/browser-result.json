@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "nodeVersion": "v24.4.1",
+  "browser": {
+    "product": "Chrome/158.0.8127.37",
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "pid": 22464,
+    "headless": true,
+    "userDataDir": "C:\\Users\\shenm\\AppData\\Local\\Temp\\fa-e2e-chrome-bVBKbr"
+  },
+  "stages": {
+    "devtoolsReady": true,
+    "loginPageLoaded": true,
+    "loginSubmitted": true,
+    "callbackReached": true
+  },
+  "finalUrl": "http://127.0.0.1:49213/callback",
+  "screenshots": {
+    "loginPage": "D:\\Programs\\fa-wt\\c-e2e\\test\\e2e\\evidence\\browser\\20261207-091119-ownership-local-a\\keycloak-login-page.png",
+    "callback": "D:\\Programs\\fa-wt\\c-e2e\\test\\e2e\\evidence\\browser\\20261207-091119-ownership-local-a\\callback-completed.png"
+  },
+  "durationMs": 7802,
+  "error": null
+}

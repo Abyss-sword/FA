@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-02T14:54:25.932Z",
+  "sourceCount": 8,
+  "sources": {
+    "package.json": "1c1efb2849cc3a70606ebfd81df0e7933809a4e4e6001117251ef7df59037d07",
+    "src/fixtures.ts": "d47687da5e5a90307b64deafabe5b3237dcc892c77959cb8df49b0b9d507ce17",
+    "src/main.ts": "f4d49c5a1ffe5e93b4bdcffe72d3edd2b169122afedf7dba1f675ca3fbf476e6",
+    "src/protocol.ts": "c79d2585c062457379fe5e998f1c6cf5c43f58c0176264deb94861c5212eb651",
+    "src/provider.ts": "a28d49031bd5a2050640a8a310dfb724f466fa106b15fa8c85ed247fd84562fd",
+    "src/runtime.ts": "d04603874b035c9ffa835dac15fe0a4d61bc945bb0dd02bd0975ee53d5bc9889",
+    "src/tools.ts": "f0b24315cd66065c423d0eb5f6cd000f73d4e26a9e24619623974be109b392c6",
+    "tsconfig.json": "704f2893ba7c8f926ad8ab8a4a3af1518aa8c20d876770c32d37e0762009bc60"
+  }
+}

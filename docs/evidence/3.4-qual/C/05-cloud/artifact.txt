@@ -1,0 +1,3 @@
+artifact=D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\artifacts\cloud-server.jar
+sha256=26fb3f861c1193448db6cc96872974999bfbcfdf032ac4e85a98d2d15b385d4e
+bytes=30306164

@@ -1,0 +1,3 @@
+# command: C:\Program Files\nodejs\node.exe render-config.mjs
+# exit: 0
+Rendered protected realm and compose environment; no service started.

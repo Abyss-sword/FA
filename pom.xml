@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.fitnessanalyzer</groupId>
+    <artifactId>FitnessAnalyzer</artifactId>
+    <version>3.5.0</version>
+    <packaging>jar</packaging>
+
+    <name>FitnessAnalyzer</name>
+    <description>健身训练分析系统</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>22</maven.compiler.source>
+        <maven.compiler.target>22</maven.compiler.target>
+        <javafx.version>21.0.9</javafx.version>
+        <sqlite.version>3.51.1.0</sqlite.version>
+        <main.class>app.MainApp</main.class>
+        <app.name>FitnessAnalyzer</app.name>
+        <app.version>3.5.0</app.version>
+        <!-- 单一版本来源：构建时注入 git commit；默认 unknown，发布脚本可 -Dgit.commit=<sha> 覆盖 -->
+        <git.commit>unknown</git.commit>
+        <!-- JavaFX：解压到 lib/javafx-sdk-21/ 后，模块路径指向其 lib 目录（含 javafx.controls.jar 等） -->
+        <javafx.lib.dir>lib/javafx-sdk-21/lib</javafx.lib.dir>
+        <javafx.module.path>${project.basedir}/${javafx.lib.dir}</javafx.module.path>
+        <!-- 默认只打 Fat JAR；需要生成 exe/app-image 时用 -Pexe（jpackage 依赖 Windows 环境） -->
+        <skipJpackage>true</skipJpackage>
+    </properties>
+
+    <dependencies>
+
+        <!-- JavaFX Controls -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        
+        <!-- JavaFX FXML -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        
+        <!-- JavaFX Graphics -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        
+        <!-- JavaFX Web -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-web</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        
+        <!-- SQLite JDBC Driver -->
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>${sqlite.version}</version>
+        </dependency>
+
+        <!-- QR 配对（Apache-2.0，纯 Java，无原生依赖） -->
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>3.5.3</version>
+        </dependency>
+
+        <!-- JUnit 5：算法与数据层回归测试 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- 3.5-A 真实联调：测试内查询本地 PostgreSQL 授予 CLOUD_BACKUP 权益（仅 test 作用域，不进 Fat JAR） -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.4</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <sourceDirectory>src</sourceDirectory>
+        <!-- 测试代码不放在 src 下（避免被主源码目录一起编译），而是集中在项目根目录 test/ -->
+        <testSourceDirectory>test</testSourceDirectory>
+        <resources>
+            <resource>
+                <directory>src</directory>
+                <filtering>false</filtering>
+                <includes>
+                    <include>**/*.properties</include>
+                    <include>**/*.css</include>
+                    <include>**/*.png</include>
+                    <include>**/*.jpg</include>
+                    <include>**/*.jpeg</include>
+                <include>**/*.dll</include>
+                    <include>**/*.gif</include>
+                    <include>**/*.fxml</include>
+                    <include>**/*.html</include>
+                    <include>**/*.js</include>
+                    <include>**/*.svg</include>
+                    <include>**/*.webmanifest</include>
+                    <include>**/*.json</include>
+                    <include>META-INF/**</include>
+                </includes>
+                <excludes>
+                    <exclude>resources/version.properties</exclude>
+                </excludes>
+            </resource>
+            <!-- 单一版本来源：Maven 资源过滤生成 version.properties（AppInfo 读取） -->
+            <resource>
+                <directory>src/resources</directory>
+                <filtering>true</filtering>
+                <includes>
+                    <include>version.properties</include>
+                </includes>
+            </resource>
+        </resources>
+
+        <plugins>
+            <!-- Maven Clean Plugin - 配置更安全的清理策略，避免目录过深问题 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-clean-plugin</artifactId>
+                <version>3.3.2</version>
+                <configuration>
+                    <followSymLinks>false</followSymLinks>
+                    <retryOnError>true</retryOnError>
+                    <maxDeleteAttempts>3</maxDeleteAttempts>
+                    <excludeDefaultDirectories>false</excludeDefaultDirectories>
+                    <!-- 只清理标准目录，避免清理jpackage生成的深目录结构 -->
+                    <!-- 简化配置，让 Maven 自动处理清理 -->
+                    <!-- 如果遇到清理问题，可以设置 excludeDefaultDirectories=true 并手动配置 filesets -->
+                </configuration>
+            </plugin>
+
+            <!-- Surefire：把测试临时目录放进 target，避免受限环境无法写系统临时目录 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <argLine>@{argLine} -Djava.io.tmpdir=${project.build.directory}</argLine>
+                    <!-- Windows 上 target/临时目录跨盘时 Surefire manifest-only jar 会触发 "other has different root" 崩溃；
+                         直接用 classpath 参数启动测试 JVM，避免依赖 manifest jar 的相对路径。 -->
+                    <useManifestOnlyJar>false</useManifestOnlyJar>
+                    <!-- 测试 JVM 的数据目录兜底：很多测试在收尾时清掉 fitnessanalyzer.dataDir，随后没有自己设目录的测试
+                         会落到真实的 %APPDATA%\FitnessAnalyzer（写偏好、做启动备份并轮换掉旧备份）。
+                         StoragePaths 的解析顺序是 系统属性 → 这个环境变量 → %APPDATA%，所以这里只是兜底，
+                         不影响测试自己指定的目录。 -->
+                    <environmentVariables>
+                        <FITNESSANALYZER_DATA_DIR>${project.build.directory}/test-data-default</FITNESSANALYZER_DATA_DIR>
+                    </environmentVariables>
+                </configuration>
+            </plugin>
+
+            <!-- JaCoCo锛氳鐩栫巼鎶ュ憡锛屾湰鍦板彲鏌?target/site/jacoco/index.html -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>check</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.34</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Maven Compiler Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>22</source>
+                    <target>22</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+
+            <!-- JavaFX Maven Plugin -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>${main.class}</mainClass>
+                </configuration>
+            </plugin>
+
+            <!-- Maven Shade Plugin: Fat JAR（应用+SQLite）；Main-Class 为 Launcher，实现 java -jar 直接运行 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <!-- Launcher 会查找 JavaFX 并启动 app.MainApp -->
+                                    <mainClass>app.Launcher</mainClass>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                            </transformers>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.openjfx:*</artifact>
+                                    <excludes><exclude>**</exclude></excludes>
+                                </filter>
+                            </filters>
+                            <artifactSet>
+                                <excludes>
+                                    <exclude>org.openjfx:*</exclude>
+                                </excludes>
+                            </artifactSet>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- 使用exec-maven-plugin直接调用jpackage生成可直接运行的exe（app-image） -->
+            <!-- 注意：输出目录设置为项目根目录的dist文件夹，避免在target中创建过深目录 -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>clean-dist</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${skipJpackage}</skip>
+                            <executable>powershell</executable>
+                            <workingDirectory>${project.basedir}</workingDirectory>
+                            <arguments>
+                                <argument>-Command</argument>
+                                <argument>if (Test-Path 'dist/FitnessAnalyzer') { Remove-Item -Path 'dist/FitnessAnalyzer' -Recurse -Force -ErrorAction SilentlyContinue }</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>jpackage-app-image</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <!-- 使用 skipJpackage：默认 false；-Pfat-jar 时为 true 跳过 -->
+                            <skip>${skipJpackage}</skip>
+                            <executable>cmd</executable>
+                            <workingDirectory>${project.basedir}</workingDirectory>
+                            <environmentVariables>
+                                <INPUT_DIR>${project.build.directory}\jpackage-input</INPUT_DIR>
+                                <APP_NAME>${app.name}</APP_NAME>
+                                <MAIN_JAR>${project.build.finalName}.jar</MAIN_JAR>
+                                <MAIN_CLASS>${main.class}</MAIN_CLASS>
+                                <DEST_DIR>${project.basedir}\dist</DEST_DIR>
+                                <MODULE_PATH>${javafx.module.path}</MODULE_PATH>
+                                <APP_VERSION>${app.version}</APP_VERSION>
+                                <ICON_PATH>${project.basedir}\src\resources\icons\app.png</ICON_PATH>
+                                <!-- 让 jpackage 用当前 JDK 自动生成 runtime，否则会缺少 runtime\bin\java.exe -->
+                                <JAVA_HOME>${java.home}</JAVA_HOME>
+                            </environmentVariables>
+                            <arguments>
+                                <argument>/c</argument>
+                                <argument>jpackage-build.bat</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- 默认行为：只打 Fat JAR（mvn package 即可，CI 友好），等价于旧 -Pfat-jar -->
+        <profile>
+            <id>fat-jar</id>
+            <properties>
+                <skipJpackage>true</skipJpackage>
+            </properties>
+        </profile>
+        <!-- 生成可直接运行的 exe/app-image：mvn clean package -Pexe（需要 JDK 22 + Windows） -->
+        <profile>
+            <id>exe</id>
+            <properties>
+                <skipJpackage>false</skipJpackage>
+            </properties>
+        </profile>
+    </profiles>
+</project>

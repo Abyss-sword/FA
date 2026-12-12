@@ -1,0 +1,29 @@
+﻿=== 3.5-A cloud backup real Keycloak + PostgreSQL integration test ===
+time=2026-12-07T06:39:10+08:00 .. 06:41:05+08:00
+command=mvn -f cloud-server/pom.xml test
+env: FA_CLOUD_IT=1; FA_DEVICE_ADMIN_BASE_URL=http://127.0.0.1:8180; Keycloak 26.8.2 realm=fitnessanalyzer; PostgreSQL 16.8 @55432/fitnessanalyzer
+env: real users A=fa.test.a@fitnessanalyzer.example B=fa.test.b@fitnessanalyzer.example (password grant allowed for local desktop client)
+source=cloud-server/evidence/backup-full-suite.txt (actual Surefire/Maven stdout; tokens are never printed by the test)
+
+--- CloudBackupApiIntegrationTest excerpt ---
+[INFO] Running com.fitnessanalyzer.cloud.integration.CloudBackupApiIntegrationTest
+2026-12-07T06:40:31.451+08:00 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.fitnessanalyzer.cloud.integration.CloudBackupApiIntegrationTest]: CloudBackupApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T06:40:31.469+08:00 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.fitnessanalyzer.cloud.CloudServerApplication for test class com.fitnessanalyzer.cloud.integration.CloudBackupApiIntegrationTest
+2026-12-07T06:40:31.813+08:00 INFO  [main] c.f.c.i.CloudBackupApiIntegrationTest - Cloud backup IT acquired real Keycloak logins: A sid=S_joDHvNGES6_CTEICyxZgL-, B sid=LnaRjHzjJGm3LxklNZQydjQ5
+2026-12-07T06:40:32.484+08:00 INFO  [main] c.f.c.i.CloudBackupApiIntegrationTest - Starting CloudBackupApiIntegrationTest using Java 22.0.2 with PID 45068 (started by shenm in D:\Programs\FitnessAnalyzer\cloud-server)
+2026-12-07T06:40:32.485+08:00 INFO  [main] c.f.c.i.CloudBackupApiIntegrationTest - No active profile set, falling back to 1 default profile: "default"
+2026-12-07T06:40:37.749+08:00 INFO  [main] c.f.c.i.CloudBackupApiIntegrationTest - Started CloudBackupApiIntegrationTest in 5.924 seconds (process running for 81.357)
+2026-12-07T06:40:39.734+08:00 INFO  [main] c.f.c.i.CloudBackupApiIntegrationTest - Cloud backup IT complete: accountA=15a67fc1-11d3-41e5-804f-5d77803434ad workspaceA=c189cfa0-d2cf-4d28-8068-4f776c567454 workspaceA2=0e0e57e8-3bef-415d-a530-fa4ed0ef8147 workspaceB=c9242bca-30fc-4391-8c30-45af4dec309e
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.319 s -- in com.fitnessanalyzer.cloud.integration.CloudBackupApiIntegrationTest
+
+--- full suite result ---
+[INFO] Tests run: 119, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  01:51 min
+
+Covered by CloudBackupApiIntegrationTest: real A login + workspace/device registration; cloud_backup NOT_CONNECTED -> 403 entitlement_required; ops grant via JDBC -> upload 3 random transport chunks (chunkSize=65536, last smaller); idempotent create/chunk; wrong chunk SHA -> 409 checksum_mismatch; commit; history/detail/public manifest; single chunk + full container download byte equality (Content-Length/X-Chunk-SHA256/no-store); audit contains backup.*; cross-workspace 404; B -> 403 device_not_active; delete -> 204 twice; async task -> manifest DELETED + quota 0; revoke device -> old device key 403 device_not_active.
+--- existing integration tests in the same run ---
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 73.40 s -- in com.fitnessanalyzer.cloud.integration.CloudApiIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.319 s -- in com.fitnessanalyzer.cloud.integration.CloudBackupApiIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.350 s -- in com.fitnessanalyzer.cloud.integration.DeviceRevocationOfflineIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.281 s -- in com.fitnessanalyzer.cloud.integration.SessionSecurityIntegrationTest

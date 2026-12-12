@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-01",
+  "build": "M6 round2 / RC3",
+  "baseline": "5658934",
+  "jar": {
+    "path": "target/FitnessAnalyzer-3.0.jar",
+    "sha256": "A905688A1F21ED2580EFA4FD5D5BF20FE4B9D6F99F28848999534D4A005DC65D",
+    "contains": [
+      "storage/migration/V12SyncReceiptMigration.class",
+      "api/ApiTrainingWriteService.class",
+      "resources/mobile/app.js",
+      "agent/AgentOutputSchema.class",
+      "agent/skills/ProgressiveOverloadSkill.class"
+    ]
+  },
+  "msi": {
+    "path": "dist/FitnessAnalyzer-3.0.msi",
+    "productVersion": "3.0.0",
+    "sha256": "8D8DF736E8592841A3E93E1CACFB208F152A0281141D27BE38B3DC0F8F9119B3",
+    "cleanInstallExit": 0,
+    "uninstallExit": 0
+  },
+  "rc2Preserved": true,
+  "rc3Directory": "dist/release-3.0-rc3",
+  "tests": {
+    "run": 695,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3
+  },
+  "benchmarkV21": {
+    "runtimeTasks": 44,
+    "success": 44,
+    "toolValid": 44,
+    "evidenceValid": 44,
+    "permissionProbe": "6/6",
+    "baseline": "12/44",
+    "holdout": "13/17"
+  },
+  "paidModelsCalled": false,
+  "realEnvironment": {
+    "cleanWindowsVm": "NOT_RUN",
+    "appContainer": "BLOCKED",
+    "android": "PENDING",
+    "ios": "PENDING",
+    "trustedSigning": "BLOCKED",
+    "real2UserDatabase": "NOT_PROVIDED"
+  }
+}

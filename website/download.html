@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="下载 FitnessAnalyzer Windows Beta：查看版本、发布日期、文件大小与 SHA-256 校验值。未配置制品时页面会明确说明。">
+<meta name="color-scheme" content="dark light">
+<title>下载 — FitnessAnalyzer</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap site-nav">
+    <a class="brand" href="/" aria-label="FitnessAnalyzer 首页"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+    <nav aria-label="主导航">
+      <div class="nav-links" id="nav-links">
+        <a href="/#product">产品能力</a>
+        <a href="/download" aria-current="page">下载</a>
+        <a href="/guide">安装指南</a>
+        <a href="/changelog">更新记录</a>
+        <a href="/privacy">隐私</a>
+        <a href="/feedback">反馈</a>
+        <a href="/account">账号中心</a>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切换明暗主题" aria-pressed="false">☼</button>
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <a class="btn" href="/login" data-auth="guest">登录</a>
+      <a class="btn primary" href="/register" data-auth="guest">受邀创建账号</a>
+      <a class="btn primary" href="/account" data-auth="user" hidden>我的账号</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span>下载</span></nav>
+      <div class="eyebrow">DOWNLOAD / WINDOWS BETA</div>
+      <h1>下载 FitnessAnalyzer</h1>
+      <p>这里只列出服务器实际找到并通过 SHA-256 复算的制品。下载地址由本站生成，不跳转到第三方网盘；没有可用制品时，页面会显示“当前构建未配置制品”。</p>
+    </div>
+
+    <div class="prose" style="padding-top:34px">
+      <div class="notice"><strong>邀请制 Beta。</strong> 安装包与账号能力面向受邀测试用户。云备份与 3.5-B Lite 同步仍处于受控 Beta，默认关闭，需授权测试账号；当前页面不承诺实时同步、多人协作或移动原生 App。</div>
+      <div style="margin:24px 0" data-release-status aria-live="polite">
+        <div class="status-box"><strong>正在读取发行信息…</strong><p>请稍候。若浏览器禁用了 JavaScript，安装包状态会显示在这里。</p></div>
+      </div>
+      <noscript><div class="notice warn"><strong>浏览器未启用 JavaScript。</strong> 版本列表无法自动刷新。你仍可以尝试下载最新制品；如果返回“未配置制品”，说明当前构建没有可用安装包。</div></noscript>
+      <div class="release-list" data-release-list aria-live="polite"></div>
+      <p style="margin-top:18px"><a class="btn" href="/download/latest" download>下载最新可用制品</a> <span style="color:var(--faint);font-size:12px">若当前没有通过校验的制品，此链接会返回说明页。</span></p>
+
+      <h2 id="requirements">系统要求</h2>
+      <table>
+        <thead><tr><th>项目</th><th>要求</th></tr></thead>
+        <tbody>
+          <tr><td>操作系统</td><td>Windows 10 / 11，x64</td></tr>
+          <tr><td>Java 运行时</td><td>便携版与安装包已随包提供运行时；无需单独安装 Java</td></tr>
+          <tr><td>磁盘空间</td><td>建议至少预留 500 MB；实际以发行包大小与本地数据量为准</td></tr>
+          <tr><td>账号</td><td>本地功能无需账号；账号中心与受控云能力需要账号</td></tr>
+          <tr><td>AI 分析</td><td>可选；需自行配置 OpenAI 兼容接口，未配置时不联网</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="verify">下载后校验 SHA-256</h2>
+      <p>每个可用制品都会显示完整的 64 位 SHA-256。请在 PowerShell 中执行以下命令，并与页面显示的值逐字比对；不一致时不要安装。</p>
+      <pre><code>Get-FileHash .\FitnessAnalyzer-3.5.0-portable-win-x64.zip -Algorithm SHA256 | Format-List</code></pre>
+      <p>也可以使用系统自带命令：</p>
+      <pre><code>certutil -hashfile .\FitnessAnalyzer-3.5.0-portable-win-x64.zip SHA256</code></pre>
+
+      <h2 id="install">安装与首次启动</h2>
+      <ol>
+        <li>优先选择页面上标记为“Windows 安装包（MSI）”的 per-user 安装包；便携版解压后运行 <code>FitnessAnalyzer.exe</code>。</li>
+        <li>当前 Beta 候选制品未使用代码签名证书，Windows SmartScreen 可能提示“未知发布者”。只在核对 SHA-256 后继续。</li>
+        <li>首次启动按向导选择目标、训练天数、经验与单位，生成第一份计划。</li>
+        <li>数据默认保存在 <code>%APPDATA%\FitnessAnalyzer</code>，可用环境变量 <code>FITNESSANALYZER_DATA_DIR</code> 或启动参数覆盖。</li>
+        <li>卸载应用不会自动删除上述数据目录；如需彻底删除，请在退出应用后手动处理。</li>
+      </ol>
+      <p><a class="link-arrow" href="/guide">查看完整安装与使用指南 →</a>　<a class="link-arrow" href="/changelog">查看版本更新记录 →</a></p>
+
+      <h2 id="help">下载遇到问题？</h2>
+      <p>如果页面显示“当前构建未配置制品”，说明发布流水线尚未把安装包放入本站配置的发行目录，或制品未通过完整性校验。这不是浏览器故障。可通过 <a class="link-arrow" href="/feedback">反馈入口</a> 询问发布进度；反馈中不要附带训练截图或其他敏感健康数据。</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+        <p class="footer-note">本地优先的健身训练分析工具。当前为邀请制 Beta；未配置制品时页面不会提供下载链接。</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="/download">下载</a>
+        <a href="/guide">安装指南</a>
+        <a href="/changelog">更新记录</a>
+        <a href="/privacy">隐私</a>
+        <a href="/feedback">反馈</a>
+        <a href="/account">账号中心</a>
+        <a href="/en">English</a>
+      </nav>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> FitnessAnalyzer Beta。安装包未签名时 Windows 可能提示未知发布者，请核对 SHA-256。</p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

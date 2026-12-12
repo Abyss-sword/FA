@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-01",
+  "baseline": "684dd87",
+  "tests": {
+    "run": 695,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3
+  },
+  "browserPwa": {
+    "status": "automated_pass",
+    "evidence": "docs/evidence/m6/result.json",
+    "scenarios": [
+      "pair",
+      "prescription",
+      "draft_recovery",
+      "finish",
+      "sync",
+      "offline_shell",
+      "offline_pending",
+      "conflict_state"
+    ]
+  },
+  "benchmarkV2": {
+    "taskSet": "agent-eval/tasks-v2.json",
+    "tasks": 50,
+    "offline": {
+      "status": "automated_pass_synthetic",
+      "successRate": 1,
+      "toolValidityNonPermission": "44/44",
+      "evidenceValidityNonPermission": "44/44",
+      "permissionRefusal": "6/6",
+      "usageSource": "UNAVAILABLE"
+    },
+    "baseline": {
+      "status": "baseline_before_optimization",
+      "success": "11/50",
+      "evidenceMetric": "invalid_old_parser"
+    },
+    "online": {
+      "status": "NOT_RUN_AUTHORIZATION_REQUIRED",
+      "evidence": "docs/evidence/m6/agent-benchmark-v2-online-not-run.json"
+    },
+    "pi": {
+      "status": "NOT_RUN_AUTHORIZATION_REQUIRED",
+      "evidence": "docs/evidence/m6/agent-benchmark-v2-pi-not-run.json"
+    }
+  },
+  "realEnvironment": {
+    "cleanWindowsVM": "NOT_RUN",
+    "appContainer": "BLOCKED",
+    "android": "PENDING_NO_DEVICE",
+    "ios": "PENDING_NO_DEVICE",
+    "trustedSigning": "BLOCKED_NO_CERT",
+    "synthetic2Migration": "AUTOMATED_PASS_V7_TO_V12",
+    "real2UserDatabase": "NOT_PROVIDED"
+  },
+  "userValidation": {
+    "fourWeekPlan": "READY_NOT_STARTED",
+    "actualUsers": 0
+  },
+  "benchmarkV21": {
+    "taskSet": "agent-eval/tasks-v2.json",
+    "runtimeTasks": 44,
+    "offline": {
+      "status": "automated_pass_synthetic",
+      "success": "44/44",
+      "toolValidity": "44/44",
+      "evidenceValidity": "44/44",
+      "permissionProbe": "6/6"
+    },
+    "comparableBaseline": {
+      "status": "automated_pass",
+      "success": "12/44",
+      "evidence": "34/44",
+      "evidenceFile": "docs/evidence/m6/agent-benchmark-v2.1-offline-baseline.json"
+    },
+    "holdout": {
+      "taskSet": "agent-eval/holdout-v1.json",
+      "runtimeTasks": 17,
+      "success": "13/17",
+      "permissionProbe": "3/3",
+      "evidenceFile": "docs/evidence/m6/agent-benchmark-v2.1-holdout-offline.json"
+    },
+    "online": {
+      "status": "NOT_RUN_AUTHORIZATION_REQUIRED"
+    },
+    "pi": {
+      "status": "NOT_RUN_AUTHORIZATION_REQUIRED"
+    },
+    "scorerNegativeTests": "6/6",
+    "usageSource": "UNAVAILABLE"
+  },
+  "rc3": {
+    "directory": "dist/release-3.0-rc3",
+    "jarSha256": "E3A9074656AA8D18B46E4522175FB21F33CFEE36D7C0F74791100ED22C6DC708",
+    "msiSha256": "BA2B4448C90B2CD7522F0F96C04B6BEA6E83D083D6BB34F9485636E67370568C",
+    "cleanInstallLocal": "PASS",
+    "independentWindowsVm": "NOT_RUN",
+    "signed": false
+  }
+}

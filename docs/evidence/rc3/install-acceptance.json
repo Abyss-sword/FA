@@ -1,0 +1,28 @@
+{
+  "kind": "rc3-install-acceptance",
+  "msi": "dist/release-3.3-rc3/FitnessAnalyzer-3.3.0-rc3-user.msi",
+  "msiBytes": 84369408,
+  "msiSha256": "2C52806E57F7972C8AA4B9408E45433B6A7363D20841193C1F9810A07FFFCB93",
+  "portableSha256": "A098A1144BC118708F13B1D3893D9C422A80937E116F7E294816ADA170BEE625",
+  "jarSha256": "41164CF57940A76C0DFE5A245622F448966CB7900BBF14291D60F637FE0D4A19",
+  "installPath": "C:/Users/shenm/AppData/Local/FitnessAnalyzer",
+  "installExit": 0,
+  "guiStarted": true,
+  "windowTitle": "欢迎使用 FitnessAnalyzer",
+  "isolatedDataDir": "target/rc3-installed-data/FitnessAnalyzer",
+  "databaseCreated": true,
+  "sqliteTempCreated": true,
+  "restartProcessStarted": true,
+  "restartDatabasePresent": true,
+  "uninstallExit": 0,
+  "installDirRemoved": true,
+  "startMenuShortcutRemoved": true,
+  "portable": {
+    "zip": "dist/release-3.3-rc3/FitnessAnalyzer-3.3.0-rc3-portable-win-x64.zip",
+    "guiStarted": true,
+    "windowTitle": "欢迎使用 FitnessAnalyzer",
+    "databaseCreated": true,
+    "sqliteTempCreated": true
+  },
+  "limitations": ["GUI acceptance ran in the current Windows user session; no separate physical machine."]
+}

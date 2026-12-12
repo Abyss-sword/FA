@@ -1,0 +1,66 @@
+﻿# website-server runtime smoke  2026-12-07 09:01:43
+root=D:\Programs\fa-wt\a3-web
+node=v24.4.1
+realReleases=D:\Programs\FitnessAnalyzer\dist\release-3.5-a
+
+## Phase A: real 3.5-A artifacts + full route surface (127.0.0.1:18190)
+[PASS] GET / homepage 200 + product title :: status=200 bytes=11381
+[PASS] GET / security headers (CSP/nosniff/DENY) :: csp=default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+[PASS] GET /download :: status=200 type=text/html; charset=utf-8 bytes=5296
+[PASS] GET /guide :: status=200 type=text/html; charset=utf-8 bytes=7972
+[PASS] GET /changelog :: status=200 type=text/html; charset=utf-8 bytes=6068
+[PASS] GET /privacy :: status=200 type=text/html; charset=utf-8 bytes=11457
+[PASS] GET /feedback :: status=200 type=text/html; charset=utf-8 bytes=6595
+[PASS] GET /feedback/thanks :: status=200 type=text/html; charset=utf-8 bytes=1324
+[PASS] GET /en :: status=200 type=text/html; charset=utf-8 bytes=9027
+[PASS] GET /account :: status=200 type=text/html; charset=utf-8 bytes=8683
+[PASS] GET /site.css :: status=200 type=text/css; charset=utf-8 bytes=19405
+[PASS] GET /site.js :: status=200 type=text/javascript; charset=utf-8 bytes=14155
+[PASS] GET /icon.svg :: status=200 type=image/svg+xml bytes=336
+[PASS] GET /robots.txt :: status=200 type=text/plain; charset=utf-8 bytes=128
+[PASS] GET /api/releases real catalog ok :: status=200 catalog=ok available=3 latest=3.5.0
+  FitnessAnalyzer-3.5.0-portable-win-x64.zip size=85121046 sha256=1d3928030e1f7268... available=True
+  FitnessAnalyzer-3.5.0.jar size=19678113 sha256=dc23ec86e1656391... available=True
+  FitnessAnalyzer-3.5.0-source.zip size=64375704 sha256=a0836633541d8f56... available=True
+[PASS] catalog SHA-256 recomputation matches SHA256SUMS.txt :: sums entries=3
+[PASS] HEAD /download/latest 200 + stream headers :: status=200 len=85121046 etag="1d3928030e1f72689c21820ebb733cda2d751421ab60bcec568ce8efa319a89c" disposition=attachment; filename="FitnessAnalyzer-3.5.0-portable-win-x64.zip"; filename*=UTF-8''FitnessAnalyzer-3.5.0-portable-win-x64.zip
+[PASS] GET /download/latest Range 0-9 => 206 + 10 bytes :: status=206 bytes=10 range=bytes 0-9/85121046
+[PASS] If-None-Match returns 304 :: status=304 sent=[If-None-Match: "1d3928030e1f72689c21820ebb733cda2d751421ab60bcec568ce8efa319a89c"]
+[PASS] unknown release id => 404 JSON :: status=404 code=release_not_available
+[PASS] GET /app/ PWA shell :: status=200 bytes=3079
+[PASS] GET /app/sw.js adapted to /app + SW scope header :: status=200 allowed=/app/
+[PASS] GET /app/manifest.webmanifest start_url/scope=/app/ :: status=200 start_url=/app/ scope=/app/ type=application/manifest+json; charset=utf-8
+[PASS] GET /app/<deep link> SPA fallback 200 :: status=200
+[PASS] GET /app/%2e%2e/server.mjs traversal blocked :: status=404
+[PASS] GET /api/sync/workspaces without session => 401 :: status=401 code=unauthenticated
+[PASS] POST sync push without session => 401 (auth before routing) :: status=401 code=unauthenticated
+[PASS] unknown sync sub-route still requires auth (401) :: status=401
+[PASS] GET /healthz UP + checks :: status=200 ready=UP checks={"website":true,"dataDirectory":true,"releasesDirectory":true,"mobileDirectory":true,"oidcConfigured":true,"feedbackEnabled":true,"smtpConfigured":false}
+[PASS] GET /ready 200 :: status=200
+[PASS] GET /api/session anonymous :: status=200
+[PASS] GET /login 302 to Keycloak with PKCE + state cookie :: status=302 location=http://127.0.0.1:8180/realms/fitnessanalyzer/protocol/openid-connect/auth?client_id=fitnessanalyzer-web&redirect_uri=http%3A%2F%2F127.0.0.1%3A18190%2Fauth%2Fcallback&response_type=code&scope=openid+profile+email&state=<redacted>&nonce=SCDMH_y6hKnm7NtK9z0xpxEWyK4Y_G2fYWmiy47xQqk&code_challenge=nXVpn7hwP0ZNzS46CPG6xImB6yxlbO9ugA34ul_Ayhk&code_challenge_method=S256
+[PASS] GET /register 302 to registration :: status=302
+[PASS] POST /api/feedback valid => 201 + id :: status=201 id=b53086f0-f482-4d3a-a38d-1daa2bc97bc3 emailNotification=disabled
+[PASS] POST /api/feedback cross-origin => 403 (CSRF) :: status=403 code=origin_not_allowed
+[PASS] POST /feedback form fallback => 303 /feedback/thanks :: status=303 location=/feedback/thanks
+[PASS] POST /api/feedback too short => 400 :: status=400
+[PASS] POST /api/feedback requests 4-5 accepted :: status4=201 status5=201
+[PASS] POST /api/feedback 6th => 429 + Retry-After :: status=429 code=rate_limited retry-after=3597
+[PASS] feedback.jsonl stores 4 accepted records, hashed IP only :: records=4
+[PASS] unknown page => 404 HTML :: status=404
+[PASS] GET /favicon.ico 204 :: status=204
+
+## Phase B: FITNESSANALYZER_RELEASES_DIR missing (127.0.0.1:18191)
+[PASS] missing releases dir => not_configured, 0 artifacts :: status=200 catalog=not_configured message=当前构建未配置制品：发行目录不存在。管理员需设置 FITNESSANALYZER_RELEASES_DIR 并放入已校验的安装包。
+[PASS] /download/latest missing dir => 404 JSON release_not_configured :: status=404 code=release_not_configured
+[PASS] download page still 200 in no-artifact state :: status=200
+
+## Phase C: empty releases directory (127.0.0.1:18192)
+[PASS] empty releases dir => no_artifacts :: status=200 catalog=no_artifacts
+
+## Phase D: authoritative manifest with SHA mismatch + missing file (127.0.0.1:18193)
+[PASS] broken manifest => all_unavailable with explicit reasons :: catalog=all_unavailable broken=sha256_mismatch missing=file_missing message=清单中的制品均未通过存在性或完整性校验，已阻止下载。
+[PASS] download SHA-mismatch artifact => 409 release_unavailable :: status=409 code=release_unavailable message=SHA-256 复算与清单/校验文件不一致，已阻止下载。
+[PASS] download missing artifact => 409/404 blocked :: status=409 code=release_unavailable
+
+SUMMARY pass=49 fail=0

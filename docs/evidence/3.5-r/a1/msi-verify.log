@@ -1,0 +1,10 @@
+﻿[10:30:31] msiexec /i "D:\Programs\FitnessAnalyzer\dist\release-3.5-beta\FitnessAnalyzer-3.5.0-user.msi" /qn /norestart /l*v "D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\msi-3.5-beta\msi-install.log"
+[10:30:37] msiexec /a "D:\Programs\FitnessAnalyzer\dist\release-3.5-beta\FitnessAnalyzer-3.5.0-user.msi" /qn TARGETDIR="D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\msi-3.5-beta\msi-admin-extract" /l*v "D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\msi-3.5-beta\msi-admin.log"
+[10:30:40] mode=msi appDir=C:\Users\shenm\AppData\Local\FitnessAnalyzer
+[10:30:40] started exe pid=12036
+[10:31:12] welcome automation attempted=True invoked=True windows=FitnessAnalyzer
+[10:31:18] rc4smoke create java=D:\Java\jdk-22\bin\java.exe
+[10:31:20] rc4smoke verify java=D:\Java\jdk-22\bin\java.exe
+[10:31:21] started exe pid=14116
+[10:31:23] msiexec /x "D:\Programs\FitnessAnalyzer\dist\release-3.5-beta\FitnessAnalyzer-3.5.0-user.msi" /qn /norestart /l*v "D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\msi-3.5-beta\msi-uninstall.log"
+[10:31:38] ACCEPTANCE PASS mode=msi

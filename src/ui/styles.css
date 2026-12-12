@@ -1,0 +1,1285 @@
+/* FitnessAnalyzer 现代化样式表 */
+
+/* 根节点样式 */
+.root {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6fb;
+}
+
+/* 标题栏样式 */
+.title-header {
+    -fx-background-color: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+    -fx-padding: 20px;
+    -fx-effect: none;
+}
+
+.title-label {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: none;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50 0%, #34495e 100%);
+    -fx-effect: none;
+}
+
+.sidebar-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ecf0f1;
+    -fx-padding: 10px 0px 15px 0px;
+}
+
+.sidebar-button {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-padding: 12px 15px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-cursor: hand;
+    -fx-effect: none;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-effect: none;
+    -fx-translate-y: 0px;
+}
+
+.sidebar-button:pressed {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-translate-y: 0px;
+}
+
+.sidebar-toggle {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-background-color: #1a252f;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+}
+
+.sidebar-toggle:hover {
+    -fx-background-color: #2c3e50;
+}
+
+/* 按钮样式 */
+.modern-button {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-effect: none;
+    -fx-transition: all 0.3s;
+}
+
+.modern-button:hover {
+    -fx-effect: none;
+    -fx-translate-y: 0px;
+}
+
+.modern-button:pressed {
+    -fx-effect: none;
+    -fx-translate-y: 0px;
+}
+
+.button-primary {
+    -fx-background-color: #4f7cf7;
+    -fx-text-fill: white;
+}
+
+.button-primary:hover {
+    -fx-background-color: #3f69e0;
+}
+
+.button-success {
+    -fx-background-color: #2fa86a;
+    -fx-text-fill: white;
+}
+
+.button-success:hover {
+    -fx-background-color: #279158;
+}
+
+.button-danger {
+    -fx-background-color: #e0564f;
+    -fx-text-fill: white;
+}
+
+.button-danger:hover {
+    -fx-background-color: #c9453f;
+}
+
+.button-warning {
+    -fx-background-color: #ee9b3a;
+    -fx-text-fill: white;
+}
+
+.button-warning:hover {
+    -fx-background-color: #d9892c;
+}
+
+.button-info {
+    -fx-background-color: #2aa198;
+    -fx-text-fill: white;
+}
+
+.button-info:hover {
+    -fx-background-color: #23908a;
+}
+
+.button-purple {
+    -fx-background-color: #8b6fd6;
+    -fx-text-fill: white;
+}
+
+.button-purple:hover {
+    -fx-background-color: #7a5fc2;
+}
+
+.button-default {
+    -fx-background-color: #8895a7;
+    -fx-text-fill: white;
+}
+
+.button-default:hover {
+    -fx-background-color: #758294;
+}
+
+/* 底部面板容器样式 */
+.bottom-panel-container {
+    -fx-background-color: transparent;
+}
+
+/* 底部面板样式 */
+.bottom-panel {
+    -fx-background-color: linear-gradient(to top, #34495e 0%, #2c3e50 100%);
+    -fx-padding: 15px;
+    -fx-effect: none;
+    -fx-spacing: 12px;
+}
+
+/* 底部面板切换按钮 */
+.bottom-toggle-button {
+    -fx-background-color: linear-gradient(to bottom, #34495e 0%, #2c3e50 100%);
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-border-color: rgba(255,255,255,0.1);
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: none;
+}
+
+.bottom-toggle-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #3d566e 0%, #34495e 100%);
+}
+
+.bottom-toggle-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50 0%, #1a252f 100%);
+}
+
+/* 表格样式 */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: none;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50 0%, #34495e 100%);
+    -fx-background-radius: 8px 8px 0px 0px;
+    -fx-effect: none;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 12px;
+    -fx-border-color: rgba(255,255,255,0.1);
+    -fx-border-width: 0 1 0 0;
+}
+
+.table-view .column-header:last-child {
+    -fx-border-width: 0;
+}
+
+.table-view .table-cell {
+    -fx-padding: 10px;
+    -fx-border-color: transparent;
+    -fx-text-fill: #2c3e50;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #f0f0f0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f8f9fa;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: linear-gradient(to right, #3498db 0%, #2980b9 100%);
+    -fx-text-background-color: white;
+    -fx-border-color: #2980b9;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #e3f2fd;
+    -fx-cursor: hand;
+}
+
+.table-row-cell:selected:hover {
+    -fx-background-color: linear-gradient(to right, #2980b9 0%, #21618c 100%);
+}
+
+/* 标签页样式 */
+.tab-pane {
+    -fx-background-color: white;
+    -fx-tab-min-width: 120px;
+    -fx-tab-min-height: 40px;
+}
+
+.tab-pane .tab {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-background-color: #e0e0e0;
+    -fx-background-radius: 8px 8px 0px 0px;
+    -fx-padding: 10px 20px;
+    -fx-font-weight: 600;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: linear-gradient(to bottom, #667eea, #764ba2);
+    -fx-text-fill: white;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #d0d0d0;
+}
+
+.tab-pane .tab:selected:hover {
+    -fx-background-color: linear-gradient(to bottom, #5568d3, #6a3d8f);
+}
+
+.tab-pane .tab-header-area {
+    -fx-padding: 5px 5px 0px 5px;
+}
+
+.tab-pane .tab-content-area {
+    -fx-background-color: white;
+    -fx-padding: 15px;
+}
+
+/* 文本区域样式 */
+.text-area {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px;
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-font-size: 12px;
+    -fx-effect: none;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+}
+
+/* 输入框样式 */
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #d0d0d0;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #34495e;
+    -fx-border-width: 2px;
+    -fx-effect: none;
+}
+
+/* 对话框中的ComboBox样式（统一深色主题） */
+.dialog-combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+}
+
+.dialog-combo-box:focused {
+    -fx-border-color: #34495e;
+    -fx-border-width: 2px;
+    -fx-effect: none;
+}
+
+.dialog-combo-box .arrow-button {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 0 6px 6px 0;
+}
+
+.dialog-combo-box .arrow-button:hover {
+    -fx-background-color: #d5dbdb;
+}
+
+.dialog-combo-box .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #34495e;
+    -fx-border-radius: 6px;
+}
+
+.dialog-combo-box .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 8px;
+}
+
+.dialog-combo-box .list-cell:hover {
+    -fx-background-color: #ecf0f1;
+}
+
+.dialog-combo-box .list-cell:selected {
+    -fx-background-color: linear-gradient(to right, #34495e 0%, #2c3e50 100%);
+    -fx-text-fill: white;
+}
+
+/* 对话框中的TextField样式（统一深色主题） */
+.dialog-text-field {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+}
+
+.dialog-text-field:focused {
+    -fx-border-color: #34495e;
+    -fx-border-width: 2px;
+    -fx-effect: none;
+}
+
+/* 对话框样式 - 使用更通用的选择器 */
+.dialog-pane,
+.dialog-pane:root {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 20, 0, 0, 8);
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+    -fx-background-radius: 12px 12px 0px 0px;
+    -fx-padding: 20px;
+    -fx-effect: none;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-effect: none;
+}
+
+.dialog-pane .content {
+    -fx-background-color: #fafafa;
+    -fx-padding: 25px;
+    -fx-background-radius: 0px 0px 12px 12px;
+}
+
+.dialog-pane .button-bar {
+    -fx-background-color: #f5f5f5;
+    -fx-padding: 15px 25px;
+    -fx-background-radius: 0px 0px 12px 12px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px 0px 0px 0px;
+}
+
+.dialog-pane .button {
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px 25px;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-effect: none;
+}
+
+.dialog-pane .button:hover {
+    -fx-effect: none;
+    -fx-translate-y: -1px;
+}
+
+.dialog-pane .button:pressed {
+    -fx-effect: none;
+    -fx-translate-y: 0px;
+}
+
+.dialog-pane .button.default {
+    -fx-background-color: linear-gradient(to right, #667eea, #764ba2);
+    -fx-text-fill: white;
+}
+
+.dialog-pane .button.default:hover {
+    -fx-background-color: linear-gradient(to right, #5568d3, #6a3d8f);
+}
+
+.dialog-pane .button.cancel {
+    -fx-background-color: linear-gradient(to right, #95a5a6, #7f8c8d);
+    -fx-text-fill: white;
+}
+
+.dialog-pane .button.cancel:hover {
+    -fx-background-color: linear-gradient(to right, #7f8c8d, #707b7c);
+}
+
+/* Alert对话框样式 - 使用更通用的选择器 */
+.alert,
+.alert .dialog-pane {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 20, 0, 0, 8);
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+.alert .header-panel {
+    -fx-background-color: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+    -fx-background-radius: 12px 12px 0px 0px;
+    -fx-padding: 20px;
+}
+
+.alert .header-panel .label,
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-effect: none;
+}
+
+.alert .content,
+.dialog-pane .content {
+    -fx-background-color: #fafafa;
+    -fx-padding: 25px;
+    -fx-background-radius: 0px 0px 12px 12px;
+}
+
+.alert .button-bar,
+.dialog-pane .button-bar {
+    -fx-background-color: #f5f5f5;
+    -fx-padding: 15px 25px;
+    -fx-background-radius: 0px 0px 12px 12px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px 0px 0px 0px;
+}
+
+/* 对话框中的输入组件样式 */
+.dialog-pane .text-field,
+.dialog-pane .combo-box,
+.dialog-pane .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #d0d0d0;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+}
+
+.dialog-pane .text-field:focused,
+.dialog-pane .combo-box:focused,
+.dialog-pane .date-picker:focused {
+    -fx-border-color: #667eea;
+    -fx-border-width: 2px;
+    -fx-effect: none;
+}
+
+.dialog-pane .label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #2c3e50;
+}
+
+.dialog-pane .scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.dialog-pane .scroll-pane .viewport {
+    -fx-background-color: white;
+}
+
+/* 对话框中的表格样式 */
+.dialog-pane .table-view {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.dialog-pane .table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #667eea, #764ba2);
+}
+
+.dialog-pane .table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* 对话框中的列表视图样式 */
+.dialog-pane .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+/* 对话框中的面板样式 */
+.dialog-pane .panel {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: #e0e0e0;
+    -fx-padding: 15px;
+    -fx-effect: none;
+}
+
+/* 标签样式 */
+.label-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.label-subtitle {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #34495e;
+}
+
+/* 面板样式 */
+.panel {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: #e0e0e0;
+    -fx-padding: 15px;
+    -fx-effect: none;
+}
+
+.panel-header {
+    -fx-background-color: linear-gradient(to right, #f8f9fa, #e9ecef);
+    -fx-background-radius: 8px 8px 0px 0px;
+    -fx-padding: 10px 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* 滚动条样式 */
+.scroll-bar {
+    -fx-background-color: #f0f0f0;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #b0b0b0;
+    -fx-background-radius: 6px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #909090;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #f0f0f0;
+}
+
+/* 列表视图样式 */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.list-cell {
+    -fx-padding: 10px;
+}
+
+.list-cell:odd {
+    -fx-background-color: #f8f9fa;
+}
+
+.list-cell:selected {
+    -fx-background-color: linear-gradient(to right, #667eea, #764ba2);
+    -fx-text-fill: white;
+}
+
+.list-cell:hover {
+    -fx-background-color: #e8eaf6;
+}
+
+/* 分隔线样式 */
+.separator {
+    -fx-background-color: #e0e0e0;
+}
+
+/* 工具提示样式 */
+.tooltip {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 12px;
+}
+
+/* ---- 通用工具类（替代内联 setStyle，便于主题统一覆盖） ---- */
+.label-12 { -fx-font-size: 12px; }
+.label-14 { -fx-font-size: 14px; }
+.label-16-bold { -fx-font-size: 16px; -fx-font-weight: bold; }
+.label-bold-13 { -fx-font-size: 13px; -fx-font-weight: bold; }
+.label-dialog-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; }
+.label-info { -fx-font-size: 12px; -fx-text-fill: #7f8c8d; }
+.label-tip { -fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-font-style: italic; }
+.label-count { -fx-text-fill: #3498db; }
+.label-danger { -fx-font-size: 12px; -fx-text-fill: #e74c3c; -fx-font-weight: bold; }
+.label-warning-small { -fx-font-size: 12px; -fx-text-fill: #e67e22; }
+.label-success-small { -fx-font-size: 12px; -fx-text-fill: #27ae60; }
+.text-area-mono { -fx-font-family: 'Noto Sans SC Medium'; -fx-font-size: 12px; }
+.text-area-guide { -fx-font-size: 12px; -fx-font-family: 'Noto Sans SC Medium'; }
+.text-area-intro { -fx-font-size: 13px; -fx-font-family: 'Noto Sans SC Medium'; }
+.chart-export-toolbar { -fx-background-color: rgba(255, 255, 255, 0.1); }
+.sidebar-toggle-button { -fx-font-size: 20px; -fx-font-weight: bold; -fx-font-family: 'Noto Sans SC Medium'; }
+.text-field-readonly { -fx-background-color: #ecf0f1; }
+.settings-choice-button { -fx-font-size: 14px; }
+
+/* 自定义无边框对话框/窗口：圆角 + 阴影，去掉原生白色标题栏 */
+.dialog-pane {
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 18, 0, 0, 6);
+}
+.dialog-pane .header-panel {
+    -fx-background-radius: 10px 10px 0 0;
+    -fx-padding: 12px 14px 12px 16px;
+}
+.dialog-window-close, .custom-window-close {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 2px 8px 2px 8px;
+    -fx-cursor: hand;
+}
+.dialog-window-close:hover, .custom-window-close:hover {
+    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-background-radius: 6px;
+}
+.custom-window-root {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 20, 0, 0, 8);
+}
+.custom-window-titlebar {
+    -fx-background-color: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+    -fx-background-radius: 12px 12px 0 0;
+    -fx-padding: 10px 14px 10px 16px;
+}
+.custom-window-title {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+/* 表头文字统一白色（冷色调下表头深蓝底、原文字深色看不清） */
+.table-view .column-header .label,
+.dialog-pane .table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+}
+
+/* ---------- 现代扁平化细化（基础） ---------- */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e3e8f0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+.table-view .column-header-background {
+    -fx-background-color: #334155;
+    -fx-background-radius: 10px 10px 0 0;
+}
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-padding: 10px 12px;
+    -fx-size: 38px;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-cell-size: 34px;
+}
+.table-row-cell:odd {
+    -fx-background-color: #f8fafc;
+}
+.table-row-cell:hover {
+    -fx-background-color: #eef4ff;
+}
+.table-row-cell:selected {
+    -fx-background-color: #dbe7ff;
+    -fx-text-background-color: #1f2d3d;
+}
+.table-view .table-cell {
+    -fx-padding: 6px 12px;
+    -fx-text-fill: #2b3a4a;
+}
+.tab-pane .tab-header-background {
+    -fx-background-color: #e9edf3;
+}
+.tab-pane .tab-header-area {
+    -fx-background-color: #e9edf3;
+}
+.tab-pane .tab {
+    -fx-background-color: #dde4ee;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-padding: 8px 18px;
+}
+.tab-pane .tab .text {
+    -fx-fill: #45536b;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: #ffffff;
+}
+.tab-pane .tab:selected .text {
+    -fx-fill: #1f2d3d;
+}
+.tab-content-area {
+    -fx-background-color: #f4f6fb;
+}
+.panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e3e8f0;
+    -fx-border-radius: 8px;
+}
+.dialog-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e3e8f0;
+    -fx-border-radius: 8px;
+}
+.text-area, .text-field, .combo-box {
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-border-color: #dfe5ee;
+}
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #c3ccd9;
+    -fx-background-radius: 6px;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: #aab6c6;
+}
+
+/* Tab 内容区跟随页面底色（原规则写死白色） */
+.tab-pane .tab-content-area {
+    -fx-background-color: #f4f6fb;
+}
+
+/* 分析结果页顶部横向功能栏 */
+.analysis-toolbar {
+    -fx-background-color: transparent;
+}
+
+.analysis-toolbar-button {
+    -fx-font-size: 12px;
+    -fx-padding: 6px 12px;
+}
+
+/* 顶部紧凑菜单栏 */
+.app-menu-bar {
+    -fx-background-color: #2c3e50;
+    -fx-padding: 1px 6px 1px 6px;
+    -fx-min-height: 34px;
+}
+
+.app-menu-bar .menu > .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13px;
+}
+
+.app-menu-bar .menu:hover > .label,
+.app-menu-bar .menu:showing > .label {
+    -fx-text-fill: #ffffff;
+}
+
+/* 自定义无边框窗口顶部栏 */
+.app-top-bar {
+    -fx-background-color: #202020;
+    -fx-padding: 2px 8px 2px 8px;
+    -fx-min-height: 34px;
+    -fx-border-color: #333333;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.app-top-bar .app-menu-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.window-control-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e6e6e6;
+    -fx-font-size: 13px;
+    -fx-min-width: 34px;
+    -fx-min-height: 26px;
+    -fx-background-radius: 6px;
+    -fx-padding: 2px 8px;
+}
+
+.window-control-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+}
+
+.window-close-button:hover {
+    -fx-background-color: #e81123;
+    -fx-text-fill: #ffffff;
+}
+
+.sidebar-top-toggle {
+    -fx-font-size: 14px;
+}
+
+/* 训练分析页 */
+.analysis-sub-tabs {
+    -fx-tab-min-height: 30px;
+}
+
+.report-card {
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+    -fx-background-radius: 8px;
+    -fx-padding: 10px;
+    -fx-border-color: #c9d2dc;
+    -fx-border-radius: 8px;
+}
+
+/* AI 对话 */
+.chat-bubble {
+    -fx-background-radius: 12px;
+    -fx-padding: 9px 13px;
+    -fx-font-size: 13px;
+}
+
+.chat-bubble-user {
+    -fx-background-color: #4f7cf7;
+    -fx-text-fill: #ffffff;
+}
+
+.chat-bubble-ai {
+    -fx-background-color: rgba(31, 45, 61, 0.08);
+    -fx-text-fill: #1f2d3d;
+}
+
+.chat-scroll {
+    -fx-background-color: transparent;
+}
+
+.chat-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.chat-plus-button {
+    -fx-font-size: 16px;
+    -fx-padding: 6px 10px;
+    -fx-min-width: 38px;
+    -fx-background-color: #4a5058;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 6px;
+}
+
+.chat-plus-button .label {
+    -fx-text-fill: #ffffff;
+}
+
+.chat-plus-button .arrow {
+    -fx-background-color: #ffffff;
+}
+
+.sidebar-brand {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 4px 2px;
+}
+
+/* 报告板块/时间范围可收起配置栏（与正文同字号、紧凑） */
+.report-config-pane {
+    -fx-font-size: 12px;
+}
+
+.report-config-pane > .title {
+    -fx-font-size: 12px;
+    -fx-padding: 1px 8px;
+    -fx-background-radius: 6px;
+}
+
+.report-config-pane > .title > .arrow-button {
+    -fx-padding: 0 4px 0 0;
+}
+
+.report-config-pane > .title > .arrow-button > .arrow {
+    -fx-padding: 2px 3px;
+}
+
+.report-config-pane > .content {
+    -fx-padding: 3px 6px 5px 6px;
+}
+
+.report-config-pane .check-box,
+.report-config-pane .radio-button {
+    -fx-font-size: 12px;
+    -fx-padding: 1px 0;
+}
+
+.report-config-pane .check-box > .box {
+    -fx-padding: 3px;
+    -fx-background-radius: 2px;
+}
+
+.report-config-pane .radio-button > .radio {
+    -fx-padding: 2px;
+}
+
+.report-config-pane .radio-button > .radio > .dot {
+    -fx-padding: 2px;
+}
+
+.report-config-pane .date-picker {
+    -fx-font-size: 12px;
+    -fx-pref-width: 108px;
+}
+
+.report-config-pane .date-picker > .text-field {
+    -fx-font-size: 12px;
+    -fx-padding: 1px 4px;
+}
+
+.report-config-pane .date-picker > .arrow-button {
+    -fx-padding: 0 4px;
+}
+
+.report-config-pane .date-picker > .arrow-button > .arrow {
+    -fx-padding: 2px;
+}
+
+/* 紧凑的训练分析二级标签 */
+.analysis-sub-tabs {
+    -fx-tab-min-height: 22px;
+    -fx-tab-max-height: 24px;
+}
+
+.analysis-sub-tabs > .tab-header-area {
+    -fx-padding: 0;
+}
+
+.analysis-sub-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.analysis-sub-tabs .tab {
+    -fx-padding: 1px 10px;
+    -fx-font-size: 12px;
+    -fx-background-radius: 6px;
+}
+
+.analysis-sub-tabs .tab .tab-label {
+    -fx-font-size: 12px;
+}
+
+.config-toggle-button {
+    -fx-font-size: 12px;
+    -fx-padding: 2px 8px;
+}
+
+/* AI 分析（仿 DeepSeek 布局） */
+.ai-chat-root {
+    -fx-background-color: transparent;
+}
+
+.ai-history-pane {
+    -fx-background-color: rgba(0, 0, 0, 0.06);
+    -fx-padding: 10px;
+    -fx-spacing: 8px;
+}
+
+.ai-new-chat {
+    -fx-background-color: rgba(0, 0, 0, 0.08);
+    -fx-background-radius: 16px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+    -fx-text-fill: -fx-text-base-color;
+    -fx-cursor: hand;
+}
+
+.ai-new-chat:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.14);
+}
+
+.ai-history-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 4px 2px 0 2px;
+}
+
+.ai-history-group {
+    -fx-font-size: 12px;
+    -fx-opacity: 0.65;
+    -fx-padding: 8px 2px 2px 2px;
+}
+
+.ai-history-empty {
+    -fx-font-size: 12px;
+    -fx-opacity: 0.6;
+    -fx-padding: 6px 2px;
+}
+
+.ai-history-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-padding: 5px 8px;
+    -fx-font-size: 12px;
+    -fx-text-fill: -fx-text-base-color;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.ai-history-item:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.07);
+}
+
+.ai-history-item-active {
+    -fx-background-color: rgba(79, 124, 247, 0.16);
+}
+
+.ai-history-scroll {
+    -fx-background-color: transparent;
+}
+
+.ai-history-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.ai-chat-main {
+    -fx-padding: 8px 10px;
+}
+
+.ai-welcome-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.ai-welcome-sub {
+    -fx-font-size: 12px;
+    -fx-opacity: 0.7;
+}
+
+.ai-messages-scroll {
+    -fx-background-color: transparent;
+}
+
+.ai-messages-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.ai-input-card {
+    -fx-background-color: rgba(0, 0, 0, 0.07);
+    -fx-background-radius: 16px;
+    -fx-padding: 8px 12px;
+}
+
+.ai-plus-button {
+    -fx-background-color: transparent;
+    -fx-font-size: 20px;
+    -fx-text-fill: -fx-text-base-color;
+    -fx-padding: 4px 8px;
+}
+
+.ai-plus-button .label {
+    -fx-text-fill: -fx-text-base-color;
+    -fx-padding: 0 2 0 0;
+}
+
+.ai-plus-button > .arrow-button {
+    -fx-padding: 0;
+}
+
+.ai-plus-button > .arrow-button > .arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-shape: " ";
+}
+
+.ai-input-area {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 13px;
+}
+
+.ai-input-area .content {
+    -fx-background-color: transparent;
+}
+
+.ai-send-button {
+    -fx-background-color: #4f7cf7;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 16px;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+}
+
+.ai-send-button:hover {
+    -fx-background-color: #3f69e0;
+}
+
+.ai-sidebar-toggle {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-base-color;
+    -fx-font-size: 16px;
+    -fx-padding: 2px 8px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.ai-sidebar-toggle:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.08);
+}
+
+.chat-thinking {
+    -fx-opacity: 0.7;
+    -fx-font-style: italic;
+}
+
+/* AI 回复的 Markdown 渲染（不展示原始标记） */
+.chat-md-text {
+    -fx-fill: #1f2d3d;
+    -fx-font-size: 13px;
+}
+
+.chat-md-bold {
+    -fx-fill: #1f2d3d;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.chat-md-heading {
+    -fx-fill: #1f2d3d;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.chat-md-code {
+    -fx-fill: #6a3d9a;
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-font-size: 12px;
+}
+
+.chat-md-muted {
+    -fx-fill: #6b7785;
+    -fx-font-size: 12px;
+}
+
+.ai-attachment-row {
+    -fx-padding: 0 48px 4px 48px;
+}
+
+.ai-attachment-label {
+    -fx-font-size: 12px;
+    -fx-opacity: 0.85;
+}
+
+.ai-attachment-remove {
+    -fx-background-color: transparent;
+    -fx-font-size: 14px;
+    -fx-padding: 0 4px;
+    -fx-cursor: hand;
+}
+
+.plan-page-scroll {
+    -fx-background-color: transparent;
+}
+
+.plan-page-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.diet-record-scroll {
+    -fx-background-color: transparent;
+}
+
+.diet-record-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.today-card {
+    -fx-background-color: rgba(0, 0, 0, 0.05);
+    -fx-background-radius: 8px;
+    -fx-border-color: rgba(0, 0, 0, 0.10);
+    -fx-border-radius: 8px;
+}
+
+.training-sub-tabs {
+    -fx-tab-min-height: 28px;
+    -fx-tab-max-height: 32px;
+}
+
+.sidebar-tools-label {
+    -fx-text-fill: rgba(255, 255, 255, 0.55);
+    -fx-font-size: 12px;
+    -fx-padding: 4px 0 0 2px;
+}
+
+.ai-undo-button {
+    -fx-font-size: 12px;
+    -fx-padding: 2px 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.08);
+    -fx-background-radius: 8px;
+}
+
+.ai-history-more {
+    -fx-font-size: 12px;
+    -fx-padding: 2px 5px;
+    -fx-background-color: transparent;
+    -fx-text-fill: #8a8f99;
+}

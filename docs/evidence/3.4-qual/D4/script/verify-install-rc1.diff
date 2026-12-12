@@ -1,0 +1,337 @@
+﻿diff --git a/scripts/release/verify-install-rc1.ps1 b/scripts/release/verify-install-rc1.ps1
+index 3c364d4..e8c8863 100644
+--- a/scripts/release/verify-install-rc1.ps1
++++ b/scripts/release/verify-install-rc1.ps1
+@@ -1,6 +1,9 @@
+ ﻿#requires -Version 5.1
+ <#
+-  verify-install-rc1.ps1 - independent Windows install/upgrade/uninstall acceptance for 3.4 RC1.
++  verify-install-rc1.ps1 - independent Windows install/upgrade/uninstall acceptance for a 3.4
++  from-MSI -> to-MSI pair (used for RC1 -> RC2 in D4). -DevMsi is the "from" MSI and -Rc1Msi is
++  the "to" MSI (historical parameter names); release jar names and expected versions are derived
++  from each MSI file name and ProductVersion.
+ 
+   Mode A (outer, admin): creates a temporary local Windows user, runs the MSI install/upgrade/
+   uninstall as that user through worker-mode invocations of this same script, drives the app's
+@@ -21,6 +24,7 @@ param(
+   [switch]$KeepUser,
+   [switch]$SkipUserCreation,
+   [switch]$SkipUi,
++  [string]$SkipUiReason = '',
+   [string]$WorkerOp = '',
+   [string]$Msi = '',
+   [string]$Log = '',
+@@ -102,6 +106,60 @@ function Get-MsiProperties([string]$msiPath) {
+   return $result
+ }
+ 
++function Get-ReleaseArtifact([string]$msiPath) {
++  $dir = Split-Path -Parent $msiPath
++  $msiName = Split-Path -Leaf $msiPath
++  $expectedJarName = $msiName -replace '-user\.msi$', '.jar'
++  $candidates = @(Get-ChildItem -LiteralPath $dir -File -Filter 'FitnessAnalyzer-*.jar' -ErrorAction SilentlyContinue)
++  $jar = $candidates | Where-Object { $_.Name -eq $expectedJarName } | Select-Object -First 1
++  if (-not $jar -and $candidates.Count -eq 1) { $jar = $candidates[0] }
++  if (-not $jar) { throw ('cannot derive the release jar for ' + $msiPath + ' (expected ' + $expectedJarName + ')') }
++  $sums = @{}
++  $sumsPath = Join-Path $dir 'SHA256SUMS.txt'
++  if (Test-Path $sumsPath) {
++    foreach ($line in (Get-Content -LiteralPath $sumsPath -Encoding UTF8)) {
++      if ($line -match '^([0-9a-fA-F]{64})\s+\*?(.+)$') { $sums[$matches[2].Trim()] = $matches[1].ToLowerInvariant() }
++    }
++  }
++  $msiSha = (Get-FileHash -LiteralPath $msiPath -Algorithm SHA256).Hash.ToLowerInvariant()
++  $jarSha = (Get-FileHash -LiteralPath $jar.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
++  $msiHashMatchesSums = $null
++  if ($sums.ContainsKey($msiName)) { $msiHashMatchesSums = ($sums[$msiName] -eq $msiSha) }
++  $jarHashMatchesSums = $null
++  if ($sums.ContainsKey($jar.Name)) { $jarHashMatchesSums = ($sums[$jar.Name] -eq $jarSha) }
++  return [pscustomobject]@{ dir = $dir; msiName = $msiName; msiSha256 = $msiSha; jarName = $jar.Name; jarPath = $jar.FullName; jarSha256 = $jarSha; expectedJarName = $expectedJarName; jarNameMatchesMsi = ($jar.Name -eq $expectedJarName); sumsPath = $sumsPath; msiHashMatchesSums = $msiHashMatchesSums; jarHashMatchesSums = $jarHashMatchesSums }
++}
++function ConvertTo-NormalizedVersion([string]$value) {
++  try {
++    $v = [version]$value
++    if ($v.Build -ge 0) { return ($v.Major.ToString() + '.' + $v.Minor.ToString() + '.' + $v.Build.ToString()) }
++    return ($v.Major.ToString() + '.' + $v.Minor.ToString())
++  } catch { return $null }
++}
++function Get-InstalledAppInfo([string]$profile) {
++  $dir = Join-Path $profile 'AppData\Local\FitnessAnalyzer'
++  $exe = Join-Path $dir 'FitnessAnalyzer.exe'
++  $exePresent = Test-Path $exe
++  $exeVersion = $null
++  if ($exePresent) { $exeVersion = (Get-Item $exe).VersionInfo.FileVersion }
++  $jar = $null
++  $appDir = Join-Path $dir 'app'
++  if (Test-Path $appDir) { $jar = Get-ChildItem -LiteralPath $appDir -File -Filter 'FitnessAnalyzer-*.jar' -ErrorAction SilentlyContinue | Select-Object -First 1 }
++  $jarName = $null
++  $jarSha256 = $null
++  if ($jar) { $jarName = $jar.Name; $jarSha256 = (Get-FileHash -LiteralPath $jar.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
++  return [pscustomobject]@{ dir = $dir; exePresent = $exePresent; exeVersion = $exeVersion; jarName = $jarName; jarSha256 = $jarSha256 }
++}
++function Get-DirectoryFingerprint([string]$path) {
++  if (-not (Test-Path $path)) { return @() }
++  $items = @()
++  foreach ($f in (Get-ChildItem -LiteralPath $path -Recurse -File -ErrorAction SilentlyContinue | Sort-Object FullName)) {
++    $rel = $f.FullName.Substring($path.Length).TrimStart('\')
++    $items += ($rel + '|' + $f.Length + '|' + (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant())
++  }
++  return $items
++}
++
+ function Get-UiaWindows {
+   Add-Type -AssemblyName UIAutomationClient
+   Add-Type -AssemblyName UIAutomationTypes
+@@ -288,20 +346,30 @@ $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+ $workDir = Join-Path $Root ('.runtime-tmp\rc1\accept-' + $stamp)
+ New-Item -ItemType Directory -Force $workDir | Out-Null
+ $script:WorkDir = $workDir
+-if (-not $DevMsi) { $DevMsi = Join-Path $Root 'dist\release-3.4-dev\FitnessAnalyzer-3.4.0-dev-user.msi' }
+-if (-not $Rc1Msi) { $Rc1Msi = Join-Path $Root 'dist\release-3.4-rc1\FitnessAnalyzer-3.4.1-rc1-user.msi' }
++if (-not $DevMsi) { $DevMsi = Join-Path $Root 'dist\release-3.4-rc1\FitnessAnalyzer-3.4.1-rc1-user.msi' }
++if (-not $Rc1Msi) { $Rc1Msi = Join-Path $Root 'dist\release-3.4-rc2\FitnessAnalyzer-3.4.2-rc2-user.msi' }
++$fromMsi = $DevMsi
++$toMsi = $Rc1Msi
++$skipReason = $SkipUiReason
++if (-not $skipReason) { $skipReason = 'SkipUi: GUI automation disabled for this run.' }
+ $reportPath = Join-Path $workDir 'acceptance-report.json'
+-$report = [ordered]@{ schemaVersion = 1; kind = 'rc1-install-upgrade-acceptance'; timestamp = (Get-Date).ToString('o'); host = $env:COMPUTERNAME; os = [System.Environment]::OSVersion.VersionString; devMsi = $DevMsi; rc1Msi = $Rc1Msi; devMsiSha256 = $null; rc1MsiSha256 = $null; user = $UserName; pass = $false; checks = [ordered]@{}; limitations = @(); cleanup = [ordered]@{} }
++$report = [ordered]@{ schemaVersion = 2; kind = 'install-upgrade-uninstall-acceptance'; timestamp = (Get-Date).ToString('o'); host = $env:COMPUTERNAME; os = [System.Environment]::OSVersion.VersionString; fromMsi = $fromMsi; toMsi = $toMsi; fromMsiSha256 = $null; toMsiSha256 = $null; fromVersion = $null; toVersion = $null; uiMode = 'full'; user = $UserName; pass = $false; checks = [ordered]@{}; limitations = @(); cleanup = [ordered]@{} }
++if ($SkipUi) { $report.uiMode = 'skip' }
+ try {
+-  foreach ($msiPath in @($DevMsi, $Rc1Msi)) { if (-not (Test-Path $msiPath)) { throw ('MSI missing: ' + $msiPath) } }
+-  $report.devMsiSha256 = (Get-FileHash -LiteralPath $DevMsi -Algorithm SHA256).Hash.ToLowerInvariant()
+-  $report.rc1MsiSha256 = (Get-FileHash -LiteralPath $Rc1Msi -Algorithm SHA256).Hash.ToLowerInvariant()
+-  $rc1Sums = Join-Path (Split-Path -Parent $Rc1Msi) 'SHA256SUMS.txt'
+-  if (Test-Path $rc1Sums) {
+-    $name = Split-Path -Leaf $Rc1Msi
+-    $line = Select-String -LiteralPath $rc1Sums -Pattern ([regex]::Escape($name)) | Select-Object -First 1
+-    if ($line) { $expected = ($line.Line -split '\s+')[0]; $report.checks.rc1MsiHashMatchesSums = ($expected -eq $report.rc1MsiSha256) } else { $report.checks.rc1MsiHashMatchesSums = $false }
+-  }
++  foreach ($msiPath in @($fromMsi, $toMsi)) { if (-not (Test-Path $msiPath)) { throw ('MSI missing: ' + $msiPath) } }
++  $fromArtifact = Get-ReleaseArtifact $fromMsi
++  $toArtifact = Get-ReleaseArtifact $toMsi
++  $report.fromMsiSha256 = $fromArtifact.msiSha256
++  $report.toMsiSha256 = $toArtifact.msiSha256
++  $report.checks.releaseArtifacts = [ordered]@{ from = $fromArtifact; to = $toArtifact }
++  $report.checks.fromMsiHashMatchesSums = $fromArtifact.msiHashMatchesSums
++  $report.checks.toMsiHashMatchesSums = $toArtifact.msiHashMatchesSums
++  $report.checks.releaseJarHashMatchesSums = ($fromArtifact.jarHashMatchesSums -eq $true -and $toArtifact.jarHashMatchesSums -eq $true)
++  $report.checks.releaseJarNameMatchesMsi = ($fromArtifact.jarNameMatchesMsi -eq $true -and $toArtifact.jarNameMatchesMsi -eq $true)
++  $report.checks.releaseJarShaDiffers = ($fromArtifact.jarSha256 -ne $toArtifact.jarSha256)
++  $report.realAppDataPath = Join-Path $env:APPDATA 'FitnessAnalyzer'
++  $report.realAppDataExistedBefore = Test-Path $report.realAppDataPath
++  $realAppDataBefore = @(Get-DirectoryFingerprint $report.realAppDataPath)
+   $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
+   if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'this acceptance script must run elevated to create a temporary local user' }
+   if ($SkipUserCreation) { throw 'SkipUserCreation is not supported for a real independent-user acceptance run' }
+@@ -318,60 +386,74 @@ try {
+ 
+   $probe = Invoke-Worker 'probe'
+   $report.checks.probe = $probe.data; if ($probe.exitCode -ne 0) { throw 'temp user probe failed' }
+-  $devMsiProps = Get-MsiProperties $DevMsi
+-  $rc1MsiProps = Get-MsiProperties $Rc1Msi
++  $fromMsiProps = Get-MsiProperties $fromMsi
++  $toMsiProps = Get-MsiProperties $toMsi
++  $fromMsiVersion = $fromMsiProps['ProductVersion']
++  $toMsiVersion = $toMsiProps['ProductVersion']
++  $fromProductCode = $fromMsiProps['ProductCode']
++  $toProductCode = $toMsiProps['ProductCode']
++  $report.fromVersion = $fromMsiVersion
++  $report.toVersion = $toMsiVersion
+   $report.checks.msiMetadata = [ordered]@{
+-    dev = [ordered]@{ productVersion = $devMsiProps['ProductVersion']; productCode = $devMsiProps['ProductCode']; upgradeCode = $devMsiProps['UpgradeCode'] }
+-    rc1 = [ordered]@{ productVersion = $rc1MsiProps['ProductVersion']; productCode = $rc1MsiProps['ProductCode']; upgradeCode = $rc1MsiProps['UpgradeCode'] }
+-    sameUpgradeCode = ($devMsiProps['UpgradeCode'] -eq $rc1MsiProps['UpgradeCode'])
+-    productCodeChanged = ($devMsiProps['ProductCode'] -ne $rc1MsiProps['ProductCode'])
+-    rc1VersionIsGreater = ([version]$rc1MsiProps['ProductVersion'] -gt [version]$devMsiProps['ProductVersion'])
++    from = [ordered]@{ productVersion = $fromMsiVersion; productCode = $fromProductCode; upgradeCode = $fromMsiProps['UpgradeCode']; jarName = $fromArtifact.jarName; jarSha256 = $fromArtifact.jarSha256 }
++    to = [ordered]@{ productVersion = $toMsiVersion; productCode = $toProductCode; upgradeCode = $toMsiProps['UpgradeCode']; jarName = $toArtifact.jarName; jarSha256 = $toArtifact.jarSha256 }
++    sameUpgradeCode = ($fromMsiProps['UpgradeCode'] -eq $toMsiProps['UpgradeCode'])
++    productCodeChanged = ($fromProductCode -ne $toProductCode)
++    toVersionIsGreater = ([version]$toMsiVersion -gt [version]$fromMsiVersion)
+   }
+   Write-Output ('[verify] worker profile: ' + $probe.data.profile)
+   $dataDir = Join-Path $workDir 'data-rc1'
+   New-Item -ItemType Directory -Force $dataDir | Out-Null
+   $dataDirForUser = $dataDir
+ 
+-  Write-Output '[verify] installing 3.4-dev MSI as temp user'
+-  $devInstall = Invoke-Worker 'install' @{ Msi = $DevMsi }
+-  $report.checks.devInstall = $devInstall.data
+-  if ($devInstall.exitCode -ne 0) { throw ('3.4-dev MSI install failed: exit ' + $devInstall.exitCode) }
+-  $devVersion = $devInstall.data.exeVersion
+-  $devProductCode = $devMsiProps['ProductCode']
++  Write-Output ('[verify] installing from MSI (' + $fromMsiVersion + ') as temp user')
++  $fromInstall = Invoke-Worker 'install' @{ Msi = $fromMsi }
++  $report.checks.fromInstall = $fromInstall.data
++  if ($fromInstall.exitCode -ne 0) { throw ('from MSI install failed: exit ' + $fromInstall.exitCode) }
++  $fromExeVersion = $fromInstall.data.exeVersion
++  $fromInstalled = Get-InstalledAppInfo $probe.data.profile
++  $report.checks.fromInstalledApp = [ordered]@{ dir = $fromInstalled.dir; exePresent = $fromInstalled.exePresent; exeVersion = $fromInstalled.exeVersion; jarName = $fromInstalled.jarName; jarSha256 = $fromInstalled.jarSha256; releaseJarName = $fromArtifact.jarName; releaseJarSha256 = $fromArtifact.jarSha256; jarMatchesRelease = ($fromInstalled.jarSha256 -and $fromInstalled.jarSha256 -eq $fromArtifact.jarSha256) }
+ 
+   $snapshotBefore = @()
+   if (-not $SkipUi) {
+-    Write-Output '[verify] first launch of installed 3.4-dev (isolated data dir, UI automation)'
+-    $devRun = Invoke-Worker 'launch-first-run' @{ DataDir = $dataDirForUser }
+-    $report.checks.devFirstRun = $devRun.data
+-    if ($devRun.exitCode -ne 0) { $report.limitations += '3.4-dev first launch did not reach the main UI; upgrade path is still tested, but the baseline first-run UI could not be fully exercised.' }
+-    $snapshotBefore = @($devRun.data.snapshot)
++    Write-Output ('[verify] first launch of installed ' + $fromMsiVersion + ' (isolated data dir, UI automation)')
++    $fromRun = Invoke-Worker 'launch-first-run' @{ DataDir = $dataDirForUser }
++    $report.checks.fromFirstRun = $fromRun.data
++    if ($fromRun.exitCode -ne 0) { $report.limitations += ('from-version first launch (' + $fromMsiVersion + ') did not reach the main UI; the upgrade path is still tested but the baseline first-run UI could not be fully exercised.') }
++    $snapshotBefore = @($fromRun.data.snapshot)
+   } else {
+     Write-Output '[verify] SkipUi: creating isolated data marker and snapshot without launching the app'
+     Set-Content -LiteralPath (Join-Path $dataDirForUser 'rc1-acceptance-marker.txt') -Value ('rc1-acceptance ' + (Get-Date).ToString('o')) -Encoding UTF8
+     $snapshotBefore = @(Get-DataSnapshot $dataDirForUser)
+-    $report.checks.devFirstRun = [ordered]@{ skipped = $true; reason = 'SkipUi: GUI automation disabled for the temporary non-interactive user; UI verified separately in the current interactive session.'; markerPresent = (Test-Path (Join-Path $dataDirForUser 'rc1-acceptance-marker.txt')); snapshot = $snapshotBefore }
++    $report.checks.fromFirstRun = [ordered]@{ skipped = $true; reason = $skipReason; markerPresent = (Test-Path (Join-Path $dataDirForUser 'rc1-acceptance-marker.txt')); snapshot = $snapshotBefore }
+   }
+ 
+-  Write-Output '[verify] installing RC1 MSI (upgrade) as temp user'
+-  $rc1Install = Invoke-Worker 'install' @{ Msi = $Rc1Msi }
+-  $report.checks.rc1Install = $rc1Install.data
+-  if ($rc1Install.exitCode -ne 0) { throw ('RC1 MSI upgrade failed: exit ' + $rc1Install.exitCode) }
+-  $rc1Version = $rc1Install.data.exeVersion
+-  $rc1ProductCode = $rc1MsiProps['ProductCode']
+-  $upgradeLogEvidence = [ordered]@{ logPath = $rc1Install.data.logPath; devProductCodeMentioned = $false; rc1ProductCodeMentioned = $false; removeExistingProducts = $false; installCompleted = $false }
+-  if ($rc1Install.data.logPath -and (Test-Path $rc1Install.data.logPath)) {
+-    $upgradeLogEvidence.devProductCodeMentioned = [bool](Select-String -LiteralPath $rc1Install.data.logPath -SimpleMatch $devProductCode -ErrorAction SilentlyContinue | Select-Object -First 1)
+-    $upgradeLogEvidence.rc1ProductCodeMentioned = [bool](Select-String -LiteralPath $rc1Install.data.logPath -SimpleMatch $rc1ProductCode -ErrorAction SilentlyContinue | Select-Object -First 1)
+-    $upgradeLogEvidence.removeExistingProducts = [bool](Select-String -LiteralPath $rc1Install.data.logPath -Pattern 'RemoveExistingProducts' -ErrorAction SilentlyContinue | Select-Object -First 1)
+-    $upgradeLogEvidence.installCompleted = [bool](Select-String -LiteralPath $rc1Install.data.logPath -Pattern 'Installation completed successfully|installation completed successfully' -ErrorAction SilentlyContinue | Select-Object -First 1)
++  Write-Output ('[verify] installing to MSI (' + $toMsiVersion + ', upgrade) as temp user')
++  $toInstall = Invoke-Worker 'install' @{ Msi = $toMsi }
++  $report.checks.toInstall = $toInstall.data
++  if ($toInstall.exitCode -ne 0) { throw ('to MSI upgrade failed: exit ' + $toInstall.exitCode) }
++  $toExeVersion = $toInstall.data.exeVersion
++  $upgradeLogEvidence = [ordered]@{ logPath = $toInstall.data.logPath; fromProductCodeMentioned = $false; toProductCodeMentioned = $false; removeExistingProducts = $false; installCompleted = $false }
++  if ($toInstall.data.logPath -and (Test-Path $toInstall.data.logPath)) {
++    $upgradeLogEvidence.fromProductCodeMentioned = [bool](Select-String -LiteralPath $toInstall.data.logPath -SimpleMatch $fromProductCode -ErrorAction SilentlyContinue | Select-Object -First 1)
++    $upgradeLogEvidence.toProductCodeMentioned = [bool](Select-String -LiteralPath $toInstall.data.logPath -SimpleMatch $toProductCode -ErrorAction SilentlyContinue | Select-Object -First 1)
++    $upgradeLogEvidence.removeExistingProducts = [bool](Select-String -LiteralPath $toInstall.data.logPath -Pattern 'RemoveExistingProducts' -ErrorAction SilentlyContinue | Select-Object -First 1)
++    $upgradeLogEvidence.installCompleted = [bool](Select-String -LiteralPath $toInstall.data.logPath -Pattern 'Installation completed successfully|installation completed successfully' -ErrorAction SilentlyContinue | Select-Object -First 1)
+   }
+   $report.checks.msiUpgradeLog = $upgradeLogEvidence
+-  $report.checks.versionTransition = @{ dev = $devVersion; rc1 = $rc1Version; devProductCode = $devProductCode; rc1ProductCode = $rc1ProductCode; productCodeChanged = ($devProductCode -ne $rc1ProductCode); devExeVersion = $devVersion; rc1ExeVersion = $rc1Version; exeVersionChanged = ($devVersion -eq '3.4.0' -and $rc1Version -eq '3.4.1') }
+-  if ($devProductCode -eq $rc1ProductCode) { throw 'RC1 ProductCode equals 3.4-dev ProductCode; MajorUpgrade would be invalid' }
+-  if ($devVersion -eq $rc1Version) { throw 'installed exe version did not change after RC1 upgrade' }
++  $fromExeNormalized = ConvertTo-NormalizedVersion $fromExeVersion
++  $toExeNormalized = ConvertTo-NormalizedVersion $toExeVersion
++  $fromMsiNormalized = ConvertTo-NormalizedVersion $fromMsiVersion
++  $toMsiNormalized = ConvertTo-NormalizedVersion $toMsiVersion
++  $fromExeMatchesMsi = ($fromExeNormalized -ne $null -and $fromExeNormalized -eq $fromMsiNormalized)
++  $toExeMatchesMsi = ($toExeNormalized -ne $null -and $toExeNormalized -eq $toMsiNormalized)
++  $report.checks.versionTransition = [ordered]@{ fromMsiVersion = $fromMsiVersion; toMsiVersion = $toMsiVersion; fromExeVersion = $fromExeVersion; toExeVersion = $toExeVersion; fromExeMatchesMsi = $fromExeMatchesMsi; toExeMatchesMsi = $toExeMatchesMsi; exeVersionChanged = ($fromExeNormalized -ne $toExeNormalized -and $fromExeMatchesMsi -and $toExeMatchesMsi); fromProductCode = $fromProductCode; toProductCode = $toProductCode; productCodeChanged = ($fromProductCode -ne $toProductCode) }
++  if ($fromProductCode -eq $toProductCode) { throw 'to-MSI ProductCode equals from-MSI ProductCode; MajorUpgrade would be invalid' }
++  if ($fromExeNormalized -eq $toExeNormalized) { throw 'installed exe version did not change after the upgrade' }
++  if (-not $fromExeMatchesMsi) { throw ('installed from-version exe ' + $fromExeVersion + ' does not match MSI ProductVersion ' + $fromMsiVersion) }
++  if (-not $toExeMatchesMsi) { throw ('installed to-version exe ' + $toExeVersion + ' does not match MSI ProductVersion ' + $toMsiVersion) }
+ 
+-  Write-Output '[verify] data snapshot after upgrade, before RC1 launch'
++  Write-Output '[verify] data snapshot after upgrade, before to-version launch'
+   $snapshotAfter = @(Get-DataSnapshot $dataDirForUser)
+   $report.checks.dataAfterUpgrade = [ordered]@{ snapshot = $snapshotAfter; markerPresent = (Test-Path (Join-Path $dataDirForUser 'rc1-acceptance-marker.txt')) }
+   $snapshotMatch = $false
+@@ -381,38 +463,36 @@ try {
+     $snapshotMatch = ($before -eq $after)
+   }
+   $report.checks.dataPreservedAcrossUpgrade = $snapshotMatch
+-  $installedApp = [ordered]@{}
+-  if ($probe.data.profile) {
+-    $installedDir = Join-Path $probe.data.profile 'AppData\Local\FitnessAnalyzer'
+-    $installedJar = Join-Path $installedDir 'app\FitnessAnalyzer-3.3.0.jar'
+-    $installedExe = Join-Path $installedDir 'FitnessAnalyzer.exe'
+-    $installedApp.dir = $installedDir
+-    $installedApp.exeVersion = if (Test-Path $installedExe) { (Get-Item $installedExe).VersionInfo.FileVersion } else { $null }
+-    $installedApp.jarSha256 = if (Test-Path $installedJar) { (Get-FileHash -LiteralPath $installedJar -Algorithm SHA256).Hash.ToLowerInvariant() } else { $null }
+-    $releaseJar = Join-Path (Split-Path -Parent $Rc1Msi) 'FitnessAnalyzer-3.4.1-rc1.jar'
+-    $installedApp.releaseJarSha256 = if (Test-Path $releaseJar) { (Get-FileHash -LiteralPath $releaseJar -Algorithm SHA256).Hash.ToLowerInvariant() } else { $null }
+-    $installedApp.jarMatchesRelease = ($installedApp.jarSha256 -and $installedApp.jarSha256 -eq $installedApp.releaseJarSha256)
+-  }
+-  $report.checks.installedAppAfterUpgrade = $installedApp
++  $toInstalled = Get-InstalledAppInfo $probe.data.profile
++  $fromJarMatchesRelease = ($fromInstalled.jarSha256 -and $fromInstalled.jarSha256 -eq $fromArtifact.jarSha256)
++  $toJarMatchesRelease = ($toInstalled.jarSha256 -and $toInstalled.jarSha256 -eq $toArtifact.jarSha256)
++  $jarPayloadChanged = ($fromInstalled.jarSha256 -and $toInstalled.jarSha256 -and $fromInstalled.jarSha256 -ne $toInstalled.jarSha256)
++  $report.checks.installedAppAfterUpgrade = [ordered]@{ dir = $toInstalled.dir; exeVersion = $toInstalled.exeVersion; jarName = $toInstalled.jarName; jarSha256 = $toInstalled.jarSha256; releaseJarName = $toArtifact.jarName; releaseJarSha256 = $toArtifact.jarSha256; jarMatchesRelease = $toJarMatchesRelease; fromInstalledJarSha256 = $fromInstalled.jarSha256; fromReleaseJarSha256 = $fromArtifact.jarSha256; fromJarMatchesRelease = $fromJarMatchesRelease; jarPayloadChanged = $jarPayloadChanged }
+ 
+-  $rc1Run = [pscustomobject]@{ exitCode = 0; data = [ordered]@{ skipped = $true } }
++  $toRun = [pscustomobject]@{ exitCode = 0; data = [ordered]@{ skipped = $true } }
+   if (-not $SkipUi) {
+-    Write-Output '[verify] launching upgraded RC1 (existing workspace, same data dir)'
+-    $rc1Run = Invoke-Worker 'launch-existing' @{ DataDir = $dataDirForUser }
+-    $report.checks.rc1FirstRun = $rc1Run.data
+-    if ($rc1Run.exitCode -ne 0) { throw 'RC1 launch did not reach the main UI' }
++    Write-Output '[verify] launching upgraded to-version (existing workspace, same data dir)'
++    $toRun = Invoke-Worker 'launch-existing' @{ DataDir = $dataDirForUser }
++    $report.checks.toFirstRun = $toRun.data
++    if ($toRun.exitCode -ne 0) { throw 'upgraded app launch did not reach the main UI' }
+   } else {
+-    $report.checks.rc1FirstRun = [ordered]@{ skipped = $true; reason = 'SkipUi: see docs for the current-interactive-session isolated-data-dir UI run.' }
++    $report.checks.toFirstRun = [ordered]@{ skipped = $true; reason = $skipReason }
+   }
+ 
+-  Write-Output '[verify] uninstalling RC1 as temp user'
+-  $uninstall = Invoke-Worker 'uninstall' @{ DataDir = $dataDirForUser; ProductCode = $rc1ProductCode }
++  Write-Output '[verify] uninstalling to-version as temp user'
++  $uninstall = Invoke-Worker 'uninstall' @{ DataDir = $dataDirForUser; ProductCode = $toProductCode }
+   $report.checks.uninstall = $uninstall.data
+-  if ($uninstall.exitCode -ne 0) { throw ('RC1 uninstall failed: exit ' + $uninstall.exitCode) }
++  if ($uninstall.exitCode -ne 0) { throw ('uninstall failed: exit ' + $uninstall.exitCode) }
++
++  $realAppDataAfter = @(Get-DirectoryFingerprint $report.realAppDataPath)
++  $report.realAppDataFileCount = @($realAppDataBefore).Count
++  $report.realAppDataUntouched = ((@($realAppDataBefore) -join ';') -eq (@($realAppDataAfter) -join ';'))
++  $report.checks.realAppDataUntouched = $report.realAppDataUntouched
++  $report.checks.tempUserRoamingAppDataCreated = Test-Path (Join-Path $probe.data.profile 'AppData\Roaming\FitnessAnalyzer')
+ 
+-  $report.pass = ($report.checks.rc1MsiHashMatchesSums -eq $true -and $devInstall.exitCode -eq 0 -and $rc1Install.exitCode -eq 0 -and $report.checks.msiMetadata.productCodeChanged -and $report.checks.msiMetadata.sameUpgradeCode -and $report.checks.versionTransition.exeVersionChanged -and $report.checks.dataPreservedAcrossUpgrade -eq $true -and $installedApp.jarMatchesRelease -eq $true -and $rc1Run.exitCode -eq 0 -and $uninstall.exitCode -eq 0)
+-  $report.limitations += 'The temporary user is a non-interactive logon session. JavaFX dialogs are driven by UI Automation plus PostMessage(Enter) for the new-workspace modal; no physical desktop is used.'
+-  $report.limitations += 'The upgraded app is launched with an isolated FITNESSANALYZER_DATA_DIR; the real %APPDATA%\FitnessAnalyzer is never touched.'
++  $report.pass = ($report.checks.fromMsiHashMatchesSums -eq $true -and $report.checks.toMsiHashMatchesSums -eq $true -and $report.checks.releaseJarHashMatchesSums -eq $true -and $report.checks.releaseJarNameMatchesMsi -eq $true -and $report.checks.releaseJarShaDiffers -eq $true -and $fromInstall.exitCode -eq 0 -and $toInstall.exitCode -eq 0 -and $report.checks.msiMetadata.productCodeChanged -eq $true -and $report.checks.msiMetadata.sameUpgradeCode -eq $true -and $report.checks.msiMetadata.toVersionIsGreater -eq $true -and $report.checks.versionTransition.exeVersionChanged -eq $true -and $report.checks.dataPreservedAcrossUpgrade -eq $true -and $fromJarMatchesRelease -eq $true -and $toJarMatchesRelease -eq $true -and $jarPayloadChanged -eq $true -and $report.checks.msiUpgradeLog.installCompleted -eq $true -and $report.checks.msiUpgradeLog.removeExistingProducts -eq $true -and $report.checks.msiUpgradeLog.fromProductCodeMentioned -eq $true -and $report.checks.msiUpgradeLog.toProductCodeMentioned -eq $true -and $report.realAppDataUntouched -eq $true -and $toRun.exitCode -eq 0 -and $uninstall.exitCode -eq 0)
++  if ($SkipUi) { $report.limitations += ('UI launch path was skipped: ' + $skipReason) } else { $report.limitations += 'The temporary user is a separate local Windows account created for this run; JavaFX dialogs are driven by UI Automation plus PostMessage(Enter) for the new-workspace modal inside that account.' }
++  $report.limitations += 'Each app launch uses an isolated FITNESSANALYZER_DATA_DIR; the real %APPDATA%\FitnessAnalyzer is never used.'
+ } catch {
+   $report.error = $_.Exception.Message
+ } finally {
+@@ -424,15 +504,35 @@ try {
+       $userObj = Get-LocalUser -Name $UserName -ErrorAction SilentlyContinue
+       if ($userObj) {
+         $sid = $userObj.SID.Value
++        $profileDir = Join-Path 'C:\Users' $UserName
++        foreach ($candidate in @($report.checks.fromInstall.logPath, $report.checks.toInstall.logPath)) {
++          if ($candidate -and (Test-Path $candidate)) {
++            $dest = Join-Path $workDir ('msi-' + [System.IO.Path]::GetFileName($candidate))
++            Copy-Item -LiteralPath $candidate -Destination $dest -Force -ErrorAction SilentlyContinue
++            $report.cleanup.msiLogsCopied = @($report.cleanup.msiLogsCopied) + $dest
++          }
++        }
+         Remove-LocalUser -Name $UserName -ErrorAction SilentlyContinue
++        Start-Sleep -Seconds 2
++        $report.cleanup.userRemoved = ($null -eq (Get-LocalUser -Name $UserName -ErrorAction SilentlyContinue))
+         $profileObj = Get-CimInstance Win32_UserProfile -ErrorAction SilentlyContinue | Where-Object { $_.SID -eq $sid }
+-        if ($profileObj) { Remove-CimInstance -InputObject $profileObj -ErrorAction SilentlyContinue }
++        if ($profileObj) { Remove-CimInstance -InputObject $profileObj -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1 }
++        $profileStill = @(Get-CimInstance Win32_UserProfile -ErrorAction SilentlyContinue | Where-Object { $_.SID -eq $sid }).Count
++        $report.cleanup.profileRemoved = ($profileStill -eq 0)
++        $report.cleanup.profileDir = $profileDir
++        $report.cleanup.profileDirRemoved = -not (Test-Path $profileDir)
++      } else {
+         $report.cleanup.userRemoved = $true
+         $report.cleanup.profileRemoved = $true
++        $report.cleanup.note = 'temporary user not present at cleanup time'
+       }
+     } catch { $report.cleanup.error = $_.Exception.Message }
+   } else { $report.cleanup.userRetained = $UserName }
+-  $report | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $reportPath -Encoding UTF8
++  if ($report.pass -eq $true -and ($report.cleanup.userRemoved -ne $true -or $report.cleanup.profileRemoved -ne $true)) {
++    $report.pass = $false
++    $report.error = 'temporary user/profile cleanup verification failed'
++  }
++  $report | ConvertTo-Json -Depth 14 | Set-Content -LiteralPath $reportPath -Encoding UTF8
+   Write-Output ('REPORT=' + $reportPath)
+   Write-Output ('PASS=' + $report.pass)
+ }

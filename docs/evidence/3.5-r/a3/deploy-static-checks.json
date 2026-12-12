@@ -1,0 +1,297 @@
+{
+  "generatedAt": "2026-12-07T01:29:15.765Z",
+  "checks": [
+    {
+      "id": "realm.sslRequired=all",
+      "ok": true,
+      "detail": "all"
+    },
+    {
+      "id": "realm.registrationAllowed=false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "realm.verifyEmail=true",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "realm.bruteForceProtected=true",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "realm.passwordPolicy includes length(12)",
+      "ok": true,
+      "detail": "length(12) and digits(1) and lowerCase(1) and upperCase(1) and specialChars(1)"
+    },
+    {
+      "id": "realm.accessTokenLifespan=300",
+      "ok": true,
+      "detail": "300"
+    },
+    {
+      "id": "realm.ssoSessionIdleTimeout=1800",
+      "ok": true,
+      "detail": "1800"
+    },
+    {
+      "id": "realm.revokeRefreshToken=true",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "realm.refreshTokenMaxReuse=0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "realm.smtp host/587/starttls/no-ssl",
+      "ok": true,
+      "detail": "{\"host\":\"smtp.qual-test.example\",\"port\":\"587\",\"starttls\":\"true\",\"ssl\":\"false\"}"
+    },
+    {
+      "id": "web client confidential + auth code only",
+      "ok": true,
+      "detail": "{\"public\":false,\"standard\":true,\"direct\":false,\"implicit\":false}"
+    },
+    {
+      "id": "web client redirect https site origin",
+      "ok": true,
+      "detail": "[\"https://site.qual-test.example/auth/callback\"]"
+    },
+    {
+      "id": "web client PKCE S256",
+      "ok": true,
+      "detail": "S256"
+    },
+    {
+      "id": "client fitnessanalyzer-desktop directAccess/implicit off",
+      "ok": true,
+      "detail": "{\"direct\":false,\"implicit\":false}"
+    },
+    {
+      "id": "client fitnessanalyzer-web directAccess/implicit off",
+      "ok": true,
+      "detail": "{\"direct\":false,\"implicit\":false}"
+    },
+    {
+      "id": "client fitnessanalyzer-device-admin directAccess/implicit off",
+      "ok": true,
+      "detail": "{\"direct\":false,\"implicit\":false}"
+    },
+    {
+      "id": "device-admin service account configured",
+      "ok": true,
+      "detail": "{\"service\":true,\"standard\":false}"
+    },
+    {
+      "id": "compose.env pins every image by digest",
+      "ok": true,
+      "detail": "POSTGRES_IMAGE=f288e215d97ce57437e8ef37 KEYCLOAK_IMAGE=fc725b9f7ea2b336eaba38b3 NODE_IMAGE=4d8b4bae44f11e850597b48f JAVA_IMAGE=646672f702d1c662d4de556c NGINX_IMAGE=d50a171451b335cecc87d236 MAVEN_IMAGE=0a49c6a2b7d2ba2642e44e3e"
+    },
+    {
+      "id": "compose.env has all required keys",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "id": "compose.env values reject quotes/newlines/dollar",
+      "ok": true,
+      "detail": "checked 19 keys"
+    },
+    {
+      "id": "compose.env hosts are qual-test fixtures",
+      "ok": true,
+      "detail": "{\"site\":\"site.qual-test.example\",\"smtp\":\"smtp.qual-test.example\",\"feedback\":\"feedback@qual-test.example\"}"
+    },
+    {
+      "id": "compose placeholders all resolve from compose.env",
+      "ok": true,
+      "detail": "no unresolved placeholders"
+    },
+    {
+      "id": "compose no unresolved interpolation left",
+      "ok": true,
+      "detail": "resolved"
+    },
+    {
+      "id": "compose service postgres",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "compose service keycloak",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "compose service cloud",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "compose service website",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "compose service edge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "compose service backup",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "compose service monitor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "every /run/secrets reference is declared",
+      "ok": true,
+      "detail": "11 refs"
+    },
+    {
+      "id": "edge publishes only loopback 8443",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "backend network is internal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "website trusts edge proxy headers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "website persistent feedback volume",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "website release catalog mounted read-only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "website PWA directory configured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "website feedback SMTP wired with secret file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "cloud and keycloak DB use verify-full TLS",
+      "ok": true,
+      "detail": "2 occurrences"
+    },
+    {
+      "id": "backup job mounts host backup dir + passphrase",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "nginx template placeholders all resolve",
+      "ok": true,
+      "detail": "no placeholder left"
+    },
+    {
+      "id": "nginx default vhost rejects unknown SNI",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx TLS 1.2 + 1.3 only",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx HSTS one year always",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx session tickets off",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx rate limit zones auth/api",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx rate limit status 429",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx global body cap 64k",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx sync push body cap 2m before root location",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx upstream TLS verification + internal CA",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx blocks admin/internal surfaces",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx routes Keycloak realms/resources",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx routes /v1 and /account-deletions to cloud",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx routes login/register/auth and root to website",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx server_name covers site/auth/api hosts",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx strips Forwarded and rewrites XFF/XFP",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx does not log query strings",
+      "ok": true,
+      "detail": "static template assertion"
+    },
+    {
+      "id": "nginx never proxies plaintext upstream",
+      "ok": true,
+      "detail": "static template assertion"
+    }
+  ],
+  "pass": 58,
+  "fail": 0
+}

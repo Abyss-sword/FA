@@ -1,0 +1,47 @@
+[
+  {
+    "id": "6394472c-5397-4500-b2e7-6bd1cae049cc",
+    "clientId": "fitnessanalyzer-web",
+    "surrogateAuthRequired": false,
+    "enabled": true,
+    "alwaysDisplayInConsole": false,
+    "clientAuthenticatorType": "client-secret",
+    "secret": "<redacted:sha256:ea09b8681c91>",
+    "redirectUris": [
+      "https://site.qual-test.example/auth/callback"
+    ],
+    "webOrigins": [
+      "https://site.qual-test.example"
+    ],
+    "notBefore": 0,
+    "bearerOnly": false,
+    "consentRequired": false,
+    "standardFlowEnabled": true,
+    "implicitFlowEnabled": false,
+    "directAccessGrantsEnabled": false,
+    "serviceAccountsEnabled": false,
+    "publicClient": false,
+    "frontchannelLogout": false,
+    "protocol": "openid-connect",
+    "attributes": {
+      "realm_client": "false",
+      "post.logout.redirect.uris": "https://site.qual-test.example/",
+      "pkce.code.challenge.method": "S256"
+    },
+    "authenticationFlowBindingOverrides": {},
+    "fullScopeAllowed": true,
+    "nodeReRegistrationTimeout": -1,
+    "defaultClientScopes": [
+      "fa-api",
+      "profile",
+      "basic",
+      "email"
+    ],
+    "optionalClientScopes": [],
+    "access": {
+      "view": true,
+      "configure": true,
+      "manage": true
+    }
+  }
+]

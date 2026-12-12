@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-02",
+  "build": "RC3.1 / 3.0.1",
+  "baseline": "a3879c4 + 语义理解模块提交",
+  "issue": {
+    "id": "RC3-PKG-01",
+    "summary": "RC3（3.0.0）MSI 与便携包缺少 JavaFX 原生库，启动即失败",
+    "symptom": [
+      "Failed to launch JVM",
+      "Graphics Device initialization failed for : d3d, sw",
+      "Error initializing QuantumRenderer: no suitable pipeline found"
+    ],
+    "reproduction": "干净安装 dist/release-3.0-rc3/FitnessAnalyzer-3.0.msi 后启动 exe（退出码 0 不代表可启动）",
+    "rootCause": "jpackage 的 --module-path 指向 lib/javafx-sdk-21/lib（jar），JavaFX 原生 DLL 在 lib/javafx-sdk-21/bin；jpackage 不自动复制，生成镜像 runtime\\bin 缺 prism_sw.dll/glass.dll",
+    "contrast": "手工把 lib/javafx-sdk-21/bin/*.dll 复制进已安装 runtime\\bin 后，3.0.0 立即可启动"
+  },
+  "fix": {
+    "scripts": [
+      "jpackage-build.bat: jpackage 成功后复制 %MODULE_PATH%\\..\\bin\\*.dll 到镜像 runtime\\bin，缺失即失败",
+      "build-exe.bat: 同样补复制逻辑",
+      "scripts/release/assemble-release.ps1: 支持指定 jar、便携 zip、自定义 release 目录"
+    ],
+    "version": "3.0.1（同 UpgradeCode，MajorUpgrade 从 3.0.0 升级）"
+  },
+  "artifacts": {
+    "releaseDir": "dist/release-3.0-rc3.1",
+    "msi": {
+      "name": "FitnessAnalyzer-3.0.1.msi",
+      "sha256": "260AEEC7A5C0566C8EB8DDAC127AC80108FD96862F143677493C5E7F0A4F7D53",
+      "productVersion": "3.0.1"
+    },
+    "portable": {
+      "name": "FitnessAnalyzer-3.0.1-portable-win-x64.zip",
+      "sha256": "2D9861D7EDE506BA9F269796853174715D65FED61EA906283B8BD66CF10C7E82"
+    },
+    "jar": {
+      "name": "FitnessAnalyzer-3.0.jar",
+      "sha256": "D700F631D3F15DB50A2D04B9DE443754FC3113256E7362609505FDC6D155C0FA"
+    },
+    "oldRc3Msi": {
+      "name": "FitnessAnalyzer-3.0.msi",
+      "sha256": "8D8DF736E8592841A3E93E1CACFB208F152A0281141D27BE38B3DC0F8F9119B3",
+      "status": "BROKEN_DO_NOT_DISTRIBUTE"
+    }
+  },
+  "verification": {
+    "uninstall_3_0_0_exit": 0,
+    "install_3_0_1_exit": 0,
+    "installedVersion": "3.0.1",
+    "installedPrismSwDll": true,
+    "installedGlassDll": true,
+    "launchWindowTitle": "欢迎使用 FitnessAnalyzer",
+    "launchLog": "数据库初始化完成：C:\\Users\\shenm\\AppData\\Roaming\\FitnessAnalyzer\\fitness_analyzer.db",
+    "portableLaunchFromUserProfile": "passed（欢迎页出现，未修改系统）",
+    "userDataDirectory": "%APPDATA%\\FitnessAnalyzer（未删除、未迁移）"
+  },
+  "limitations": [
+    "仍未签名（无 CA PFX/时间戳）",
+    "未在独立 Windows VM 复跑",
+    "AppContainer、Android/iOS 真机仍未验证",
+    "本机在 D:\\...\\dist 直接启动便携目录会出现 %TEMP% sqlite 锁文件 AccessDenied（D 盘目录完整性标签环境问题），复制到用户目录正常"
+  ],
+  "evidence": [
+    "docs/3.0_RC3.1_打包修复记录.md",
+    "dist/release-3.0-rc3.1/SHA256SUMS.txt",
+    ".runtime-tmp/rc3-install.log",
+    ".runtime-tmp/msi-301.log"
+  ]
+}

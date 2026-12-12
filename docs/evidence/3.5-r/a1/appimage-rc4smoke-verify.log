@@ -1,0 +1,12 @@
+﻿����Ŀ¼: D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\appimage-3.5-beta4\data-workflow
+java.exe : 2026-12-07 10:29:09.634 [INFO] ���ݿ��ʼ����ɣ�D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\appimage-3.5-bet
+a4\data-workflow\fitness_analyzer.db
+At D:\Programs\FitnessAnalyzer\scripts\release\verify-3.5-beta.ps1:98 char:16
++   try { $out = & $java @javaArgs 2>&1 } finally { $ErrorActionPrefere ...
++                ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-07 10:2...ess_analyzer.db:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-07 10:29:09.637 [INFO] SQLite JDBC �������سɹ�
+RC4_SMOKE verify OK schema=21 reportBytes=5169
+

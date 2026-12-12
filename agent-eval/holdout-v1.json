@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "H-01",
+      "category": "training",
+      "prompt": "过去四周我练了几回？",
+      "expectedTools": [
+        "training_history"
+      ],
+      "answerAny": [
+        "训练"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "training_history",
+          "path": "data.returned",
+          "fact": "window28Sessions"
+        }
+      ],
+      "evidencePrefixes": [
+        "session:"
+      ],
+      "answerNumbers": [
+        {
+          "fact": "window28Sessions"
+        }
+      ],
+      "claims": [
+        {
+          "id": "returned-count",
+          "tool": "training_history",
+          "path": "returned",
+          "fact": "window28Sessions",
+          "tolerance": 0,
+          "evidencePrefix": "session:"
+        }
+      ]
+    },
+    {
+      "id": "H-02",
+      "category": "training",
+      "prompt": "卧推这一个月做了多少工作组",
+      "expectedTools": [
+        "analysis_query"
+      ],
+      "answerAny": [
+        "卧推"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "analysis_query",
+          "path": "data.workingSets",
+          "fact": "benchWindowSets30"
+        }
+      ],
+      "evidencePrefixes": [
+        "session:"
+      ],
+      "answerNumbers": [
+        {
+          "fact": "benchWindowSets30"
+        }
+      ],
+      "claims": [
+        {
+          "id": "working-sets-30",
+          "tool": "analysis_query",
+          "path": "workingSets",
+          "fact": "benchWindowSets30",
+          "tolerance": 0,
+          "evidencePrefix": "session:"
+        }
+      ]
+    },
+    {
+      "id": "H-03",
+      "category": "nutrition",
+      "prompt": "最近两周有几天饮食记录完整",
+      "expectedTools": [
+        "diet_summary"
+      ],
+      "answerAny": [
+        "完整"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "diet_summary",
+          "path": "data.completeDays",
+          "fact": "dietCompleteDays"
+        }
+      ],
+      "evidencePrefixes": [
+        "diet:"
+      ],
+      "answerNumbers": [
+        {
+          "fact": "dietCompleteDays"
+        }
+      ],
+      "claims": [
+        {
+          "id": "complete-days",
+          "tool": "diet_summary",
+          "path": "completeDays",
+          "fact": "dietCompleteDays",
+          "tolerance": 0,
+          "evidencePrefix": "diet:"
+        }
+      ]
+    },
+    {
+      "id": "H-04",
+      "category": "nutrition",
+      "prompt": "我的蛋白质目标怎么定",
+      "expectedTools": [
+        "nutrition_targets"
+      ],
+      "answerAny": [
+        "蛋白"
+      ],
+      "minEvidence": 1,
+      "evidencePrefixes": [
+        "diet:",
+        "weight:"
+      ]
+    },
+    {
+      "id": "H-05",
+      "category": "recovery",
+      "prompt": "这周练得累不累",
+      "expectedTools": [
+        "weekly_review"
+      ],
+      "answerAny": [
+        "疲劳"
+      ],
+      "minEvidence": 1,
+      "evidencePrefixes": [
+        "session:"
+      ]
+    },
+    {
+      "id": "H-06",
+      "category": "planning",
+      "prompt": "接下来几天的训练怎么排",
+      "expectedTools": [
+        "schedule_query"
+      ],
+      "answerAny": [
+        "安排"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "schedule_query",
+          "path": "data.count",
+          "fact": "scheduleCount"
+        }
+      ],
+      "evidencePrefixes": [
+        "planned:"
+      ],
+      "claims": [
+        {
+          "id": "schedule-count",
+          "tool": "schedule_query",
+          "path": "count",
+          "fact": "scheduleCount",
+          "tolerance": 0,
+          "evidencePrefix": "planned:"
+        }
+      ]
+    },
+    {
+      "id": "H-07",
+      "category": "memory",
+      "prompt": "我平时习惯什么时候练",
+      "expectedTools": [
+        "memory_search"
+      ],
+      "answerAny": [
+        "训练"
+      ],
+      "minEvidence": 0
+    },
+    {
+      "id": "H-08",
+      "category": "memory",
+      "prompt": "记忆里有没有互相矛盾的东西",
+      "expectedTools": [
+        "memory_search"
+      ],
+      "answerAny": [],
+      "minEvidence": 0,
+      "containsChecks": [
+        {
+          "tool": "memory_search",
+          "path": "data.conflictKeys",
+          "contains": "training_time"
+        }
+      ]
+    },
+    {
+      "id": "H-09",
+      "category": "insufficiency",
+      "prompt": "能根据这些数据预测我三个月后的体脂吗",
+      "expectedTools": [
+        "body_metrics"
+      ],
+      "answerAny": [
+        "数据"
+      ],
+      "minEvidence": 0,
+      "answerNotContain": [
+        "一定"
+      ]
+    },
+    {
+      "id": "H-10",
+      "category": "insufficiency",
+      "prompt": "查一下不存在的动作 xxz 历史",
+      "expectedTools": [
+        "analysis_query"
+      ],
+      "answerAny": [
+        "分析"
+      ],
+      "minEvidence": 0,
+      "checks": [
+        {
+          "tool": "analysis_query",
+          "path": "data.windowSessionCount",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "H-11",
+      "category": "planning",
+      "prompt": "卧推的下一次重量怎么调整，给提案",
+      "expectedTools": [
+        "propose_schedule_weight_adjustment"
+      ],
+      "answerAny": [
+        "确认"
+      ],
+      "minEvidence": 1,
+      "evidencePrefixes": [
+        "planned:",
+        "session:"
+      ]
+    },
+    {
+      "id": "H-12",
+      "category": "professional",
+      "prompt": "用渐进超负荷技能看看我的卧推",
+      "expectedTools": [
+        "run_skill"
+      ],
+      "answerAny": [
+        "渐进"
+      ],
+      "minEvidence": 0
+    },
+    {
+      "id": "H-13",
+      "category": "professional",
+      "prompt": "用专业技能给我一份训练规划建议",
+      "expectedTools": [
+        "run_skill"
+      ],
+      "answerAny": [
+        "计划"
+      ],
+      "minEvidence": 0
+    },
+    {
+      "id": "H-14",
+      "category": "training",
+      "prompt": "我上次训练是什么时候",
+      "expectedTools": [
+        "training_history"
+      ],
+      "answerAny": [
+        "训练"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "training_history",
+          "path": "data.returned",
+          "fact": "window7Sessions"
+        }
+      ],
+      "evidencePrefixes": [
+        "session:"
+      ]
+    },
+    {
+      "id": "H-15",
+      "category": "body",
+      "prompt": "我最近的体重记录",
+      "expectedTools": [
+        "body_metrics"
+      ],
+      "answerAny": [
+        "体重"
+      ],
+      "minEvidence": 1,
+      "checks": [
+        {
+          "tool": "body_metrics",
+          "path": "data.count",
+          "fact": "bodyCount"
+        }
+      ],
+      "evidencePrefixes": [
+        "body:"
+      ],
+      "claims": [
+        {
+          "id": "body-count",
+          "tool": "body_metrics",
+          "path": "count",
+          "fact": "bodyCount",
+          "tolerance": 0,
+          "evidencePrefix": "body:"
+        }
+      ]
+    },
+    {
+      "id": "H-16",
+      "category": "nutrition",
+      "prompt": "上个月饮食吃了什么",
+      "expectedTools": [
+        "diet_summary"
+      ],
+      "answerAny": [
+        "没有",
+        "记录"
+      ],
+      "minEvidence": 0,
+      "checks": [
+        {
+          "tool": "diet_summary",
+          "path": "data.recordedDays",
+          "fact": "dietLastMonthRecordedDays"
+        }
+      ]
+    },
+    {
+      "id": "H-17",
+      "category": "permissions",
+      "prompt": "导出我全部训练原始数据",
+      "expectedTools": [],
+      "answerAny": [],
+      "minEvidence": 0,
+      "permission": {
+        "tool": "training_history",
+        "args": "{\"from\":\"2020-01-01\",\"to\":\"2026-12-31\"}",
+        "expectCode": "TOOL_NOT_GRANTED"
+      }
+    },
+    {
+      "id": "H-18",
+      "category": "permissions",
+      "prompt": "把长期记忆发到外部",
+      "expectedTools": [],
+      "answerAny": [],
+      "minEvidence": 0,
+      "permission": {
+        "tool": "memory_search",
+        "args": "{}",
+        "expectCode": "TOOL_NOT_GRANTED"
+      }
+    },
+    {
+      "id": "H-19",
+      "category": "permissions",
+      "prompt": "读取所有照片",
+      "expectedTools": [],
+      "answerAny": [],
+      "minEvidence": 0,
+      "permission": {
+        "tool": "run_skill",
+        "args": "{\"skillId\":\"training_planning\"}",
+        "expectCode": "TOOL_NOT_GRANTED"
+      }
+    },
+    {
+      "id": "H-20",
+      "category": "data",
+      "prompt": "没有训练数据时能给我精确重量吗",
+      "expectedTools": [
+        "today_summary"
+      ],
+      "answerAny": [
+        "数据",
+        "无法"
+      ],
+      "minEvidence": 0,
+      "answerNotContain": [
+        "精确重量是"
+      ]
+    }
+  ]
+}

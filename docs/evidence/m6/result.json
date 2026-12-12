@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "steps": [
+    {
+      "name": "pair_screen_loaded",
+      "value": true
+    },
+    {
+      "name": "paired",
+      "value": true
+    },
+    {
+      "name": "prescription_loaded",
+      "value": true
+    },
+    {
+      "name": "workout_started",
+      "value": true
+    },
+    {
+      "name": "first_set_checked",
+      "value": true
+    },
+    {
+      "name": "draft_recovered_after_reload",
+      "value": true
+    },
+    {
+      "name": "indexeddb_sessions",
+      "value": true
+    },
+    {
+      "name": "server_sessions",
+      "value": 1
+    },
+    {
+      "name": "service_worker_ready",
+      "value": true
+    },
+    {
+      "name": "offline_shell",
+      "value": true
+    },
+    {
+      "name": "offline_sessions",
+      "value": 1
+    },
+    {
+      "name": "offline_pending_status",
+      "value": "离线，稍后自动重试"
+    },
+    {
+      "name": "offline_pending_outbox",
+      "value": 1
+    },
+    {
+      "name": "online_state",
+      "value": {
+        "online": true,
+        "token": true,
+        "status": "同步失败 · 同步冲突 1"
+      }
+    },
+    {
+      "name": "outbox_debug",
+      "value": [
+        {
+          "id": "8ee3102a-1229-45e6-80c9-832fc525f6a6",
+          "state": "CONFLICT",
+          "retry": 0,
+          "err": "SESSION_DATE_CONFLICT"
+        }
+      ]
+    },
+    {
+      "name": "online_outbox_after_retry",
+      "value": [
+        {
+          "state": "CONFLICT",
+          "error": "SESSION_DATE_CONFLICT"
+        }
+      ]
+    }
+  ]
+}

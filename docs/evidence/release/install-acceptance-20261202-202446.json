@@ -1,0 +1,46 @@
+﻿{
+    "schemaVersion":  1,
+    "kind":  "msi-install-acceptance",
+    "timestamp":  "2026-12-02T20:24:46.2045949+08:00",
+    "gitSha":  "340f22645c4094c12e7d3fc7e6156dbd078e3c56",
+    "msi":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.0-rc3.1\\FitnessAnalyzer-3.0.1.msi",
+    "pass":  true,
+    "checks":  {
+                   "msiPresent":  true,
+                   "msiSha256":  "260aeec7a5c0566c8eb8ddac127ac80108fd96862f143677493c5e7f0a4f7d53",
+                   "expectedSha256":  "260aeec7a5c0566c8eb8ddac127ac80108fd96862f143677493c5e7f0a4f7d53",
+                   "hashMatches":  true,
+                   "installExit":  "SKIPPED",
+                   "installedVersion":  "3.0.1",
+                   "productCode":  "{4B8A55C0-3036-4CA0-8752-95F102D66F97}",
+                   "exePresent":  true,
+                   "prismSwPresent":  true,
+                   "glassPresent":  true,
+                   "firstWindowTitle":  "欢迎使用 FitnessAnalyzer",
+                   "windowSeen":  true,
+                   "welcomeWindowSeen":  true,
+                   "welcomeDismissed":  true,
+                   "mainWindowTitle":  "Fitness Analyzer 健身训练分析系统",
+                   "tabNames":  [
+                                    "概览",
+                                    "综合报告",
+                                    "深度分析",
+                                    "AI分析",
+                                    "今日",
+                                    "训练",
+                                    "饮食",
+                                    "进展",
+                                    "教练"
+                                ],
+                   "businessUiReached":  true,
+                   "minimalWorkflowCompleted":  true,
+                   "selectedTab":  "训练",
+                   "logInitialized":  true,
+                   "logTail":  "2026-12-02 20:24:49.290 [INFO] 加载基础样式: jar:file:/C:/Program%20Files/FitnessAnalyzer/app/FitnessAnalyzer-3.0.jar!/ui/styles.css\\r\\n2026-12-02 20:24:49.292 [INFO] 加载风格样式: jar:file:/C:/Program%20Files/FitnessAnalyzer/app/FitnessAnalyzer-3.0.jar!/ui/styles_night-mode.css\\r\\n2026-12-02 20:24:49.292 [INFO] 加载样式: jar:file:/C:/Program%20Files/FitnessAnalyzer/app/FitnessAnalyzer-3.0.jar!/ui/styles_tokens.css\\r\\n2026-12-02 20:24:49.293 [INFO] 加载样式: jar:file:/C:/Program%20Files/FitnessAnalyzer/app/FitnessAnalyzer-3.0.jar!/ui/styles_components.css\\r\\n2026-12-02 20:24:49.294 [INFO] 成功应用UI风格: NIGHT_MODE, 当前样式表数量: 5\\r\\n2026-12-02 20:24:49.309 [INFO] 成功加载应用图标\\r\\n2026-12-02 20:24:51.327 [INFO] 系统托盘已启用\\r\\n",
+                   "appLog":  "C:\\Users\\shenm\\AppData\\Roaming\\FitnessAnalyzer\\logs\\app.log",
+                   "stoppedAfterCheck":  true
+               },
+    "limitations":  [
+
+                    ]
+}

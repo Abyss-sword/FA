@@ -1,0 +1,3 @@
+ARG POSTGRES_IMAGE
+FROM ${POSTGRES_IMAGE}
+RUN apt-get update && apt-get install -y --no-install-recommends gnupg && rm -rf /var/lib/apt/lists/*

@@ -1,0 +1,22 @@
+Static validation of deploy/production/nginx.conf.template (no nginx binary on host, no traffic served).
+checks_passed=19 failed=0 verdict=PASS
+
+PASS  no unresolved template placeholders
+PASS  three production hostnames present
+PASS  default TLS vhost returns 444
+PASS  TLS protocols 1.2 + 1.3
+PASS  HSTS enabled
+PASS  proxy verifies upstream TLS
+PASS  rate limiting returns 429
+PASS  connection limiting enabled
+PASS  body size 64k
+PASS  admin/management/metrics/internal blocked
+PASS  access log omits query strings
+PASS  auth realm routes to keycloak
+PASS  API routes to cloud
+PASS  account deletion routes to cloud
+PASS  website routes to BFF
+PASS  forwarded proto forced https
+PASS  client-supplied Forwarded stripped
+PASS  braces balanced
+PASS  every server block has listen 443 ssl

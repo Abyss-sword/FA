@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="FitnessAnalyzer 账号中心：查看账号资料、工作区绑定与设备授权。">
+<title>账号中心 — FitnessAnalyzer</title>
+<link rel="stylesheet" href="/account.css">
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="/"><span class="mark">FA</span>FitnessAnalyzer</a>
+    <div class="navlinks">
+      <a href="/download">下载</a>
+      <a href="/guide">安装指南</a>
+      <a href="/#product">产品功能</a>
+      <a href="/privacy">数据隐私</a>
+      <a href="/feedback">反馈</a>
+      <a href="/account" aria-current="page">账号中心</a>
+    </div>
+    <div class="actions">
+      <button class="icon" id="theme" type="button" aria-label="切换明暗主题">☼</button>
+      <a class="btn" href="/">返回官网</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap account-main">
+  <section class="account-head">
+    <div class="eyebrow">ACCOUNT / 账号中心</div>
+    <h1>统一账号，<br><span>连接桌面与云端。</span></h1>
+    <p>登录同一个 FA 账号，查看资料、工作区绑定与设备授权。登录令牌只保存在网站服务端内存，浏览器仅持有 <strong>HttpOnly + SameSite=Lax</strong> 会话 Cookie。</p>
+    <div class="trust-row">
+      <span class="pill"><i class="dot"></i> 服务端会话</span>
+      <span class="pill">浏览器不保存令牌</span>
+      <span class="pill">邀请制 Beta</span>
+    </div>
+  </section>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <section id="state-loading" class="card state-card" aria-live="polite">
+    <span class="state-kicker">CONNECTING</span>
+    <h2>正在读取会话状态…</h2>
+    <p>如果长时间没有响应，请稍后重试；本地开发环境可检查 Cloud Server 与 Keycloak 是否已启动。</p>
+  </section>
+
+  <section id="state-loggedout" class="card state-card" hidden>
+    <span class="state-kicker">NOT SIGNED IN</span>
+    <h2>尚未登录</h2>
+    <p>登录后可以查看账号资料、已绑定的工作区，以及登记或撤销设备授权。注册与登录均在本地 Keycloak 完成。</p>
+    <div class="actions-row">
+      <a class="btn primary" href="/login?returnTo=/account">登录</a>
+      <a class="btn" href="/register">创建账号</a>
+      <a class="btn quiet" href="/">先看看官网</a>
+    </div>
+    <p class="fineprint">当前为邀请制 Beta：账号可能由运营方邀请开通。注册后需要完成邮箱验证；本地开发环境使用 MailHog 接收验证邮件。</p>
+  </section>
+
+  <section id="state-service" class="card state-card" hidden>
+    <span class="state-kicker">SERVICE UNAVAILABLE</span>
+    <h2>服务暂不可用</h2>
+    <p id="service-message">身份服务或云服务当前不可达。你的本地训练数据不受影响。</p>
+    <div class="actions-row">
+      <button class="btn primary" id="retry-session" type="button">重试</button>
+      <a class="btn" href="/login?returnTo=/account">重新登录</a>
+    </div>
+    <p class="fineprint" id="service-request-id"></p>
+  </section>
+
+  <div id="account-content" hidden>
+    <section class="account-grid">
+      <article class="card panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">IDENTITY</div>
+            <h2>账号状态</h2>
+          </div>
+          <span id="account-status" class="badge">加载中</span>
+        </div>
+        <dl class="meta-list">
+          <div><dt>邮箱</dt><dd id="account-email">—</dd></div>
+          <div><dt>显示名称</dt><dd id="account-display-name">—</dd></div>
+          <div><dt>账号 ID</dt><dd id="account-id" class="mono">—</dd></div>
+          <div><dt>语言 / 时区</dt><dd id="account-locale">—</dd></div>
+          <div><dt>创建时间</dt><dd id="account-created">—</dd></div>
+          <div><dt>最近更新</dt><dd id="account-updated">—</dd></div>
+        </dl>
+        <p class="fineprint">账号由 Cloud Server 根据 Keycloak 身份自动映射。密码、验证码和令牌不会出现在本页面。</p>
+      </article>
+
+      <article class="card panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">PROFILE</div>
+            <h2>账号资料</h2>
+          </div>
+        </div>
+        <form id="profile-form" class="form" novalidate>
+          <label>
+            <span>显示名称</span>
+            <input id="profile-display-name" name="displayName" maxlength="200" autocomplete="nickname" placeholder="例如 FA User">
+          </label>
+          <label>
+            <span>语言（locale）</span>
+            <input id="profile-locale" name="locale" maxlength="35" placeholder="zh-CN">
+          </label>
+          <label>
+            <span>时区</span>
+            <input id="profile-timezone" name="timezone" maxlength="64" placeholder="Asia/Shanghai">
+          </label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">保存资料</button>
+            <span class="form-status" id="profile-status" role="status"></span>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">WORKSPACES</div>
+          <h2>工作区绑定</h2>
+        </div>
+        <span class="badge" id="workspace-count">0</span>
+      </div>
+      <p class="panel-note">工作区绑定属于 Cloud Server 的账号映射；网站只显示绑定关系，不读取本地训练数据。绑定后即可登记该工作区的设备。</p>
+      <div id="workspace-list" class="stack"></div>
+      <form id="workspace-form" class="form inline-form" novalidate>
+        <label>
+          <span>工作区显示名称</span>
+          <input id="workspace-display-name" maxlength="200" placeholder="例如 Web 调试工作区">
+        </label>
+        <details><summary>高级详情</summary><label>
+          <span>客户端工作区 ID</span>
+          <input id="workspace-client-id" maxlength="200" placeholder="留空自动生成 web-xxxxxxxx">
+        </label>
+        <label class="narrow">
+          <span>Schema</span>
+          <input id="workspace-schema" type="number" min="1" max="10000" value="20">
+        </label>
+        </details><button class="btn primary" type="submit">绑定工作区</button>
+      </form>
+      <p class="fineprint">空间绑定只登记归属，不上传本机训练数据。</p>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">DEVICES</div>
+          <h2>设备授权</h2>
+        </div>
+        <span class="badge" id="device-count">0</span>
+      </div>
+      <div class="toolbar">
+        <label class="toolbar-field">
+          <span>当前工作区</span>
+          <select id="workspace-select" aria-label="当前工作区"></select>
+        </label>
+        <button class="btn" id="refresh-devices" type="button">刷新设备</button>
+      </div>
+      <div id="device-empty" class="empty" hidden>当前工作区还没有设备。可在下方登记一台浏览器或桌面设备。</div>
+      <div id="device-list" class="stack"></div>
+      <form id="device-form" class="form inline-form" novalidate>
+        <label>
+          <span>设备名称</span>
+          <input id="device-name" maxlength="120" placeholder="例如 BFF 浏览器">
+        </label>
+        <label>
+          <span>平台</span>
+          <select id="device-platform">
+            <option value="BROWSER">BROWSER</option>
+            <option value="WINDOWS">WINDOWS</option>
+            <option value="MACOS">MACOS</option>
+            <option value="LINUX">LINUX</option>
+            <option value="ANDROID">ANDROID</option>
+            <option value="IOS">IOS</option>
+            <option value="OTHER">OTHER</option>
+          </select>
+        </label>
+        <button class="btn primary" type="submit">登记设备</button>
+      </form>
+      <p class="fineprint">撤销设备会阻止该登录会话访问云账号与空间，保留本地训练数据。身份服务暂不可用时，访问先被阻止，撤销会自动重试。</p>
+    </section>
+
+    <section class="card panel session-panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">SESSION</div>
+          <h2>退出登录</h2>
+        </div>
+      </div>
+      <p>当前设备退出会结束本次登录；退出全部设备会结束账号已有会话；退出浏览器 SSO 还会进入身份服务退出页。</p>
+      <form method="post" action="/logout" id="logout-form">
+        <button class="btn" type="submit">退出当前设备</button>
+      </form>
+      <div class="form-actions"><button class="btn" id="logout-all" type="button">退出全部设备</button>
+      <form method="post" action="/logout?sso=1"><button class="btn" type="submit">退出浏览器 SSO</button></form></div>
+    </section>
+    <section class="card panel">
+      <h2>账号资料与注销</h2>
+      <p>导出账号资料、注销或退出全部设备前需要最近五分钟内的身份验证。<a href="/login?reauth=1&amp;returnTo=/account">重新验证身份</a></p>
+      <p>注销只处理云端账号元数据。这台电脑上的训练、饮食、照片及备份继续保留。身份服务暂不可用时显示待处理，服务器会自动重试。</p>
+      <div class="form-actions"><a class="btn" href="/api/account/export" id="export-account">导出账号资料</a>
+      <button class="btn danger" id="delete-account" type="button">注销云账号</button></div>
+      <p id="deletion-status" role="status"></p><a href="/privacy">隐私与数据处理说明</a>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>FitnessAnalyzer / 账号中心（邀请制 Beta）</span>
+    <a href="/privacy">隐私与数据处理</a>
+    <a href="/">返回官网 ↑</a>
+  </div>
+</footer>
+<script src="/account.js" defer></script>
+</body>
+</html>

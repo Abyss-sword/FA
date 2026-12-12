@@ -1,0 +1,60 @@
+[PASS] realm.sslRequired=all :: all
+[PASS] realm.registrationAllowed=false :: 
+[PASS] realm.verifyEmail=true :: true
+[PASS] realm.bruteForceProtected=true :: true
+[PASS] realm.passwordPolicy includes length(12) :: length(12) and digits(1) and lowerCase(1) and upperCase(1) and specialChars(1)
+[PASS] realm.accessTokenLifespan=300 :: 300
+[PASS] realm.ssoSessionIdleTimeout=1800 :: 1800
+[PASS] realm.revokeRefreshToken=true :: true
+[PASS] realm.refreshTokenMaxReuse=0 :: 
+[PASS] realm.smtp host/587/starttls/no-ssl :: {"host":"smtp.qual-test.example","port":"587","starttls":"true","ssl":"false"}
+[PASS] web client confidential + auth code only :: {"public":false,"standard":true,"direct":false,"implicit":false}
+[PASS] web client redirect https site origin :: ["https://site.qual-test.example/auth/callback"]
+[PASS] web client PKCE S256 :: S256
+[PASS] client fitnessanalyzer-desktop directAccess/implicit off :: {"direct":false,"implicit":false}
+[PASS] client fitnessanalyzer-web directAccess/implicit off :: {"direct":false,"implicit":false}
+[PASS] client fitnessanalyzer-device-admin directAccess/implicit off :: {"direct":false,"implicit":false}
+[PASS] device-admin service account configured :: {"service":true,"standard":false}
+[PASS] compose.env pins every image by digest :: POSTGRES_IMAGE=f288e215d97ce57437e8ef37 KEYCLOAK_IMAGE=fc725b9f7ea2b336eaba38b3 NODE_IMAGE=4d8b4bae44f11e850597b48f JAVA_IMAGE=646672f702d1c662d4de556c NGINX_IMAGE=d50a171451b335cecc87d236 MAVEN_IMAGE=0a49c6a2b7d2ba2642e44e3e
+[PASS] compose.env has all required keys :: all present
+[PASS] compose.env values reject quotes/newlines/dollar :: checked 19 keys
+[PASS] compose.env hosts are qual-test fixtures :: {"site":"site.qual-test.example","smtp":"smtp.qual-test.example","feedback":"feedback@qual-test.example"}
+[PASS] compose placeholders all resolve from compose.env :: no unresolved placeholders
+[PASS] compose no unresolved interpolation left :: resolved
+[PASS] compose service postgres :: 
+[PASS] compose service keycloak :: 
+[PASS] compose service cloud :: 
+[PASS] compose service website :: 
+[PASS] compose service edge :: 
+[PASS] compose service backup :: 
+[PASS] compose service monitor :: 
+[PASS] every /run/secrets reference is declared :: 11 refs
+[PASS] edge publishes only loopback 8443 :: 
+[PASS] backend network is internal :: 
+[PASS] website trusts edge proxy headers :: 
+[PASS] website persistent feedback volume :: 
+[PASS] website release catalog mounted read-only :: 
+[PASS] website PWA directory configured :: 
+[PASS] website feedback SMTP wired with secret file :: 
+[PASS] cloud and keycloak DB use verify-full TLS :: 2 occurrences
+[PASS] backup job mounts host backup dir + passphrase :: 
+[INFO] realm.json sha256=d777f947eb35f2275d1d977f551fce6420ab66ff58e24fe7b4a0831d46f0783d bytes=6752
+[INFO] compose.env sha256=40743e08599cb9737527249e49716f4b35bb6a91caf8f884c4a939db19fefe81 bytes=1315
+[PASS] nginx template placeholders all resolve :: no placeholder left
+[PASS] nginx default vhost rejects unknown SNI :: static template assertion
+[PASS] nginx TLS 1.2 + 1.3 only :: static template assertion
+[PASS] nginx HSTS one year always :: static template assertion
+[PASS] nginx session tickets off :: static template assertion
+[PASS] nginx rate limit zones auth/api :: static template assertion
+[PASS] nginx rate limit status 429 :: static template assertion
+[PASS] nginx global body cap 64k :: static template assertion
+[PASS] nginx sync push body cap 2m before root location :: static template assertion
+[PASS] nginx upstream TLS verification + internal CA :: static template assertion
+[PASS] nginx blocks admin/internal surfaces :: static template assertion
+[PASS] nginx routes Keycloak realms/resources :: static template assertion
+[PASS] nginx routes /v1 and /account-deletions to cloud :: static template assertion
+[PASS] nginx routes login/register/auth and root to website :: static template assertion
+[PASS] nginx server_name covers site/auth/api hosts :: static template assertion
+[PASS] nginx strips Forwarded and rewrites XFF/XFP :: static template assertion
+[PASS] nginx does not log query strings :: static template assertion
+[PASS] nginx never proxies plaintext upstream :: static template assertion

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FitnessAnalyzer 安装与使用指南：Windows 10/11、per-user MSI、便携版、未签名提示、数据目录、训练/饮食/进展/教练使用、备份与故障排查。">
+<meta name="color-scheme" content="dark light">
+<title>安装与使用指南 — FitnessAnalyzer</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap site-nav">
+    <a class="brand" href="/" aria-label="FitnessAnalyzer 首页"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+    <nav aria-label="主导航">
+      <div class="nav-links" id="nav-links">
+        <a href="/#product">产品能力</a>
+        <a href="/download">下载</a>
+        <a href="/guide" aria-current="page">安装指南</a>
+        <a href="/changelog">更新记录</a>
+        <a href="/privacy">隐私</a>
+        <a href="/feedback">反馈</a>
+        <a href="/account">账号中心</a>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切换明暗主题" aria-pressed="false">☼</button>
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <a class="btn" href="/login" data-auth="guest">登录</a>
+      <a class="btn primary" href="/register" data-auth="guest">受邀创建账号</a>
+      <a class="btn primary" href="/account" data-auth="user" hidden>我的账号</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span>安装与使用指南</span></nav>
+      <div class="eyebrow">GUIDE / WINDOWS BETA</div>
+      <h1>安装与使用指南</h1>
+      <p>从下载、校验、安装到第一次训练与数据管理。本文以 Windows 10 / 11 桌面端为准；云端能力仍处于受控 Beta，默认关闭。</p>
+    </div>
+    <div class="prose">
+      <div class="prose-grid">
+        <nav class="toc" aria-label="本页目录">
+          <a href="#before">安装前</a>
+          <a href="#install">安装</a>
+          <a href="#first-run">首次启动</a>
+          <a href="#daily">日常使用</a>
+          <a href="#data">数据与备份</a>
+          <a href="#account">账号与云能力</a>
+          <a href="#updates">更新与卸载</a>
+          <a href="#trouble">故障排查</a>
+        </nav>
+        <div>
+          <h2 id="before">安装前</h2>
+          <table>
+            <thead><tr><th>项目</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>系统</td><td>Windows 10 / 11，64 位</td></tr>
+              <tr><td>安装形式</td><td>优先使用 per-user MSI；便携版解压即用</td></tr>
+              <tr><td>Java</td><td>安装包 / 便携版随包提供 Java 运行时，无需单独安装</td></tr>
+              <tr><td>磁盘</td><td>建议预留 500 MB 以上，训练数据与照片会继续增长</td></tr>
+              <tr><td>签名</td><td>当前 Beta 候选制品未代码签名，SmartScreen 可能提示未知发布者</td></tr>
+            </tbody>
+          </table>
+          <div class="callout warn">
+            <p><strong>只从本站下载。</strong> 下载页会给出文件大小与完整 SHA-256；安装前请在 PowerShell 中复算并比对。不要从第三方网盘或聊天附件安装。</p>
+          </div>
+
+          <h2 id="install">安装</h2>
+          <h3>方式一：MSI 安装包（推荐）</h3>
+          <ol>
+            <li>从 <a class="link-arrow" href="/download">下载页</a>获取 <code>.msi</code>，并核对 SHA-256。</li>
+            <li>双击安装包。安装范围是当前用户，不需要管理员权限写入系统目录。</li>
+            <li>如果 SmartScreen 提示未知发布者，请先确认校验值正确，再选择“更多信息 → 仍要运行”。</li>
+            <li>安装完成后从开始菜单启动 FitnessAnalyzer。</li>
+          </ol>
+          <h3>方式二：便携版 ZIP</h3>
+          <ol>
+            <li>把 ZIP 解压到你有写权限的目录，例如 <code>D:\Apps\FitnessAnalyzer</code>。</li>
+            <li>运行解压目录中的 <code>FitnessAnalyzer.exe</code>。首次启动可能较慢。</li>
+            <li>不要在压缩包内直接运行，也不要把解压目录放在需要管理员权限的系统目录。</li>
+          </ol>
+
+          <h2 id="first-run">首次启动</h2>
+          <ol>
+            <li>首次启动会引导选择目标、每周训练天数、经验水平和单位，并生成第一份训练计划。</li>
+            <li>进入「今日」查看当天安排。没有计划时，可以到「训练 → 计划库」自由创建、从模板创建或使用计划生成器。</li>
+            <li>数据默认写入 <code>%APPDATA%\FitnessAnalyzer</code>。如需隔离数据，设置环境变量 <code>FITNESSANALYZER_DATA_DIR</code> 或使用启动参数 <code>-Dfitnessanalyzer.dataDir=...</code>。</li>
+            <li>每次启动会自动备份本地数据库，保留最近 7 份在数据目录的 <code>backup</code> 下。</li>
+          </ol>
+
+          <h2 id="daily">日常使用</h2>
+          <h3>今日与训练</h3>
+          <ul>
+            <li>「今日」显示当天训练、本周进度和快捷操作；点击「开始训练」进入现场模式。</li>
+            <li>现场模式按组记录重量、次数、RPE、RIR、热身与失败标记，并自动开始休息计时；中途关闭会自动保存草稿。</li>
+            <li>「训练」包含训练日程、计划库、历史记录和动作库。修改计划不会改写历史训练。</li>
+            <li>内置 1,154 个标准化动作；常用动作可维护自定义动作与文字要领。</li>
+          </ul>
+          <h3>饮食、进展与教练</h3>
+          <ul>
+            <li>「饮食」记录餐次、热量与三大营养素，支持常吃食物与一周趋势。</li>
+            <li>「进展」记录体重、体脂和围度，查看 e1RM、训练负荷与恢复趋势，并导出图表。</li>
+            <li>「教练 → 综合报告」基于本地数据生成报告；离线规则分析不需要联网。</li>
+            <li>AI 分析只有在「设置 → AI 分析」配置 OpenAI 兼容接口后才会出现；未配置时不发请求。</li>
+          </ul>
+          <h3>快捷键</h3>
+          <p><code>Ctrl+1..5</code> 切换一级页面；<code>Ctrl+N</code> 记录训练；<code>Ctrl+R</code> 或 <code>F5</code> 刷新；<code>Ctrl+F</code> 在历史记录中筛选。</p>
+
+          <h2 id="data">数据与备份</h2>
+          <ul>
+            <li>训练、饮食、身体记录、计划、照片、聊天与本地备份保存在本机；核心数据使用本地 SQLite。</li>
+            <li>「数据 → 备份/导入」可创建本地备份包、恢复、导入 CSV 或 Strong / Hevy 记录。</li>
+            <li>「导出日志」可把训练记录导出为 CSV 或 TXT。</li>
+            <li>卸载应用不会删除 <code>%APPDATA%\FitnessAnalyzer</code>。需要彻底删除时，请先退出应用，再手动删除该目录。</li>
+            <li>加密云备份是 3.5-A 的基础能力，生产安全门禁通过前默认关闭；关闭时不影响本地备份与恢复。</li>
+          </ul>
+
+          <h2 id="account">账号与云能力（受控 Beta）</h2>
+          <ol>
+            <li>账号为邀请制 Beta。登录或创建账号通过本站账号中心完成，密码与邮箱验证由身份服务处理。</li>
+            <li>登录后可在账号中心绑定工作区、登记或撤销设备。设备撤销会阻止该设备继续访问云能力，但不会删除本地训练数据。</li>
+            <li>启用云备份需要恢复凭据；恢复凭据独立于账号密码，丢失后无法由服务端找回。照片、AI 聊天与 Agent 记忆需要逐项授权。</li>
+            <li>3.5-B Lite 同步仍处于 Beta 开发线，默认关闭；未获授权测试账号时，页面不应被理解为已提供实时同步。</li>
+            <li>注销账号或解绑工作区会触发云端备份清理；本地数据仍需在桌面端另行删除。</li>
+          </ol>
+
+          <h2 id="updates">更新与卸载</h2>
+          <ul>
+            <li>更新前建议先创建一次本地备份。新版安装包会保留原有数据目录。</li>
+            <li>版本变化见 <a class="link-arrow" href="/changelog">更新记录</a>；每个可用安装包都在下载页给出 SHA-256。</li>
+            <li>卸载：设置 → 应用 → 已安装的应用 → FitnessAnalyzer → 卸载；或对便携版直接删除程序目录。</li>
+            <li>卸载不会删除 <code>%APPDATA%\FitnessAnalyzer</code>；需要清理时请手动删除。</li>
+          </ul>
+
+          <h2 id="trouble">故障排查</h2>
+          <h3>启动后没有窗口或很快退出</h3>
+          <p>检查是否把便携版解压在只读目录，或安全软件拦截了 <code>FitnessAnalyzer.exe</code>。可查看数据目录下的 <code>logs\app.log</code>。如果使用隔离数据目录，请确认该目录可写。</p>
+          <h3>数据看起来没有保存</h3>
+          <p>确认没有同时启动两个实例；应用使用单实例锁。检查 <code>%APPDATA%\FitnessAnalyzer</code> 是否被清理工具删除，或是否设置了不同的 <code>FITNESSANALYZER_DATA_DIR</code>。</p>
+          <h3>登录返回服务暂不可用</h3>
+          <p>账号服务不可达时，本地训练功能不受影响。稍后重试登录；本地开发环境需要确认 Keycloak 与 Cloud Server 已启动，但请勿在生产机器上按开发脚本自行启动共享服务。</p>
+          <h3>安装包校验不一致</h3>
+          <p>不要安装。删除文件后重新从本站下载；如果仍不一致，请通过 <a class="link-arrow" href="/feedback">反馈入口</a>告知版本、文件名与校验值（不要附敏感数据）。</p>
+
+          <div class="callout">
+            <p><strong>还需要帮助？</strong> 通过 <a class="link-arrow" href="/feedback">反馈入口</a> 提交问题。反馈会保存到本站本地数据目录，用于定位与版本改进；请勿提交训练截图、病历或其他敏感健康数据。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">FA</span><span>FitnessAnalyzer</span></a>
+        <p class="footer-note">本地优先的健身训练分析工具。当前为邀请制 Beta；安装指南以已验收的 Windows 桌面能力为准。</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="/download">下载</a>
+        <a href="/guide">安装指南</a>
+        <a href="/changelog">更新记录</a>
+        <a href="/privacy">隐私</a>
+        <a href="/feedback">反馈</a>
+        <a href="/account">账号中心</a>
+        <a href="/en">English</a>
+      </nav>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> FitnessAnalyzer Beta。</p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

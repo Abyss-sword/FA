@@ -1,0 +1,12 @@
+ARG MAVEN_IMAGE
+ARG JAVA_IMAGE
+FROM ${MAVEN_IMAGE} AS build
+WORKDIR /src
+COPY cloud-server/pom.xml ./pom.xml
+COPY cloud-server/src ./src
+RUN mvn -B -DskipTests package
+FROM ${JAVA_IMAGE}
+WORKDIR /app
+COPY --from=build /src/target/fitnessanalyzer-cloud-server.jar /app/cloud.jar
+USER 10001:10001
+ENTRYPOINT ["java","-jar","/app/cloud.jar"]

@@ -1,0 +1,11 @@
+{
+  "groups": {
+    "MIT": 102,
+    "Apache-2.0": 94,
+    "BSD-3-Clause": 25,
+    "BlueOak-1.0.0": 5,
+    "ISC": 10,
+    "0BSD": 2
+  },
+  "nonPermissive": []
+}

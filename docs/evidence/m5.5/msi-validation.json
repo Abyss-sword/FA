@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-01",
+  "machine": "Windows 11 24H2 current host (not a clean VM)",
+  "cleanInstall": {
+    "msi": "FitnessAnalyzer-3.0.msi",
+    "exitCode": 0,
+    "displayVersion": "3.0.0",
+    "executableExists": true,
+    "uninstallExitCode": 0,
+    "executableRemoved": true
+  },
+  "upgrade": {
+    "fromMsi": "FitnessAnalyzer-2.0.msi",
+    "fromVersion": "2.0.0",
+    "toMsi": "FitnessAnalyzer-3.0.msi",
+    "toVersion": "3.0.0",
+    "exitCode": 0,
+    "installDirPreserved": true
+  },
+  "rollback": {
+    "method": "uninstall 3.0 then install 2.0",
+    "installedVersion": "2.0.0",
+    "installExitCode": 0,
+    "uninstallExitCode": 0,
+    "msiDowngradeSupported": false
+  },
+  "blockers": [
+    "No independent clean Windows host",
+    "No trusted code-signing certificate",
+    "No Android/iOS real device",
+    "AppContainer registration failed on this host"
+  ]
+}

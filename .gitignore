@@ -1,0 +1,94 @@
+### IntelliJ IDEA ###
+out/
+.idea/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+dist-3.*/
+dist-beta-*/
+/nbdist/
+/.nb-gradle/
+
+### jpackage temp input ###
+/target/jpackage-input/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### 构建产物（可重新生成） ###
+target/
+dist/
+
+### 本地数据（健康数据，禁止入库） ###
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.dat
+/backup/
+/logs/
+
+### JavaFX SDK（体积大，按 README 自行解压到 lib/） ###
+lib/javafx-sdk-21/
+lib/sqlite-jdbc-*.jar
+checkdata/
+checkdata2/
+dist2/
+dist3/
+.runtime-tmp/
+app_prefs.properties
+ui_style_pref.properties
+ai_chat/
+reports/
+updates/
+photos/
+weekly_plans/
+/backups/
+/storage/
+
+hs_err_pid*.log
+replay_pid*.log
+planned_workouts/
+diet_plans.tsv
+ai_credential.dat
+*.migrated
+app.lock
+
+### Pi production runtime (rebuild with agent-sidecar/scripts/build-production.ps1) ###
+agent-sidecar/production/
+agent-sidecar/native/*.exe
+agent-sidecar/node_modules/
+
+### agent-sidecar/dist 是运行必需的编译产物，必须入库 ###
+!agent-sidecar/dist/
+!agent-sidecar/dist/**
+
+### 本地 UI 设计/审计工具产物（.oil-ui 自带忽略；不删除，仅不入库） ###
+.oil-ui/
+
+### 外部协作助手本地记忆（不属于项目产物） ###
+.workbuddy/
+
+### 3.4-B 本地云开发环境（Keycloak/PostgreSQL/MailHog 便携二进制与数据，禁止入库） ###
+.local-cloud/
+deploy/production/generated/
+deploy/production/secrets/

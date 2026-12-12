@@ -1,0 +1,83 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.fitnessanalyzer:FitnessAnalyzer >-----------------
+[INFO] Building FitnessAnalyzer 2.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ FitnessAnalyzer ---
+[INFO] argLine set to -javaagent:D:\\Java\\_m2repo\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\Programs\\FitnessAnalyzer\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ FitnessAnalyzer ---
+[INFO] Copying 13 resources from src to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ FitnessAnalyzer ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 409 source files with javac [debug target 22] to target\classes
+[INFO] /D:/Programs/FitnessAnalyzer/src/ui/RecordTableView.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /D:/Programs/FitnessAnalyzer/src/ui/RecordTableView.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /D:/Programs/FitnessAnalyzer/src/ui/RecordTableView.java: 某些输入文件使用了未经检查或不安全的操作。
+[INFO] /D:/Programs/FitnessAnalyzer/src/ui/RecordTableView.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ FitnessAnalyzer ---
+[INFO] skip non existing resourceDirectory D:\Programs\FitnessAnalyzer\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ FitnessAnalyzer ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 173 source files with javac [debug target 22] to target\test-classes
+[INFO] /D:/Programs/FitnessAnalyzer/test/storage/DecimalWeightPersistenceTest.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /D:/Programs/FitnessAnalyzer/test/storage/DecimalWeightPersistenceTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ FitnessAnalyzer ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running api.ApiConfigTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in api.ApiConfigTest
+[INFO] Running api.ApiDeviceTokenStoreTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.097 s -- in api.ApiDeviceTokenStoreTest
+[INFO] Running api.ApiHttpsServerTest
+数据目录: D:\Programs\FitnessAnalyzer\target\junit17745061137240017848\data
+2026-11-30 23:31:24.646 [INFO] 数据库基线结构已创建：v7（v8+ 交给 MigrationRunner）
+2026-11-30 23:31:24.769 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit17745061137240017848\data\backup\migrations\pre-v8-20261130-233124-681.db）
+2026-11-30 23:31:25.267 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit17745061137240017848\data\backup\migrations\pre-v9-20261130-233124-771.db）
+2026-11-30 23:31:25.368 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit17745061137240017848\data\backup\migrations\pre-v10-20261130-233125-272.db）
+2026-11-30 23:31:25.450 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit17745061137240017848\data\backup\migrations\pre-v11-20261130-233125-372.db）
+2026-11-30 23:31:25.484 [INFO] 数据库结构迁移完成：v7 -> v11：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit17745061137240017848\data\backup\migrations\pre-v8-20261130-233124-681.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit17745061137240017848\data\backup\migrations\pre-v9-20261130-233124-771.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit17745061137240017848\data\backup\migrations\pre-v10-20261130-233125-272.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit17745061137240017848\data\backup\migrations\pre-v11-20261130-233125-372.db）
+2026-11-30 23:31:25.485 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit17745061137240017848\data\fitness_analyzer.db
+2026-11-30 23:31:25.502 [INFO] SQLite JDBC 驱动加载成功
+2026-11-30 23:31:27.106 [INFO] 本地 API 已启动：bind=127.0.0.1:0 allowlist=0 tokenTtl=PT1H
+数据目录: D:\Programs\FitnessAnalyzer\target\junit12382238353641732810\data
+2026-11-30 23:31:28.280 [INFO] 数据库基线结构已创建：v7（v8+ 交给 MigrationRunner）
+2026-11-30 23:31:28.329 [INFO] 数据库迁移完成：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit12382238353641732810\data\backup\migrations\pre-v8-20261130-233128-285.db）
+2026-11-30 23:31:28.656 [INFO] 数据库迁移完成：v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit12382238353641732810\data\backup\migrations\pre-v9-20261130-233128-331.db）
+2026-11-30 23:31:28.736 [INFO] 数据库迁移完成：v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit12382238353641732810\data\backup\migrations\pre-v10-20261130-233128-660.db）
+2026-11-30 23:31:28.840 [INFO] 数据库迁移完成：v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit12382238353641732810\data\backup\migrations\pre-v11-20261130-233128-738.db）
+2026-11-30 23:31:28.866 [INFO] 数据库结构迁移完成：v7 -> v11：v8 v8-domain（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit12382238353641732810\data\backup\migrations\pre-v8-20261130-233128-285.db），v9 v9-exercise（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit12382238353641732810\data\backup\migrations\pre-v9-20261130-233128-331.db），v10 v10-progress-photo（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit12382238353641732810\data\backup\migrations\pre-v10-20261130-233128-660.db），v11 v11-agent-memory（迁移前备份：D:\Programs\FitnessAnalyzer\target\junit12382238353641732810\data\backup\migrations\pre-v11-20261130-233128-738.db）
+2026-11-30 23:31:28.867 [INFO] 数据库初始化完成：D:\Programs\FitnessAnalyzer\target\junit12382238353641732810\data\fitness_analyzer.db
+2026-11-30 23:31:30.087 [INFO] 本地 API 已启动：bind=127.0.0.1:0 allowlist=0 tokenTtl=PT1H
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.378 s -- in api.ApiHttpsServerTest
+[INFO] Running api.ApiPairingServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in api.ApiPairingServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ FitnessAnalyzer ---
+[INFO] Loading execution data file D:\Programs\FitnessAnalyzer\target\jacoco.exec
+[INFO] Analyzed bundle 'FitnessAnalyzer' with 626 classes
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check) @ FitnessAnalyzer ---
+[INFO] Loading execution data file D:\Programs\FitnessAnalyzer\target\jacoco.exec
+[INFO] Analyzed bundle 'FitnessAnalyzer' with 626 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  27.136 s
+[INFO] Finished at: 2026-11-30T23:31:36+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /app/
+Disallow: /account
+Disallow: /auth/
+Disallow: /login
+Disallow: /register

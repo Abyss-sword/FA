@@ -1,0 +1,11 @@
+# 3.5-B Lite 服务端 · 干净编译（clean test-compile）
+# 命令: $env:JAVA_HOME='D:\Java\jdk-22'; mvn -B -s D:\Java\_m2settings.xml clean test-compile
+# 工作目录: cloud-server（分支 feat/b-sync-server）
+# 执行时间: 2026-12-07 08:46 +08:00
+
+[INFO] Building FitnessAnalyzer Cloud Server 0.1.0
+[INFO] Compiling 100 source files with javac [debug parameters release 22] to target\classes
+[INFO] Compiling 18 source files with javac [debug parameters release 22] to target\test-classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  39.207 s
+[INFO] Finished at: 2026-12-07T08:46:01+08:00

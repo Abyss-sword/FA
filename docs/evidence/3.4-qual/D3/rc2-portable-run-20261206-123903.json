@@ -1,0 +1,26 @@
+﻿{
+    "schemaVersion":  1,
+    "kind":  "rc2-portable-run",
+    "timestamp":  "2026-12-06T12:39:03.4587931+08:00",
+    "zip":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc2\\FitnessAnalyzer-3.4.2-rc2-portable-win-x64.zip",
+    "work":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\qual-3.4\\D3\\portable-20261206-123903",
+    "dataDir":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\qual-3.4\\D3\\portable-20261206-123903\\data",
+    "checks":  {
+                   "zipSha256":  "07bb3ce1fd01ab536b71a93f149c4f758fd45004ffbf0026e5b954512982c139",
+                   "expectedSha256":  "07bb3ce1fd01ab536b71a93f149c4f758fd45004ffbf0026e5b954512982c139",
+                   "hashMatches":  true,
+                   "exe":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\qual-3.4\\D3\\portable-20261206-123903\\FitnessAnalyzer.exe",
+                   "exeVersion":  "3.4.2",
+                   "runtimePrismSw":  true,
+                   "runtimeGlass":  true,
+                   "appJar":  "FitnessAnalyzer-3.3.0.jar",
+                   "appJarSha256":  "916b0bc1195160998294b8fb187b2dc4b290992e4d0ff850ff072aeaf59e9ba0",
+                   "releaseJarSha256":  "916b0bc1195160998294b8fb187b2dc4b290992e4d0ff850ff072aeaf59e9ba0",
+                   "jarMatchesRelease":  true
+               },
+    "windows":  [
+
+                ],
+    "pass":  false,
+    "error":  "This command cannot be run due to the error: The operation was canceled by the user."
+}

@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-06T04:46:02.756Z",
+  "baselineHead": "17cedf7425af9ec8c26b718e886bc1f4df6353eb",
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26100",
+    "arch": "x64",
+    "hostname": "abyssword"
+  },
+  "node": "v24.4.1",
+  "java": "java version \"22.0.2\" 2024-07-16\r\nJava(TM) SE Runtime Environment (build 22.0.2+9-70)\r\nJava HotSpot(TM) 64-Bit Server VM (build 22.0.2+9-70, mixed mode, sharing)",
+  "openssl": "OpenSSL 3.0.15 3 Sep 2024 (Library: OpenSSL 3.0.15 3 Sep 2024)",
+  "psqlClient": "psql (PostgreSQL) 16.9",
+  "keycloakVersion": "26.8.2",
+  "postgresServer": "16.8 (initdb/postgres/pg_ctl from .local-cloud/bin/pgsql/bin)",
+  "ports": {
+    "postgres": 55433,
+    "keycloak": 8543,
+    "cloud": 9443,
+    "bff": 9444
+  },
+  "gitStatusNote": "working tree has pre-existing untracked release/3.2.3 artifacts unrelated to this task"
+}

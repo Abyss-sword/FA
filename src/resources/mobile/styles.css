@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light;
+  /* Design System 2.0 移动端映射：与桌面同一套语义色，色值取浅色基准 */
+  --bg:#F5F3EE; --surface:#FFFFFF; --surface-2:#EFEBE3; --ink:#1F2429; --muted:#5A646E;
+  --primary:#2C6B53; --primary-ink:#FFFFFF; --border:#DED8CC; --danger:#A8433A;
+  --warning:#9A6414; --warn-bg:#FFF4D6; --warn-border:#E8CD8F; --conflict-bg:#FFF6F2;
+  --radius-s:6px; --radius-m:10px; --radius-l:14px; --touch:44px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg:#0F1216; --surface:#161B21; --surface-2:#1D242C; --ink:#E8EDF2; --muted:#A7B3BF;
+    --primary:#63D2A8; --primary-ink:#06231A; --border:#2A333D; --danger:#E57373;
+    --warning:#E0A85C; --warn-bg:#2A2418; --warn-border:#5A4A2A; --conflict-bg:#2A1E1B;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin:0; min-height:100%; background:var(--bg); color:var(--ink); font-family:system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif; }
+body { padding-bottom: 72px; overflow-x: hidden; }
+header.topbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:var(--surface); border-bottom:1px solid var(--border); }
+.brand { font-weight:700; letter-spacing:.02em; }
+.net-status { font-size:12px; color:var(--muted); }
+.net-status.online { color:var(--primary); }
+main { padding: 16px; width:100%; max-width: 760px; margin:0 auto; overflow-wrap: anywhere; }
+.screen h1 { font-size:22px; margin:8px 0 12px; }
+.muted { color:var(--muted); font-size:13px; }
+.error { color:var(--danger); min-height:20px; font-size:13px; }
+label { display:block; margin:12px 0 4px; font-size:13px; color:var(--muted); }
+input { width:100%; padding:12px; min-height:var(--touch); border:1px solid var(--border); border-radius:var(--radius-m); background:var(--surface); font-size:16px; }
+button { border:1px solid var(--border); border-radius:var(--radius-m); padding:12px 14px; min-height:var(--touch); background:var(--surface); color:var(--ink); font-size:15px; font-weight:600; }
+button.primary { background:var(--primary); color:var(--primary-ink); border-color:var(--primary); }
+button.button-success { background:#2f7d5f; color:#fff; border-color:#2f7d5f; }
+button.danger { color:var(--danger); }
+button:disabled { opacity:.55; }
+.row { display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+.row.between { justify-content:space-between; }
+.cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin:12px 0; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; }
+.card .value { font-size:24px; font-weight:700; margin-top:4px; }
+.card .label { color:var(--muted); font-size:12px; }
+.exercise { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; }
+.exercise h2 { font-size:16px; margin:0 0 8px; }
+.set-row { display:grid; grid-template-columns: 28px 1fr 1fr; gap:8px; align-items:center; margin:8px 0; }
+.set-row input { padding:8px; font-size:14px; }
+.set-row .set-index { color:var(--muted); font-size:12px; }
+.conflict { border-color:var(--warn-border); background:var(--conflict-bg); margin:10px 0; }
+.conflict .row { margin-top:10px; }
+.timer { background:var(--warn-bg); border:1px solid var(--warn-border); border-radius:10px; padding:8px 10px; font-weight:700; }
+.bottomnav { position:fixed; bottom:0; left:0; right:0; display:flex; justify-content:space-around; background:var(--surface); border-top:1px solid var(--border); padding:8px 8px calc(8px + env(safe-area-inset-bottom)); }
+.bottomnav button { flex:1; min-width:0; border:0; background:transparent; padding:8px 4px; color:var(--muted); }
+.bottomnav button.active { color:var(--primary); }
+.bottomnav button[hidden] { display:none; }
+@media (max-width: 380px) { .set-row { grid-template-columns: 24px 1fr 1fr; } }
+
+/* 3.5-B 云模式：链接按钮与云面板 */
+.button-link { display:inline-flex; align-items:center; justify-content:center; min-height:var(--touch); padding:12px 14px; border:1px solid var(--primary); border-radius:var(--radius-m); background:var(--primary); color:var(--primary-ink); font-weight:600; text-decoration:none; }
+#cloud-panel { margin:12px 0; }
+#cloud-panel .row { margin-top:10px; }
+#cloud-panel .value { font-size:18px; }
+#cloud-workspaces .card button { margin-top:10px; }

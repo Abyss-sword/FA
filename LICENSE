@@ -1,0 +1,53 @@
+PROPRIETARY SOFTWARE LICENSE — NOT OPEN SOURCE
+
+Copyright (c) 2026 FitnessAnalyzer. All rights reserved.
+
+1. Nature of the materials
+
+This repository, together with the software, source code, object code, documentation, design materials, specifications, test data, and related artefacts contained in it (collectively, the "Materials"), is proprietary and confidential. The Materials are not open source software.
+
+2. Limited permission
+
+Authorised recipients may access the Materials solely for the purposes of evaluation, technical audit, and verification of reproducible builds. This limited permission does not constitute a licence to use the Materials for any production, commercial, or derivative purpose.
+
+3. Rights not granted
+
+No licence or right, whether express, implied, by estoppel, or otherwise, is granted under any copyright, patent, trademark, trade secret, or other intellectual-property right. Without prior written permission from the copyright holder, you may not:
+
+   a. copy, reproduce, or redistribute the Materials;
+   b. modify, adapt, translate, or create derivative works from the Materials;
+   c. fork, publish, sublicense, sell, lease, or otherwise make the Materials available to third parties;
+   d. remove or alter any copyright, confidentiality, or proprietary notices.
+
+The presence of source code in a publicly accessible repository does not constitute an offer to license, a waiver of rights, or a publication into the public domain.
+
+4. Third-party components
+
+Certain components may be subject to separate upstream licence terms. Those components remain governed by their respective licences. Nothing in this notice grants rights to such components beyond the terms established by their respective owners.
+
+5. Disclaimer
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE MATERIALS.
+
+---
+
+专有软件许可声明 — 非开源
+
+版权所有 (c) 2026 FitnessAnalyzer。保留所有权利。
+
+本仓库及其中的软件、源代码、目标代码、文档、设计材料、规范、测试数据与相关制品（合称“资料”）均为专有且保密资料，不属于开源软件。
+
+授权接收者仅可为评估、技术审计与可复现构建验证之目的访问资料。该有限许可不构成任何生产、商业或衍生用途的授权。
+
+未授予任何明示、暗示、默许或其他形式的著作权、专利权、商标权、商业秘密或其他知识产权许可。未经版权持有人事先书面许可，不得：
+
+   a. 复制、再现或再分发资料；
+   b. 修改、改编、翻译资料或基于资料创建衍生作品；
+   c. 分支、发布、转授权、出售、出租或以其他方式向第三方提供资料；
+   d. 删除或更改任何版权、保密或专有声明。
+
+源代码出现在公开可访问的仓库中，不构成许可要约、权利放弃或进入公有领域。
+
+部分第三方组件可能适用其上游许可条款；该等组件仍受各自许可约束。本声明不授予超出其权利人约定范围的任何权利。
+
+资料按“现状”提供，不附带任何明示或暗示的保证，包括但不限于适销性、特定用途适用性与不侵权保证。版权持有人不对因使用资料而产生的任何索赔、损害或其他责任负责。

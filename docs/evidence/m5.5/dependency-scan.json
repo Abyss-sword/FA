@@ -1,0 +1,37 @@
+﻿[
+    {
+        "package":  "org.openjfx:javafx-controls",
+        "version":  "21.0.9",
+        "vulnerabilities":  ""
+    },
+    {
+        "package":  "org.openjfx:javafx-fxml",
+        "version":  "21.0.9",
+        "vulnerabilities":  ""
+    },
+    {
+        "package":  "org.openjfx:javafx-graphics",
+        "version":  "21.0.9",
+        "vulnerabilities":  ""
+    },
+    {
+        "package":  "org.openjfx:javafx-web",
+        "version":  "21.0.9",
+        "vulnerabilities":  ""
+    },
+    {
+        "package":  "org.xerial:sqlite-jdbc",
+        "version":  "3.51.1.0",
+        "vulnerabilities":  ""
+    },
+    {
+        "package":  "org.junit.jupiter:junit-jupiter",
+        "version":  "5.10.2",
+        "vulnerabilities":  ""
+    },
+    {
+        "package":  "com.google.zxing:core",
+        "version":  "3.5.3",
+        "vulnerabilities":  ""
+    }
+]

@@ -1,0 +1,49 @@
+﻿{
+    "op":  "launch-existing",
+    "user":  "abyssword\\fa_rc1_124323",
+    "profile":  "C:\\Users\\FA_RC1_124323",
+    "timestamp":  "2026-12-06T12:45:06.3437436+08:00",
+    "ok":  false,
+    "launch":  {
+                   "LauncherPid":  41104,
+                   "Windows":  {
+                                   "Handle":  2889290,
+                                   "Title":  "FitnessAnalyzer"
+                               }
+               },
+    "ui":  {
+               "workspaceWindowSeen":  false,
+               "createdWorkspace":  false,
+               "enterClicked":  false,
+               "welcomeSeen":  false,
+               "welcomeDismissed":  false,
+               "mainWindowSeen":  false,
+               "windowTitles":  [
+                                    "FitnessAnalyzer"
+                                ],
+               "tabs":  [
+
+                        ],
+               "logTail":  [
+
+                           ],
+               "dataFiles":  [
+
+                             ],
+               "dbPresent":  false,
+               "identityDbPresent":  false,
+               "markerPresent":  false
+           },
+    "snapshot":  [
+                     {
+                         "name":  "identity.db",
+                         "bytes":  102400,
+                         "sha256":  "7f2b25dc52de30685a85c09c0dbba9a051a3aa96c85dd199b316a488a4fe1145"
+                     },
+                     {
+                         "name":  "rc1-acceptance-marker.txt",
+                         "bytes":  53,
+                         "sha256":  "813bf4414d224fb80c8b3c8f8d7c1045d4d36a0711495fa9a7a26a2c2cf670ca"
+                     }
+                 ]
+}

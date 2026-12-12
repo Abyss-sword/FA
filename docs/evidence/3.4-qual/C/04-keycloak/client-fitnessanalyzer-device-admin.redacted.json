@@ -1,0 +1,56 @@
+[
+  {
+    "id": "a31923b1-c54a-47f9-ac6d-3a884d0653c9",
+    "clientId": "fitnessanalyzer-device-admin",
+    "surrogateAuthRequired": false,
+    "enabled": true,
+    "alwaysDisplayInConsole": false,
+    "clientAuthenticatorType": "client-secret",
+    "secret": "<redacted:sha256:a4037129895a>",
+    "redirectUris": [],
+    "webOrigins": [],
+    "notBefore": 0,
+    "bearerOnly": false,
+    "consentRequired": false,
+    "standardFlowEnabled": false,
+    "implicitFlowEnabled": false,
+    "directAccessGrantsEnabled": false,
+    "serviceAccountsEnabled": true,
+    "publicClient": false,
+    "frontchannelLogout": false,
+    "protocol": "openid-connect",
+    "attributes": {
+      "realm_client": "false",
+      "post.logout.redirect.uris": "+"
+    },
+    "authenticationFlowBindingOverrides": {},
+    "fullScopeAllowed": true,
+    "nodeReRegistrationTimeout": -1,
+    "protocolMappers": [
+      {
+        "id": "019c63f3-9282-4a29-bfa1-99f766a05181",
+        "name": "admin roles",
+        "protocol": "openid-connect",
+        "protocolMapper": "oidc-usermodel-client-role-mapper",
+        "consentRequired": false,
+        "config": {
+          "access.token.claim": "true",
+          "claim.name": "resource_access.realm-management.roles",
+          "jsonType.label": "String",
+          "usermodel.clientRoleMapping.clientId": "realm-management",
+          "multivalued": "true"
+        }
+      }
+    ],
+    "defaultClientScopes": [
+      "kc-admin-api",
+      "basic"
+    ],
+    "optionalClientScopes": [],
+    "access": {
+      "view": true,
+      "configure": true,
+      "manage": true
+    }
+  }
+]

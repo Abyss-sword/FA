@@ -1,0 +1,9 @@
+Keycloak version: 26.8.2
+discovery HTTP: 200 issuer=https://localhost:8543/realms/fitnessanalyzer
+authorization_endpoint=https://localhost:8543/realms/fitnessanalyzer/protocol/openid-connect/auth
+token_endpoint=https://localhost:8543/realms/fitnessanalyzer/protocol/openid-connect/token
+jwks_uri=https://localhost:8543/realms/fitnessanalyzer/protocol/openid-connect/certs
+password grant desktop HTTP=400 body={"error":"unauthorized_client","error_description":"Client not allowed for direct access grants"}
+password grant web HTTP=401 body={"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+realm.sslRequired=all registrationAllowed=false bruteForceProtected=true
+realm.verifyEmail=true smtp.host=smtp.qual-test.example smtp.starttls=true

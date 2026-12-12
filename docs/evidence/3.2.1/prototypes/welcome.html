@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>FA 3.2.1 · 欢迎</title>
+<link rel="stylesheet" href="proto.css">
+<style>
+  .page { padding: 40px 48px; display:flex; flex-direction:column; min-height: calc(100vh - 44px); }
+  .brandline { display:flex; align-items:center; gap:10px; }
+  .brandline .mark { width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:12px; }
+  .brandline b { font-size:14px; letter-spacing:.2px; }
+  .hero { margin-top: 56px; max-width: 760px; }
+  .hero .eyebrow { font-size:11px; font-weight:700; letter-spacing:1.2px; color:var(--accent); }
+  .hero h1 { font-size:30px; line-height:1.4; margin:10px 0 8px; }
+  .hero p { font-size:15px; line-height:1.8; color:var(--text-2); max-width: 620px; }
+  .paths { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top: 28px; max-width: 980px; }
+  .path { border:1px solid var(--border); border-radius:12px; background:var(--surface); padding:16px; display:flex; flex-direction:column; gap:6px; }
+  .path.primary { border-color: var(--accent); }
+  .path .t { font-size:14px; font-weight:700; }
+  .path .d { font-size:12px; line-height:1.7; color:var(--text-3); flex:1; }
+  .foot { margin-top:auto; padding-top:22px; display:flex; align-items:center; gap:14px; font-size:12px; color:var(--text-3); }
+</style>
+<script>if (location.search.includes("theme=light")) document.documentElement.dataset.theme="light";</script>
+</head><body>
+<header class="titlebar">
+  <div class="brand"><span class="mark">FA</span><strong>Fitness Analyzer</strong></div>
+  <nav class="menu"><button>文件</button><button>编辑</button><button>视图</button><button>帮助</button></nav>
+  <div class="drag"></div>
+  <div class="win"><button>—</button><button>□</button><button class="close">✕</button></div>
+</header>
+<div class="shell">
+<aside class="rail">
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg><span>今日</span><span class="kbd">1</span></button>
+  <button class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3v6H3zM18 9h3v6h-3zM6 12h12"/><path d="M8 7v10M16 7v10"/></svg><span>训练</span><span class="kbd">2</span></button>
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 8c0-2 1.5-2.5 1.5-4M14 8c0-2 1.5-2.5 1.5-4"/></svg><span>饮食</span><span class="kbd">3</span></button>
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-5 3 3 5-6"/></svg><span>进展</span><span class="kbd">4</span></button>
+  <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.5 6.5l2 2M3 13h3M18.5 8.5l-2 2M21 13h-3"/><path d="M8 21h8M9 17h6a5 5 0 0 0 0-10H9a5 5 0 0 0 0 10Z"/></svg><span>AI 教练</span><span class="kbd">5</span></button>
+  <div class="nav-group">数据管理</div>
+  <button class="nav-item"><span>回收站</span></button>
+  <button class="nav-item"><span>备份与导入</span></button>
+  <div class="spacer"></div>
+  <button class="nav-item"><span>设置</span></button>
+  <div class="foot-note"><span class="dot"></span>本地数据 · 离线可用</div>
+</aside>
+<main class="content">
+<div class="page">
+  <div class="brandline"><span class="mark">FA</span><b>Fitness Analyzer</b><span class="faint" style="font-size:12px">3.2.1</span></div>
+  <div class="hero">
+    <div class="eyebrow">WELCOME</div>
+    <h1>把训练、饮食与恢复，<br>放进一个本地的个人工作台。</h1>
+    <p>不需要先配置完所有东西。选择一条最接近你现在的路径，剩下的可以随时在设置与帮助中心里补。</p>
+  </div>
+  <div class="paths">
+    <div class="path primary"><div class="t">创建训练计划</div><div class="d">从目标与器械出发生成计划，或从模板开始；计划库可以随时改动作与组次。</div><button class="btn primary">开始创建</button></div>
+    <div class="path"><div class="t">导入历史记录</div><div class="d">把已有的训练日志导入，保留日期与动作；导入前会预览，不会覆盖现有数据。</div><button class="btn secondary">选择文件</button></div>
+    <div class="path"><div class="t">直接记录一次</div><div class="d">先不建计划，直接记录今天的训练；之后可以随时把它归入计划或保持独立。</div><button class="btn secondary">开始记录</button></div>
+  </div>
+  <div class="foot"><span>所有数据保存在本机 · 离线可用</span><span style="margin-left:auto">帮助中心 · 更新说明 · 设置</span></div>
+</div></main>
+</div>
+</body></html>

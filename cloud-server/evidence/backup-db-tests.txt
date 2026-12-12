@@ -1,0 +1,8 @@
+﻿=== 3.5-A cloud backup PostgreSQL service-flow tests ===
+time=2026-12-07T06:38:47+08:00
+command=mvn -f cloud-server/pom.xml test   (BackupFlowDatabaseTest uses real PostgreSQL 16.8 @127.0.0.1:55432/fitnessanalyzer)
+env: FA_CLOUD_IT unset (no Keycloak needed); database reachability checked by @EnabledIf
+
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.427 s -- in com.fitnessanalyzer.cloud.service.BackupFlowDatabaseTest
+
+Covered: create/idempotent-create/conflict; 3-chunk upload/idempotent chunk/chunk_conflict/checksum_mismatch/invalid size; commit incomplete/wrong content SHA/total-byte mismatch/concatenated-hash mismatch; commit success + quota CAS; duplicate commit; history keyset pagination + limit/cursor validation; detail/public manifest; single-chunk and streamed full download byte equality; delete + async task + quota release + DELETED; retention maxVersions/maxBytes/keepDays; entitlement_required; OWNER forbidden; cross-workspace 404; envelope_in_use + force; cancel/reuse clientBackupId; expired upload cleanup + 410; orphan object cleanup; workspace unbind/account deletion enqueue; audit detail sanitization.

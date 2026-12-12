@@ -1,0 +1,123 @@
+﻿{
+    "schemaVersion":  3,
+    "kind":  "release-acceptance",
+    "mode":  "msi",
+    "timestamp":  "2026-12-07T10:30:30.7795697+08:00",
+    "host":  "ABYSSWORD",
+    "user":  "shenm",
+    "root":  "D:\\Programs\\FitnessAnalyzer",
+    "evidenceDir":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta",
+    "pass":  true,
+    "checks":  {
+                   "artifact":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.5-beta\\FitnessAnalyzer-3.5.0-user.msi",
+                   "artifactSha":  "7a4451ff05356e12c55c371f451252a68d7c5fa45760e4b992df5941d970ae49",
+                   "expectedJarSha":  "b46634089f1e7367340814a40759a535a1fc203ea955ba69af22171821684c6a",
+                   "guiDataDir":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-gui",
+                   "workflowDataDir":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow",
+                   "realAppDataDir":  "C:\\Users\\shenm\\AppData\\Roaming\\FitnessAnalyzer",
+                   "msiInstallExit":  0,
+                   "msiInstallLog":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\msi-install.log",
+                   "installDir":  "C:\\Users\\shenm\\AppData\\Local\\FitnessAnalyzer",
+                   "installDirPresent":  true,
+                   "startMenuShortcut":  true,
+                   "msiAdminExtractExit":  0,
+                   "msiInnerJarSha":  "b46634089f1e7367340814a40759a535a1fc203ea955ba69af22171821684c6a",
+                   "appFacts":  {
+                                    "appDir":  "C:\\Users\\shenm\\AppData\\Local\\FitnessAnalyzer",
+                                    "exe":  "C:\\Users\\shenm\\AppData\\Local\\FitnessAnalyzer\\FitnessAnalyzer.exe",
+                                    "exePresent":  true,
+                                    "exeVersion":  "3.5.0",
+                                    "runtimeBin":  "C:\\Users\\shenm\\AppData\\Local\\FitnessAnalyzer\\runtime\\bin",
+                                    "bundledJava":  false,
+                                    "dlls":  {
+                                                 "prism_sw.dll":  true,
+                                                 "glass.dll":  true,
+                                                 "javafx_font.dll":  true,
+                                                 "msvcp140.dll":  true,
+                                                 "vcruntime140.dll":  true
+                                             },
+                                    "jar":  "C:\\Users\\shenm\\AppData\\Local\\FitnessAnalyzer\\app\\FitnessAnalyzer-3.5.0.jar",
+                                    "jarSha":  "b46634089f1e7367340814a40759a535a1fc203ea955ba69af22171821684c6a"
+                                },
+                   "jarMatchesBuildInfo":  true,
+                   "welcomeAutomation":  {
+                                             "attempted":  true,
+                                             "invoked":  true,
+                                             "names":  [
+                                                           "FitnessAnalyzer"
+                                                       ],
+                                             "error":  "",
+                                             "hwnd":  3608082,
+                                             "posted":  true
+                                         },
+                   "launch1":  {
+                                   "method":  "exe",
+                                   "pid":  12036,
+                                   "ready":  true,
+                                   "alive":  true,
+                                   "window":  "",
+                                   "initLog":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-gui\\workspaces\\ws-6fc8944a-3bbd-45fc-ab89-0bfbd5859dfa\\logs\\app.log"
+                               },
+                   "startup1":  {
+                                    "identityDb":  true,
+                                    "workspaceCount":  1,
+                                    "businessDbCount":  1,
+                                    "initializedLog":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-gui\\workspaces\\ws-6fc8944a-3bbd-45fc-ab89-0bfbd5859dfa\\logs\\app.log",
+                                    "appLock":  true
+                                },
+                   "stop1":  {
+                                 "remaining":  [
+
+                                               ]
+                             },
+                   "workflowCreate":  {
+                                          "phase":  "create",
+                                          "exit":  0,
+                                          "output":  "����Ŀ¼: D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\r\njava.exe : 2026-12-07 10:31:18.528 [INFO] ���ݿ���߽ṹ�Ѵ�����v7��v8+ ���� MigrationRunner��\r\nAt D:\\Programs\\FitnessAnalyzer\\scripts\\release\\verify-3.5-beta.ps1:98 char:16\r\n+   try { $out = \u0026 $java @javaArgs 2\u003e\u00261 } finally { $ErrorActionPrefere ...\r\n+                ~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (2026-12-07 10:3...grationRunner��:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n2026-12-07 10:31:18.642 [INFO] ���ݿ�Ǩ����ɣ�v8 v8-domain��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3\r\n.5-beta\\data-workflow\\backup\\migrations\\pre-v8-20261207-103118-553.db��\r\n2026-12-07 10:31:19.157 [INFO] ���ݿ�Ǩ����ɣ�v9 v9-exercise��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi\r\n-3.5-beta\\data-workflow\\backup\\migrations\\pre-v9-20261207-103118-644.db��\r\n2026-12-07 10:31:19.247 [INFO] ���ݿ�Ǩ����ɣ�v10 v10-progress-photo��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\ve\r\nrify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v10-20261207-103119-161.db��\r\n2026-12-07 10:31:19.328 [INFO] ���ݿ�Ǩ����ɣ�v11 v11-agent-memory��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\veri\r\nfy\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v11-20261207-103119-249.db��\r\n2026-12-07 10:31:19.416 [INFO] ���ݿ�Ǩ����ɣ�v12 v12-sync-receipt��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\veri\r\nfy\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v12-20261207-103119-332.db��\r\n2026-12-07 10:31:19.491 [INFO] ���ݿ�Ǩ����ɣ�v13 v13-adaptive-loop-and-record-uuid��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\\r\n.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v13-20261207-103119-420.db��\r\n2026-12-07 10:31:19.568 [INFO] ���ݿ�Ǩ����ɣ�v14 v14-dataset-rehydrate��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\r\n\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v14-20261207-103119-495.db��\r\n2026-12-07 10:31:19.706 [INFO] ���ݿ�Ǩ����ɣ�v15 v15-adaptive-hardening��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tm\r\np\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v15-20261207-103119-571.db��\r\n2026-12-07 10:31:19.782 [INFO] ���ݿ�Ǩ����ɣ�v16 v16-adaptive-outcome-scope��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtim\r\ne-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v16-20261207-103119-708.db��\r\n2026-12-07 10:31:19.863 [INFO] ���ݿ�Ǩ����ɣ�v17 v17-outcome-intervention-split��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.ru\r\nntime-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v17-20261207-103119-785.db��\r\n2026-12-07 10:31:19.946 [INFO] ���ݿ�Ǩ����ɣ�v18 v18-outcome-execution-times��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runti\r\nme-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v18-20261207-103119-865.db��\r\n2026-12-07 10:31:20.024 [INFO] ���ݿ�Ǩ����ɣ�v19 v19-stable-execution-link��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime\r\n-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v19-20261207-103119-949.db��\r\n2026-12-07 10:31:20.111 [INFO] ���ݿ�Ǩ����ɣ�v20 v20-workout-source-date��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-t\r\nmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v20-20261207-103120-027.db��\r\n2026-12-07 10:31:20.186 [INFO] ���ݿ�Ǩ����ɣ�v21 v21-sync-conflict��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\ver\r\nify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v21-20261207-103120-114.db��\r\n2026-12-07 10:31:20.216 [INFO] ���ݿ�ṹǨ����ɣ�v7 -\u003e v21��v8 v8-domain��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\\r\nverify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v8-20261207-103118-553.db����v9 v9-exercise��Ǩ��ǰ���ݣ�D:\\Progra\r\nms\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v9-20261207-103118-644.db����v1\r\n0 v10-progress-photo��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrat\r\nions\\pre-v10-20261207-103119-161.db����v11 v11-agent-memory��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\m\r\nsi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v11-20261207-103119-249.db����v12 v12-sync-receipt��Ǩ��ǰ���ݣ�D:\\Program\r\ns\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v12-20261207-103119-332.db����v1\r\n3 v13-adaptive-loop-and-record-uuid��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflo\r\nw\\backup\\migrations\\pre-v13-20261207-103119-420.db����v14 v14-dataset-rehydrate��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.\r\nruntime-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v14-20261207-103119-495.db����v15 v15-adaptive-hard\r\nening��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v15-20\r\n261207-103119-571.db����v16 v16-adaptive-outcome-scope��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.\r\n5-beta\\data-workflow\\backup\\migrations\\pre-v16-20261207-103119-708.db����v17 v17-outcome-intervention-split��Ǩ��ǰ���ݣ�D\r\n:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v17-20261207-103119-785\r\n.db����v18 v18-outcome-execution-times��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-work\r\nflow\\backup\\migrations\\pre-v18-20261207-103119-865.db����v19 v19-stable-execution-link��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAna\r\nlyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pre-v19-20261207-103119-949.db����v20 v20-workou\r\nt-source-date��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\\backup\\migrations\\pr\r\ne-v20-20261207-103120-027.db����v21 v21-sync-conflict��Ǩ��ǰ���ݣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5\r\n-beta\\data-workflow\\backup\\migrations\\pre-v21-20261207-103120-114.db��\r\n2026-12-07 10:31:20.217 [INFO] ���ݿ��ʼ����ɣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\\\r\nfitness_analyzer.db\r\n2026-12-07 10:31:20.232 [INFO] SQLite JDBC �������سɹ�\r\n2026-12-07 10:31:20.324 [INFO] �ɹ���classpath������Դ�ļ�: messages_zh_CN.properties\r\nRC4_SMOKE create OK plan=RC4 Smoke Plan reportBytes=5169\r\n",
+                                          "createOk":  true,
+                                          "verifyOk":  false,
+                                          "reportBytes":  5169
+                                      },
+                   "workflowVerify":  {
+                                          "phase":  "verify",
+                                          "exit":  0,
+                                          "output":  "����Ŀ¼: D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-workflow\r\njava.exe : 2026-12-07 10:31:20.981 [INFO] ���ݿ��ʼ����ɣ�D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\dat\r\na-workflow\\fitness_analyzer.db\r\nAt D:\\Programs\\FitnessAnalyzer\\scripts\\release\\verify-3.5-beta.ps1:98 char:16\r\n+   try { $out = \u0026 $java @javaArgs 2\u003e\u00261 } finally { $ErrorActionPrefere ...\r\n+                ~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (2026-12-07 10:3...ess_analyzer.db:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n2026-12-07 10:31:20.985 [INFO] SQLite JDBC �������سɹ�\r\nRC4_SMOKE verify OK schema=21 reportBytes=5169\r\n",
+                                          "createOk":  false,
+                                          "verifyOk":  true,
+                                          "reportBytes":  5169
+                                      },
+                   "launch2":  {
+                                   "method":  "exe",
+                                   "pid":  14116,
+                                   "ready":  true,
+                                   "alive":  true,
+                                   "window":  "",
+                                   "initLog":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-gui\\workspaces\\ws-6fc8944a-3bbd-45fc-ab89-0bfbd5859dfa\\logs\\app.log"
+                               },
+                   "logGrewAfterRestart":  true,
+                   "startup2":  {
+                                    "identityDb":  true,
+                                    "workspaceCount":  1,
+                                    "businessDbCount":  1,
+                                    "initializedLog":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\data-gui\\workspaces\\ws-6fc8944a-3bbd-45fc-ab89-0bfbd5859dfa\\logs\\app.log",
+                                    "appLock":  true
+                                },
+                   "stop2":  {
+                                 "remaining":  [
+
+                                               ]
+                             },
+                   "msiUninstallExit":  0,
+                   "msiUninstallLog":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\verify\\msi-3.5-beta\\msi-uninstall.log",
+                   "installDirAfterUninstall":  false,
+                   "shortcutAfterUninstall":  false,
+                   "realAppDataUntouched":  true,
+                   "realAppDataDiff":  [
+
+                                       ]
+               },
+    "limitations":  [
+
+                    ],
+    "finishedAt":  "2026-12-07T10:31:40.1875940+08:00"
+}

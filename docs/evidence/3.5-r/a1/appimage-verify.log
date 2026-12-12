@@ -1,0 +1,7 @@
+﻿[10:28:27] mode=appimage appDir=D:\Programs\FitnessAnalyzer\dist\FitnessAnalyzer
+[10:28:27] started exe pid=36836
+[10:28:59] welcome automation attempted=True invoked=True windows=FitnessAnalyzer
+[10:29:05] rc4smoke create java=D:\Java\jdk-22\bin\java.exe
+[10:29:09] rc4smoke verify java=D:\Java\jdk-22\bin\java.exe
+[10:29:09] started exe pid=11472
+[10:29:12] ACCEPTANCE PASS mode=appimage

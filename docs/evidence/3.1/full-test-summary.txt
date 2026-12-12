@@ -1,0 +1,19 @@
+FitnessAnalyzer 3.1 全量测试汇总
+日期：2026-12-02
+命令：mvn -B -s D:\Java\_m2settings.xml '-Dsurefire.rerunFailingTestsCount=1' test
+结果：Tests run: 753, Failures: 0, Errors: 0, Skipped: 3
+构建：BUILD SUCCESS（总耗时 04:15 min）
+环境：Java 22.0.2, Windows 11, 本地 Maven
+
+说明：
+- 前一次全量运行有 2 个 Pi mock 侧车 HANDSHAKE_FAILED 偶发失败；单独重跑 PiSidecarRuntimeTest 7/7 通过，最终全量用 surefire rerun 机制通过，未出现标记为 Flake 的用例。
+- 全量运行后仅调整了 EvidenceVerifier 的 memory profile 过滤（null 语义不变），随后定向运行 EvidenceVerifierTest/ClaimEvidenceScopeTest/OnlineToolLoopTest/ContextBuilderTest/ToolSchemasTest 共 12 项全部通过。
+- 3 个 skipped 是本机环境条件跳过（与 3.1 改动无关）。
+补充：
+- 2026-12-02 mvn package 再次通过全量 753 项（0 失败/0 错误/3 跳过），JaCoCo check 通过，生成 target/FitnessAnalyzer-3.0.jar，BUILD SUCCESS。
+最终（付费修复后）：
+- 2026-12-02 mvn package：Tests run: 755, Failures: 0, Errors: 0, Skipped: 3；JaCoCo check 通过；BUILD SUCCESS。
+最终（付费修复+定向复测后）：
+- 2026-12-02 mvn package：Tests run: 759, Failures: 0, Errors: 0, Skipped: 3；JaCoCo check 通过；BUILD SUCCESS。
+Release Hardening 最终：
+- 2026-12-02 mvn package：Tests run: 775, Failures: 0, Errors: 0, Skipped: 2；JaCoCo check 通过；BUILD SUCCESS。

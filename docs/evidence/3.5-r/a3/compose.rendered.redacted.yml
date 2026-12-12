@@ -1,0 +1,190 @@
+name: fitnessanalyzer-production
+services:
+  postgres:
+    image: postgres:16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg-root-password
+    entrypoint: ["bash", "/opt/fa/postgres-entrypoint.sh"]
+    command: ["postgres", "-c", "ssl=on", "-c", "ssl_cert_file=/var/lib/postgresql/server.crt", "-c", "ssl_key_file=/var/lib/postgresql/server.key", "-c", "password_encryption=scram-sha-256"]
+    secrets: [pg-root-password, cloud-db-password, keycloak-db-password, postgres-cert, postgres-key]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-entrypoint.sh:/opt/fa/postgres-entrypoint.sh:ro
+      - ./init-db.sh:/docker-entrypoint-initdb.d/10-fa.sh:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
+    command: ["start", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak?sslmode=verify-full&sslrootcert=/run/secrets/internal-ca
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: <redacted:sha256:13b0e55b2b0bb969>
+      KC_HOSTNAME: https://auth.qual-test.example
+      KC_HOSTNAME_STRICT: "true"
+      KC_HTTP_ENABLED: "false"
+      KC_HTTPS_CERTIFICATE_FILE: /run/secrets/keycloak-cert
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /run/secrets/keycloak-key
+      KC_PROXY_HEADERS: xforwarded
+      KC_PROXY_TRUSTED_ADDRESSES: 172.30.34.2
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: <redacted:sha256:552f00b2ebeeeb69>
+      JAVA_OPTS_APPEND: -Djavax.net.ssl.trustStore=/run/secrets/internal-truststore -Djavax.net.ssl.trustStorePassword=changeit
+    secrets: [keycloak-cert, keycloak-key, internal-ca, internal-truststore]
+    volumes: ["./generated/realm.json:/opt/keycloak/data/import/realm.json:ro"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks: [backend, egress]
+    restart: unless-stopped
+  cloud:
+    build:
+      context: ../..
+      dockerfile: deploy/production/Dockerfile.cloud
+      args:
+        MAVEN_IMAGE: maven:3.9.12-eclipse-temurin-25@sha256:4f82a03a7d6679281952d628131299b1be88d7030a49c6a2b7d2ba2642e44e3e
+        JAVA_IMAGE: eclipse-temurin:25-jre@sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      FA_CLOUD_PORT: "8081"
+      FA_CLOUD_DB_URL: jdbc:postgresql://postgres:5432/fitnessanalyzer?sslmode=verify-full&sslrootcert=/run/secrets/internal-ca
+      FA_CLOUD_DB_USER: fitnessanalyzer
+      FA_OIDC_ISSUER_URI: https://auth.qual-test.example/realms/fitnessanalyzer
+      FA_OIDC_JWK_SET_URI: https://keycloak:8443/realms/fitnessanalyzer/protocol/openid-connect/certs
+      FA_DEVICE_ADMIN_BASE_URL: https://keycloak:8443
+      FA_TLS_CERT: /run/secrets/cloud-cert
+      FA_TLS_KEY: /run/secrets/cloud-key
+      JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/run/secrets/internal-truststore -Djavax.net.ssl.trustStorePassword=changeit
+    secrets:
+      - source: cloud-db-password
+        target: FA_CLOUD_DB_PASSWORD
+      - source: device-admin-secret
+        target: FA_DEVICE_ADMIN_CLIENT_SECRET
+      - cloud-cert
+      - cloud-key
+      - internal-ca
+      - internal-truststore
+    networks: [backend]
+    depends_on:
+      postgres: {condition: service_healthy}
+      keycloak: {condition: service_started}
+    restart: unless-stopped
+  website:
+    build:
+      context: ../..
+      dockerfile: deploy/production/Dockerfile.website
+      args: {NODE_IMAGE: "node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f"}
+    environment:
+      FA_WEB_MODE: production
+      FA_WEB_BIND: 0.0.0.0
+      FA_WEB_PORT: "8090"
+      FA_WEB_OIDC_ISSUER: https://auth.qual-test.example/realms/fitnessanalyzer
+      FA_WEB_OIDC_CLIENT_SECRET_FILE: /run/secrets/web-client-secret
+      FA_WEB_REDIRECT_URI: https://site.qual-test.example/auth/callback
+      FA_WEB_POST_LOGOUT_REDIRECT_URI: https://site.qual-test.example/
+      FA_WEB_CLOUD_API_BASE: https://cloud:8081
+      FA_WEB_COOKIE_SECURE: "true"
+      # The edge is the only reachable front door; trust its single-hop
+      # X-Forwarded-For/X-Forwarded-Proto so rate limits are per client, not per edge.
+      FA_WEB_TRUST_PROXY: "1"
+      FA_WEB_TLS_CERT_FILE: /run/secrets/website-cert
+      FA_WEB_TLS_KEY_FILE: /run/secrets/website-key
+      FA_WEB_DATA_DIR: /data
+      FA_WEB_MAX_SESSIONS: "500"
+      FA_WEB_SESSION_TTL_SECONDS: "28800"
+      FA_WEB_SESSION_IDLE_SECONDS: "1800"
+      FA_WEB_FEEDBACK_ENABLED: "1"
+      FA_WEB_FEEDBACK_PER_HOUR: "5"
+      FA_WEB_SMTP_HOST: smtp.qual-test.example
+      FA_WEB_SMTP_PORT: "587"
+      FA_WEB_SMTP_USER: fa-mailer
+      FA_WEB_SMTP_PASSWORD_FILE: /run/secrets/smtp-password
+      FA_WEB_SMTP_FROM: no-reply@qual-test.example
+      FA_WEB_SMTP_TO: feedback@qual-test.example
+      FITNESSANALYZER_RELEASES_DIR: /srv/releases
+      FITNESSANALYZER_MOBILE_DIR: /app/src/resources/mobile
+      NODE_EXTRA_CA_CERTS: /run/secrets/internal-ca
+    secrets: [web-client-secret, website-cert, website-key, internal-ca, smtp-password]
+    volumes:
+      - webdata:/data
+      - "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/releases:/srv/releases:ro"
+    networks: [backend]
+    depends_on: [cloud]
+    restart: unless-stopped
+  edge:
+    image: nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+    ports: ["127.0.0.1:8443:443"]
+    environment: {SITE_HOST: "site.qual-test.example", AUTH_HOST: "auth.qual-test.example", API_HOST: "api.qual-test.example"}
+    volumes: ["./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro"]
+    secrets: [edge-cert, edge-key, internal-ca]
+    networks:
+      backend: {ipv4_address: 172.30.34.2, aliases: ["auth.qual-test.example", "site.qual-test.example", "api.qual-test.example"]}
+      egress: {}
+    depends_on: [website, keycloak, cloud]
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+  backup:
+    build:
+      context: .
+      dockerfile: Dockerfile.backup
+      args: {POSTGRES_IMAGE: "postgres:16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37"}
+    environment: {PGHOST: postgres, PGUSER: postgres, PGSSLMODE: verify-full, PGSSLROOTCERT: /run/secrets/internal-ca}
+    secrets: [pg-root-password, backup-passphrase, internal-ca]
+    volumes: ["D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/backup:/backups", "./backup.sh:/opt/fa/backup.sh:ro", "./restore.sh:/opt/fa/restore.sh:ro"]
+    entrypoint: ["bash", "/opt/fa/backup.sh"]
+    networks: [backend]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+  monitor:
+    image: node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+    command: ["node", "/opt/fa/monitor.mjs"]
+    environment: {NODE_EXTRA_CA_CERTS: /run/secrets/internal-ca}
+    secrets: [internal-ca]
+    volumes: ["./monitor.mjs:/opt/fa/monitor.mjs:ro"]
+    networks: [backend]
+    depends_on: [cloud, website, keycloak]
+    healthcheck:
+      test: ["CMD", "node", "-e", "const f=require('fs'); const h=JSON.parse(f.readFileSync('/tmp/fa-health.json')); process.exit(h.event==='health_ok' && Date.now()-Date.parse(h.time)<90000?0:1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+networks:
+  backend: {internal: true, ipam: {config: [{subnet: 172.30.34.0/24}]}}
+  egress: {}
+volumes:
+  pgdata: {}
+  webdata: {}
+secrets:
+  pg-root-password: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/pg-root-password"}
+  cloud-db-password: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/cloud-db-password"}
+  keycloak-db-password: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/keycloak-db-password"}
+  device-admin-secret: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/device-admin-secret"}
+  web-client-secret: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/web-client-secret"}
+  backup-passphrase: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/backup-passphrase"}
+  smtp-password: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/smtp-password"}
+  internal-ca: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/internal-ca.pem"}
+  internal-truststore: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/internal-truststore.p12"}
+  postgres-cert: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/postgres.crt"}
+  postgres-key: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/postgres.key"}
+  keycloak-cert: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/keycloak.crt"}
+  keycloak-key: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/keycloak.key"}
+  cloud-cert: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/cloud.crt"}
+  cloud-key: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/cloud.key"}
+  website-cert: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/website.crt"}
+  website-key: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/website.key"}
+  edge-cert: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/edge.crt"}
+  edge-key: {file: "D:/Programs/fa-wt/a3-web/.runtime-tmp/a3-deploy/secrets/edge.key"}

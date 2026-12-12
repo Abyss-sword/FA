@@ -1,0 +1,3 @@
+docker/podman/nerdctl are not installed on this host; no container runtime is available.
+docker compose config / docker compose up were NOT executed and will not be executed.
+deploy/production/compose.yml is validated statically by deploy/production/test/config.test.mjs only.

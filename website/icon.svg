@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FitnessAnalyzer">
+  <rect width="64" height="64" rx="16" fill="#b9f76b"/>
+  <path d="M17 19h14c8 0 13 4 13 11s-5 11-13 11h-6v8h-8V19Zm8 7v8h6c3 0 5-1.5 5-4s-2-4-5-4h-6Z" fill="#17220c"/>
+  <path d="M48 19h5v30h-5z" fill="#17220c" opacity=".55"/>
+</svg>

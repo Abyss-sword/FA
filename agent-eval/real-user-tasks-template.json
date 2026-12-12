@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "description": "真实用户任务收集模板（脱敏）。不要填写训练正文、账号、API Key、照片路径、设备序列号。",
+  "tasks": [
+    {
+      "id": "RU-0001",
+      "dateCollected": "YYYY-MM-DD",
+      "source": "daily-use | feedback | support",
+      "prompt": "用户原话（脱敏后）",
+      "expectedBehavior": "用户期望得到什么",
+      "actualBehavior": "实际结果/哪里不对",
+      "runtime": ["offline", "online", "pi"],
+      "reproducible": true,
+      "promotedToHoldout": false,
+      "notes": "复现条件（窗口/动作/日期），不要写真实健康数据"
+    }
+  ]
+}

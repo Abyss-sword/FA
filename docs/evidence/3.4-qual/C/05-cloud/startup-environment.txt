@@ -1,0 +1,13 @@
+Profile: prod (SPRING_PROFILES_ACTIVE=prod)
+SPRING_CONFIG_IMPORT: not overridden; packaged application-prod.yml configtree:/run/secrets/ resolves to X:\run\secrets via a per-session subst drive mapped to D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\container-root
+SERVER_ADDRESS=127.0.0.1 (overrides application-prod.yml server.address 0.0.0.0 so the rehearsal never listens on LAN/public interfaces)
+FA_CLOUD_PORT=9443
+FA_CLOUD_DB_URL=jdbc:postgresql://127.0.0.1:55433/fitnessanalyzer?sslmode=verify-full&sslrootcert=D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/internal-ca.pem
+FA_CLOUD_DB_USER=fitnessanalyzer
+FA_CLOUD_DB_PASSWORD: injected via configtree:/run/secrets/ (not logged)
+FA_OIDC_ISSUER_URI=https://localhost:8543/realms/fitnessanalyzer
+FA_OIDC_JWK_SET_URI=https://localhost:8543/realms/fitnessanalyzer/protocol/openid-connect/certs
+FA_DEVICE_ADMIN_BASE_URL=https://localhost:8543
+FA_TLS_CERT=<secrets>/cloud.crt
+FA_TLS_KEY=<secrets>/cloud.key
+JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=<secrets>/internal-truststore.p12 (password changeit)

@@ -1,0 +1,120 @@
+[E2E] env | issuer=http://127.0.0.1:8180/realms/fitnessanalyzer cloud=http://127.0.0.1:8081 mailhog=http://127.0.0.1:8025
+[E2E] discovery | issuer/authorization/token/jwks/revocation/endSession å‡æ¥è‡ª http://127.0.0.1:8180/realms/fitnessanalyzerï¼›jwks keys=1
+[E2E] register+verify | issuerMatch=true audContainsCloud=true azpMatch=true emailVerified=true mailhogMessages=1 accountKeyDerived=true
+[E2E] password-reset | mailhogResetMail=true oldPasswordStatus=400 newPasswordStatus=200
+[E2E] sign-in+account | state=AUTHENTICATED accountStatus=ACTIVE accountsMeStatus=200 patchStatus=200 accountKeyMatchesRegistration=true
+[E2E] refresh-rotation | accessTokenChanged=true refreshTokenRotated=true forcedRefreshChanged=true state=AUTHENTICATED apiStatus=200
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10564165201067988238\root\workspaces\ws-45084f64-d744-46e8-a0cc-794dee63df6e
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10564165201067988238\root\workspaces\ws-45084f64-d744-46e8-a0cc-794dee63df6e
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10564165201067988238\root\workspaces\ws-2039f2a5-8754-411d-9eec-0f75903851ee
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10564165201067988238\root\workspaces\ws-45084f64-d744-46e8-a0cc-794dee63df6e
+[E2E] offline-local | trainingReadable=true photoReadable=true draftReadable=true dbPathUnderWorkspace=true
+[E2E] offline-recovery | stateBeforeIn=OFFLINE_SESSION/SERVICE_UNAVAILABLE stateAfterRecovery=AUTHENTICATED apiAfterRecovery=200
+[E2E] account-switch | accountKeyDistinct=true leaseAccountKeyIsolated=true switchAtoBAccountIdentitiesDistinct=true switchBackA=true
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-be037d1b-e1a0-40b9-9afa-68f0675ac789
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-be037d1b-e1a0-40b9-9afa-68f0675ac789
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-be037d1b-e1a0-40b9-9afa-68f0675ac789
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-be037d1b-e1a0-40b9-9afa-68f0675ac789
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471
+
+Test run finished after 37183 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[        12 tests found           ]
+[         0 tests skipped         ]
+[        12 tests started         ]
+[         0 tests aborted         ]
+[         7 tests successful      ]
+[         5 tests failed          ]
+
+
+Failures (5):
+  JUnit Jupiter:RealIdentityE2ETest:ç»‘å®šå·¥ä½œåŒºï¼š201/å¹‚ç­‰ 200/GET å¯è¯»ï¼ŒschemaVersion=20
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'workspaceRegistrationIsIdempotentAndReadable', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <200> but was: <403>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+       e2e.RealIdentityE2ETest.workspaceRegistrationIsIdempotentAndReadable(RealIdentityE2ETest.java:192)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealIdentityE2ETest:è®¾å¤‡ç™»è®°/åˆ—è¡¨/æ’¤é”€ï¼š201/200 ACTIVEâ†’REVOKED
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'deviceRegisterListRevoke', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <201> but was: <400>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+       e2e.RealIdentityE2ETest.deviceRegisterListRevoke(RealIdentityE2ETest.java:208)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealIdentityE2ETest:ä¸¤è´¦å·è¶Šæƒï¼šB è¯»å–/åˆ é™¤/ç™»è®° A çš„å·¥ä½œåŒºã€è®¾å¤‡ã€æƒç›Šå‡éž 200ï¼›B æ³¨å†ŒåŒ clientWorkspaceId=409ï¼›å®¡è®¡è®°å½•è¶Šæƒ
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'secondAccountCannotAccessFirstAccountResources', methodParameterTypes = '']
+    => java.lang.IllegalArgumentException: è·¯å¾„å‚æ•°ä¸èƒ½ä¸ºç©º
+       application.cloud.api.CloudApiClient.pathSegment(CloudApiClient.java:891)
+       application.cloud.api.CloudApiClient.revokeDevice(CloudApiClient.java:261)
+       e2e.RealIdentityE2ETest.secondAccountCannotAccessFirstAccountResources(RealIdentityE2ETest.java:308)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealIdentityE2ETest:è´¦å·åˆ‡æ¢ + æœ¬åœ°åŒå·¥ä½œåŒºï¼šA/B è®­ç»ƒ/ç…§ç‰‡/Agent è®°å¿†/ææ¡ˆ/è‰ç¨¿éš”ç¦»ï¼Œäº‘ç»‘å®šå½’å±žæ­£ç¡®ã€ä»¤ç‰Œä¸ä¸²
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'accountSwitchKeepsLocalWorkspacesIsolated', methodParameterTypes = 'java.nio.file.Path']
+    => org.opentest4j.AssertionFailedError: expected: <200> but was: <403>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+       e2e.RealIdentityE2ETest.accountSwitchKeepsLocalWorkspacesIsolated(RealIdentityE2ETest.java:481)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealIdentityE2ETest:owner è§£ç»‘â†’404â†’é‡ç»‘ï¼›Keycloak revocation+end-sessionâ†’æœ¬åœ°ä»¤ç‰Œåˆ é™¤â†’CloudApiClient 401/EXPIRED
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'ownerUnbindLogoutRevocationAndExpiredState', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <204> but was: <403>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+       e2e.RealIdentityE2ETest.ownerUnbindLogoutRevocationAndExpiredState(RealIdentityE2ETest.java:388)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+E2E_RESULT testsFound=12 started=12 succeeded=7 failed=5 skipped=0
+E2E_EXIT totalFailures=5 exitCode=1
+--- STDERR TAIL ---
+2026-12-07 08:56:16.767 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv8 v8-domain£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v8-20261207-085616-678.db£©
+2026-12-07 08:56:17.425 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv9 v9-exercise£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v9-20261207-085616-771.db£©
+2026-12-07 08:56:17.615 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv10 v10-progress-photo£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v10-20261207-085617-430.db£©
+2026-12-07 08:56:17.765 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv11 v11-agent-memory£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v11-20261207-085617-619.db£©
+2026-12-07 08:56:17.935 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv12 v12-sync-receipt£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v12-20261207-085617-771.db£©
+2026-12-07 08:56:18.183 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv13 v13-adaptive-loop-and-record-uuid£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v13-20261207-085617-940.db£©
+2026-12-07 08:56:18.339 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv14 v14-dataset-rehydrate£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v14-20261207-085618-188.db£©
+2026-12-07 08:56:18.712 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv15 v15-adaptive-hardening£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v15-20261207-085618-345.db£©
+2026-12-07 08:56:18.930 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv16 v16-adaptive-outcome-scope£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v16-20261207-085618-716.db£©
+2026-12-07 08:56:19.106 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv17 v17-outcome-intervention-split£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v17-20261207-085618-935.db£©
+2026-12-07 08:56:19.329 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv18 v18-outcome-execution-times£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v18-20261207-085619-111.db£©
+2026-12-07 08:56:19.578 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv19 v19-stable-execution-link£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v19-20261207-085619-334.db£©
+2026-12-07 08:56:19.811 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv20 v20-workout-source-date£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v20-20261207-085619-582.db£©
+2026-12-07 08:56:19.854 [INFO] Êý¾Ý¿â½á¹¹Ç¨ÒÆÍê³É£ºv7 -> v20£ºv8 v8-domain£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v8-20261207-085616-678.db£©£¬v9 v9-exercise£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v9-20261207-085616-771.db£©£¬v10 v10-progress-photo£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v10-20261207-085617-430.db£©£¬v11 v11-agent-memory£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v11-20261207-085617-619.db£©£¬v12 v12-sync-receipt£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v12-20261207-085617-771.db£©£¬v13 v13-adaptive-loop-and-record-uuid£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v13-20261207-085617-940.db£©£¬v14 v14-dataset-rehydrate£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v14-20261207-085618-188.db£©£¬v15 v15-adaptive-hardening£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v15-20261207-085618-345.db£©£¬v16 v16-adaptive-outcome-scope£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v16-20261207-085618-716.db£©£¬v17 v17-outcome-intervention-split£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v17-20261207-085618-935.db£©£¬v18 v18-outcome-execution-times£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v18-20261207-085619-111.db£©£¬v19 v19-stable-execution-link£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v19-20261207-085619-334.db£©£¬v20 v20-workout-source-date£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\backup\migrations\pre-v20-20261207-085619-582.db£©
+2026-12-07 08:56:19.857 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\fitness_analyzer.db
+2026-12-07 08:56:20.244 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-be037d1b-e1a0-40b9-9afa-68f0675ac789\fitness_analyzer.db
+2026-12-07 08:56:20.600 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-be037d1b-e1a0-40b9-9afa-68f0675ac789\fitness_analyzer.db
+2026-12-07 08:56:20.667 [WARN] ¶¯×÷¿âÈ±ÉÙ¶¯×÷ "Éî¶×-A"£¬ÒÑ´´½¨Õ¼Î»¶¯×÷²¢±£ÁôÑµÁ·¼ÇÂ¼
+2026-12-07 08:56:21.092 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit10125449124614761948\root\workspaces\ws-25ee5c9c-113a-4cb4-81d5-4d6f35d65471\fitness_analyzer.db
+2026-12-07 08:56:21.205 [WARN] ¶¯×÷¿âÈ±ÉÙ¶¯×÷ "Éî¶×-B"£¬ÒÑ´´½¨Õ¼Î»¶¯×÷²¢±£ÁôÑµÁ·¼ÇÂ¼

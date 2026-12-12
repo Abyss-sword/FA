@@ -1,0 +1,56 @@
+[E2E] env | issuer=http://127.0.0.1:8180/realms/fitnessanalyzer cloud=http://127.0.0.1:8081 mailhog=http://127.0.0.1:8025
+[E2E] discovery | issuer/authorization/token/jwks/revocation/endSession å‡æ¥è‡ª http://127.0.0.1:8180/realms/fitnessanalyzerï¼›jwks keys=1
+[E2E] register+verify | issuerMatch=true audContainsCloud=true azpMatch=true emailVerified=true mailhogMessages=1 accountKeyDerived=true
+[E2E] password-reset | mailhogResetMail=true oldPasswordStatus=400 newPasswordStatus=200
+[E2E] sign-in+account | state=AUTHENTICATED accountStatus=ACTIVE accountsMeStatus=200 patchStatus=200 accountKeyMatchesRegistration=true
+[E2E] workspace-bind | createStatus=201 repeatStatus=200 getStatus=200 schemaVersion=20 workspaceServerIdPresent=true
+[E2E] device | registerStatus=201 listStatus=200 activeState=ACTIVE revokeStatus=204 stateAfterRevoke=REVOKED
+[E2E] refresh-rotation | accessTokenChanged=true refreshTokenRotated=true forcedRefreshChanged=true state=AUTHENTICATED apiStatus=200
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit1133793465047095617\root\workspaces\ws-4e25378c-2da4-4d1d-ade6-4a1f768e6d1f
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit1133793465047095617\root\workspaces\ws-4e25378c-2da4-4d1d-ade6-4a1f768e6d1f
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit1133793465047095617\root\workspaces\ws-f0651aba-a94b-4107-9053-49f0e92e18a5
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit1133793465047095617\root\workspaces\ws-4e25378c-2da4-4d1d-ade6-4a1f768e6d1f
+[E2E] offline-local | trainingReadable=true photoReadable=true draftReadable=true dbPathUnderWorkspace=true
+[E2E] offline-recovery | stateBeforeIn=OFFLINE_SESSION/SERVICE_UNAVAILABLE stateAfterRecovery=AUTHENTICATED apiAfterRecovery=200
+[E2E] cross-account | getWorkspace=403 devices=403 entitlements=403 deleteDevice=403 unbind=403 registerConflict=409 auditWorkspaceAccessDenied=true auditRegisterDenied=true clientAuditSuccess=true clientAuditError=none
+[E2E] account-switch | accountKeyDistinct=true leaseAccountKeyIsolated=true switchAtoBAccountIdentitiesDistinct=true switchBackA=true
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-5845806e-99dc-4cb1-8a8a-7ccfd875a4a9
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-5845806e-99dc-4cb1-8a8a-7ccfd875a4a9
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-5845806e-99dc-4cb1-8a8a-7ccfd875a4a9
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-5845806e-99dc-4cb1-8a8a-7ccfd875a4a9
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-5845806e-99dc-4cb1-8a8a-7ccfd875a4a9
+[E2E] account-switch+local-workspaces | trainingIsolated=true photoIsolated=true agentMemoryIsolated=true proposalIsolated=true draftIsolated=true cloudBindingsDistinct=true crossAccountWorkspaceStatus=403 tokenStoreKeysDistinct=true
+[E2E] logout | unbind=204 getAfterUnbind=404 rebindStatus=200 endSessionStatus=302 tokensDeleted=true revocation=true postLogoutClient=UNAUTHORIZED invalidTokenHttp=401
+
+Test run finished after 36041 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[        12 tests found           ]
+[         0 tests skipped         ]
+[        12 tests started         ]
+[         0 tests aborted         ]
+[        12 tests successful      ]
+[         0 tests failed          ]
+
+E2E_RESULT testsFound=12 started=12 succeeded=12 failed=0 skipped=0
+E2E_EXIT totalFailures=0 exitCode=0
+--- STDERR TAIL ---
+2026-12-05 16:21:07.269 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv19 v19-stable-execution-link£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v19-20261205-162107-170.db£©
+2026-12-05 16:21:07.394 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv20 v20-workout-source-date£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v20-20261205-162107-273.db£©
+2026-12-05 16:21:07.427 [INFO] Êý¾Ý¿â½á¹¹Ç¨ÒÆÍê³É£ºv7 -> v20£ºv8 v8-domain£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v8-20261205-162103-575.db£©£¬v9 v9-exercise£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v9-20261205-162103-628.db£©£¬v10 v10-progress-photo£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v10-20261205-162104-001.db£©£¬v11 v11-agent-memory£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v11-20261205-162104-525.db£©£¬v12 v12-sync-receipt£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v12-20261205-162104-967.db£©£¬v13 v13-adaptive-loop-and-record-uuid£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v13-20261205-162105-486.db£©£¬v14 v14-dataset-rehydrate£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v14-20261205-162105-959.db£©£¬v15 v15-adaptive-hardening£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v15-20261205-162106-461.db£©£¬v16 v16-adaptive-outcome-scope£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v16-20261205-162106-868.db£©£¬v17 v17-outcome-intervention-split£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v17-20261205-162106-964.db£©£¬v18 v18-outcome-execution-times£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v18-20261205-162107-067.db£©£¬v19 v19-stable-execution-link£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v19-20261205-162107-170.db£©£¬v20 v20-workout-source-date£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\backup\migrations\pre-v20-20261205-162107-273.db£©
+2026-12-05 16:21:07.428 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\fitness_analyzer.db
+2026-12-05 16:21:07.661 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-5845806e-99dc-4cb1-8a8a-7ccfd875a4a9\fitness_analyzer.db
+2026-12-05 16:21:07.778 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-5845806e-99dc-4cb1-8a8a-7ccfd875a4a9\fitness_analyzer.db
+2026-12-05 16:21:07.803 [WARN] ¶¯×÷¿âÈ±ÉÙ¶¯×÷ "Éî¶×-A"£¬ÒÑ´´½¨Õ¼Î»¶¯×÷²¢±£ÁôÑµÁ·¼ÇÂ¼
+2026-12-05 16:21:07.928 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\fitness_analyzer.db
+2026-12-05 16:21:07.956 [WARN] ¶¯×÷¿âÈ±ÉÙ¶¯×÷ "Éî¶×-B"£¬ÒÑ´´½¨Õ¼Î»¶¯×÷²¢±£ÁôÑµÁ·¼ÇÂ¼
+2026-12-05 16:21:08.146 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-9447c40d-b53d-4f43-a0d7-2aadab51cb93\fitness_analyzer.db
+2026-12-05 16:21:08.317 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit16642684314566826353\root\workspaces\ws-5845806e-99dc-4cb1-8a8a-7ccfd875a4a9\fitness_analyzer.db
+2026-12-05 16:21:08.348 [WARN] ¶¯×÷¿âÈ±ÉÙ¶¯×÷ "Éî¶×-A"£¬ÒÑ´´½¨Õ¼Î»¶¯×÷²¢±£ÁôÑµÁ·¼ÇÂ¼

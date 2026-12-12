@@ -1,0 +1,31 @@
+# command: D:\Programs\FitnessAnalyzer\.runtime-tmp\qual-3.4\prod\pgsql-client\pgsql\bin\psql.exe -w -c "SHOW port; SHOW ssl; SHOW password_encryption; SHOW ssl_cert_file; SHOW ssl_key_file; SHOW ssl_min_protocol_version;" "host=127.0.0.1 port=55433 dbname=postgres user=postgres connect_timeout=5 sslmode=verify-full sslrootcert=D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/internal-ca.pem"
+# exit: 0
+ port  
+-------
+ 55433
+(1 row)
+
+ ssl 
+-----
+ on
+(1 row)
+
+ password_encryption 
+---------------------
+ scram-sha-256
+(1 row)
+
+                                ssl_cert_file                                
+-----------------------------------------------------------------------------
+ D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/postgres.crt
+(1 row)
+
+                                ssl_key_file                                 
+-----------------------------------------------------------------------------
+ D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/postgres.key
+(1 row)
+
+ ssl_min_protocol_version 
+--------------------------
+ TLSv1.2
+(1 row)

@@ -1,0 +1,18 @@
+{
+  "kind": "rc4-hotfix-install-smoke",
+  "msi": "dist/release-3.3-rc4-hotfix/FitnessAnalyzer-3.3.0-rc4-hotfix-user.msi",
+  "msiBytes": 84418560,
+  "msiSha256": "200861053494330EE1D00A48B5122A800F8B81D3CD3C4733E63E25F501CAADBD",
+  "installExit": 0,
+  "installedSmokeCreate": "RC4_SMOKE create OK plan=RC4 Smoke Plan reportBytes=5157",
+  "installedSmokeVerify": "RC4_SMOKE verify OK schema=19 reportBytes=5157",
+  "sourceWorkoutFrozen": true,
+  "guiStarted": true,
+  "windowTitle": "欢迎使用 FitnessAnalyzer",
+  "isolatedDatabase": true,
+  "isolatedSqliteTemp": true,
+  "uninstallExit": 0,
+  "installDirRemoved": true,
+  "portableSmokeCreateExit": 0,
+  "portableSmokeVerifyExit": 0
+}

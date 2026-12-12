@@ -1,0 +1,105 @@
+﻿{
+    "schemaVersion":  2,
+    "kind":  "install-upgrade-uninstall-acceptance",
+    "timestamp":  "2026-12-06T12:14:37.4212027+08:00",
+    "host":  "ABYSSWORD",
+    "os":  "Microsoft Windows NT 10.0.26100.0",
+    "fromMsi":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc1\\FitnessAnalyzer-3.4.1-rc1-user.msi",
+    "toMsi":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc2\\FitnessAnalyzer-3.4.2-rc2-user.msi",
+    "fromMsiSha256":  "260952ee2d78ed8b3d62f9a3012ff7fb22a1514f6549e50151301c6be1c1f008",
+    "toMsiSha256":  "ce5338856500fff23f8bc682f611e7a2a5f4439acad1c545feec84db5aa85729",
+    "fromVersion":  "3.4.1",
+    "toVersion":  "3.4.2",
+    "uiMode":  "full",
+    "user":  "FA_RC1_121438",
+    "pass":  false,
+    "checks":  {
+                   "releaseArtifacts":  {
+                                            "from":  {
+                                                         "dir":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc1",
+                                                         "msiName":  "FitnessAnalyzer-3.4.1-rc1-user.msi",
+                                                         "msiSha256":  "260952ee2d78ed8b3d62f9a3012ff7fb22a1514f6549e50151301c6be1c1f008",
+                                                         "jarName":  "FitnessAnalyzer-3.4.1-rc1.jar",
+                                                         "jarPath":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc1\\FitnessAnalyzer-3.4.1-rc1.jar",
+                                                         "jarSha256":  "cc14831037d7bafb16c7cebb0d754aed1cded1714a853932809bf696c8ed06c1",
+                                                         "expectedJarName":  "FitnessAnalyzer-3.4.1-rc1.jar",
+                                                         "jarNameMatchesMsi":  true,
+                                                         "sumsPath":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc1\\SHA256SUMS.txt",
+                                                         "msiHashMatchesSums":  true,
+                                                         "jarHashMatchesSums":  true
+                                                     },
+                                            "to":  {
+                                                       "dir":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc2",
+                                                       "msiName":  "FitnessAnalyzer-3.4.2-rc2-user.msi",
+                                                       "msiSha256":  "ce5338856500fff23f8bc682f611e7a2a5f4439acad1c545feec84db5aa85729",
+                                                       "jarName":  "FitnessAnalyzer-3.4.2-rc2.jar",
+                                                       "jarPath":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc2\\FitnessAnalyzer-3.4.2-rc2.jar",
+                                                       "jarSha256":  "916b0bc1195160998294b8fb187b2dc4b290992e4d0ff850ff072aeaf59e9ba0",
+                                                       "expectedJarName":  "FitnessAnalyzer-3.4.2-rc2.jar",
+                                                       "jarNameMatchesMsi":  true,
+                                                       "sumsPath":  "D:\\Programs\\FitnessAnalyzer\\dist\\release-3.4-rc2\\SHA256SUMS.txt",
+                                                       "msiHashMatchesSums":  true,
+                                                       "jarHashMatchesSums":  true
+                                                   }
+                                        },
+                   "fromMsiHashMatchesSums":  true,
+                   "toMsiHashMatchesSums":  true,
+                   "releaseJarHashMatchesSums":  true,
+                   "releaseJarNameMatchesMsi":  true,
+                   "releaseJarShaDiffers":  true,
+                   "probe":  {
+                                 "op":  "probe",
+                                 "user":  "abyssword\\fa_rc1_121438",
+                                 "profile":  "C:\\Users\\FA_RC1_121438",
+                                 "timestamp":  "2026-12-06T12:14:44.6352102+08:00",
+                                 "ok":  true
+                             },
+                   "msiMetadata":  {
+                                       "from":  {
+                                                    "productVersion":  "3.4.1",
+                                                    "productCode":  "{90A9897C-280B-4C06-9961-F7719F8F427E}",
+                                                    "upgradeCode":  "{8B4E1D3C-7A92-4F6B-BE21-5C9D8E7A2F43}",
+                                                    "jarName":  "FitnessAnalyzer-3.4.1-rc1.jar",
+                                                    "jarSha256":  "cc14831037d7bafb16c7cebb0d754aed1cded1714a853932809bf696c8ed06c1"
+                                                },
+                                       "to":  {
+                                                  "productVersion":  "3.4.2",
+                                                  "productCode":  "{33239022-0637-49B8-A2FC-218287809BD8}",
+                                                  "upgradeCode":  "{8B4E1D3C-7A92-4F6B-BE21-5C9D8E7A2F43}",
+                                                  "jarName":  "FitnessAnalyzer-3.4.2-rc2.jar",
+                                                  "jarSha256":  "916b0bc1195160998294b8fb187b2dc4b290992e4d0ff850ff072aeaf59e9ba0"
+                                              },
+                                       "sameUpgradeCode":  true,
+                                       "productCodeChanged":  true,
+                                       "toVersionIsGreater":  true
+                                   },
+                   "fromInstall":  {
+                                       "op":  "install",
+                                       "user":  "abyssword\\fa_rc1_121438",
+                                       "profile":  "C:\\Users\\FA_RC1_121438",
+                                       "timestamp":  "2026-12-06T12:14:49.6775506+08:00",
+                                       "ok":  false,
+                                       "msiExit":  1603,
+                                       "logPath":  "C:\\Users\\FA_RC1_121438\\msi-install-fa607394.log",
+                                       "product":  [
+
+                                                   ],
+                                       "installDir":  "C:\\Users\\FA_RC1_121438\\AppData\\Local\\FitnessAnalyzer",
+                                       "exePresent":  false,
+                                       "prismSwPresent":  false,
+                                       "glassPresent":  false
+                                   }
+               },
+    "limitations":  [
+
+                    ],
+    "cleanup":  {
+                    "userRemoved":  true,
+                    "profileRemoved":  true,
+                    "profileDir":  "C:\\Users\\FA_RC1_121438",
+                    "profileDirRemoved":  true
+                },
+    "realAppDataPath":  "C:\\Users\\shenm\\AppData\\Roaming\\FitnessAnalyzer",
+    "realAppDataExistedBefore":  true,
+    "error":  "from MSI install failed: exit 1"
+}

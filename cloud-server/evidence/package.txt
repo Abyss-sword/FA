@@ -1,0 +1,6 @@
+=== cloud-server package ===
+time=2026-12-05T15:35:28+08:00
+command=mvn -f cloud-server/pom.xml -B -DskipTests package
+Result: BUILD SUCCESS
+JAR: cloud-server/target/fitnessanalyzer-cloud-server.jar (Spring Boot executable)
+Full log: cloud-server/build-package.log

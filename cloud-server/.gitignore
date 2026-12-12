@@ -1,0 +1,20 @@
+# Build output
+target/
+# Temporary local integration PostgreSQL cluster used only during development
+.it-pg/
+.it-pg.log
+
+# Runtime artifacts (logs, pid, local env files)
+logs/
+.run/
+*.log
+*.pid
+
+# Local secrets / environment files must never be committed
+.env
+*.local.env
+local.env.ps1
+application-local.yml
+
+# 3.5-A local backup object storage (ciphertext chunks; never commit)
+storage/

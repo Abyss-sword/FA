@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "rc2-portable-run",
+  "timestamp": "2026-12-06T12:43:32+08:00",
+  "artifact": "dist/release-3.4-rc2/FitnessAnalyzer-3.4.2-rc2-portable-win-x64.zip",
+  "zipSha256": "07bb3ce1fd01ab536b71a93f149c4f758fd45004ffbf0026e5b954512982c139",
+  "expectedSha256": "07bb3ce1fd01ab536b71a93f149c4f758fd45004ffbf0026e5b954512982c139",
+  "hashMatches": true,
+  "exeVersion": "3.4.2",
+  "appJar": "FitnessAnalyzer-3.3.0.jar",
+  "appJarSha256": "916b0bc1195160998294b8fb187b2dc4b290992e4d0ff850ff072aeaf59e9ba0",
+  "releaseJarSha256": "916b0bc1195160998294b8fb187b2dc4b290992e4d0ff850ff072aeaf59e9ba0",
+  "jarMatchesRelease": true,
+  "runtime": {
+    "prismSw": true,
+    "glass": true,
+    "jvmDll": true,
+    "javaExeInZip": false,
+    "note": "jpackage launcher uses runtime/bin/server/jvm.dll; java.exe is absent from the app-image (RC1 behaves the same)."
+  },
+  "launch": {
+    "method": "Extracted the release portable zip to %TEMP%\\fa-portable-rc2-124301 and started FitnessAnalyzer.exe with FITNESSANALYZER_DATA_DIR set to an isolated directory.",
+    "workingDirectory": "C:\\Users\\shenm\\AppData\\Local\\Temp\\fa-portable-rc2-124301",
+    "dataDir": "C:\\Users\\shenm\\AppData\\Local\\Temp\\fa-portable-rc2-124301\\iso-data",
+    "windowTitle": "FitnessAnalyzer",
+    "windowSize": "608x553",
+    "firstRunUi": "FA · 为下一次进步做好准备 · 登录/注册 · 直接开始使用（默认）· 关闭；无 workspace/issuer/provider 字样",
+    "screenshot": "docs/evidence/3.4-qual/D3/rc2-portable-first-run.png",
+    "screenshotSha256": "4fb3650679bcbdf474dc8dbecbdc2a3bab01104c7d347e2f40b6cb93401f72ed",
+    "dataFiles": [
+      "app.lock|0",
+      "identity.db|102400",
+      "app.log|96",
+      "sqlite-3.51.1.0-*.dll|999424"
+    ]
+  },
+  "hostPolicyFinding": {
+    "symptom": "Starting the same unsigned jpackage exe from D:\\Programs\\FitnessAnalyzer\\... fails with Win32 ERROR_CANCELLED (1223, 'The operation was canceled by the user').",
+    "cause": "Host security software (360 Total Security / ZhuDongFangYu) blocks unsigned launcher execution from the checkout drive; the binary is unsigned (Get-AuthenticodeSignature = NotSigned).",
+    "control": "The identical hash-verified portable package runs normally from the user-writable %TEMP% path; this is a host policy rejection, not a packaging defect. Code signing remains the production gate (P0-5).",
+    "notBypassed": "Security software was not disabled and no allow-list exception was added."
+  },
+  "pass": true,
+  "limitations": [
+    "Unsigned MSI/portable execution is blocked by host security software on the checkout path; signing is an external gate.",
+    "The 800x600/125%/150% layout evidence comes from the real JavaFX dialog classes via scripts/ui/Run-ProductionExperienceCapture.ps1 (window + scene snapshots), not from the MSI-installed copy."
+  ]
+}

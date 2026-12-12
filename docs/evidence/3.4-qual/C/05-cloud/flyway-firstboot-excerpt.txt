@@ -1,0 +1,9 @@
+2026-12-06T12:30:56.469+08:00 INFO  [main] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://127.0.0.1:55433/fitnessanalyzer?sslmode=verify-full&sslrootcert=D:/Programs/FitnessAnalyzer/.runtime-tmp/qual-3.4/prod/secrets/internal-ca.pem (PostgreSQL 16.8)
+2026-12-06T12:30:56.516+08:00 INFO  [main] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-06T12:30:56.520+08:00 INFO  [main] o.f.core.internal.command.DbValidate - Successfully validated 4 migrations (execution time 00:00.024s)
+2026-12-06T12:30:56.631+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+2026-12-06T12:30:56.655+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+2026-12-06T12:30:56.793+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - device sessions"
+2026-12-06T12:30:56.836+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - session security"
+2026-12-06T12:30:56.876+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - account lifecycle"
+2026-12-06T12:30:56.906+08:00 INFO  [main] o.f.core.internal.command.DbMigrate - Successfully applied 4 migrations to schema "public", now at version v4 (execution time 00:00.202s)

@@ -1,0 +1,170 @@
+[E2E] env | issuer=http://127.0.0.1:8180/realms/fitnessanalyzer cloud=http://127.0.0.1:8081 mailhog=http://127.0.0.1:8025
+[E2E] discovery | issuer/authorization/token/jwks/revocation/endSession å‡æ¥è‡ª http://127.0.0.1:8180/realms/fitnessanalyzerï¼›jwks keys=1
+[E2E] register+verify | issuerMatch=true audContainsCloud=true azpMatch=true emailVerified=true mailhogMessages=1 accountKeyDerived=true
+[E2E] password-reset | mailhogResetMail=true oldPasswordStatus=400 newPasswordStatus=200
+[E2E] workspace-device | createStatus=201 noDeviceStatus=403 deviceRegister=201 repeatDeviceStatus=200 repeatWorkspaceStatus=200 getStatus=200 schemaVersion=20 stableDeviceId=true
+[E2E] device-session-lifecycle | A2.register=201 distinctSession=true A2.revoke=204 A2.api=403 A2.refresh=400/invalid_grant repeatRevoke=204 A1.api=200 A1.state=ACTIVE A2.state=REVOKED
+[E2E] refresh-rotation | accessTokenChanged=true refreshTokenRotated=true forcedRefreshChanged=true state=AUTHENTICATED apiStatus=200 workspaceAfterRotation=200
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit8881695631487340438\root\workspaces\ws-eae7aa5c-95de-48b0-900c-8c33e911d01f
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit8881695631487340438\root\workspaces\ws-eae7aa5c-95de-48b0-900c-8c33e911d01f
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit8881695631487340438\root\workspaces\ws-235f93de-c30f-47d6-9fbc-71ee177e1de8
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit8881695631487340438\root\workspaces\ws-eae7aa5c-95de-48b0-900c-8c33e911d01f
+[E2E] offline-local | trainingReadable=true photoReadable=true draftReadable=true dbPathUnderWorkspace=true
+[E2E] offline-recovery | stateBeforeIn=OFFLINE_SESSION/SERVICE_UNAVAILABLE stateAfterRecovery=AUTHENTICATED apiAfterRecovery=200
+[E2E] cross-account | getWorkspace=403 devices=403 entitlements=403 deleteDevice=403 unbind=403 registerConflict=409 deviceSessionDenied=true workspaceAccessDenied=true auditRegisterDenied=true A.deviceStillActive=true clientAuditSuccess=true clientAuditError=none
+[E2E] account-switch | accountKeyDistinct=true leaseAccountKeyIsolated=true switchAtoBAccountIdentitiesDistinct=true foreignDeviceKey=403 switchBackA=true
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit6617236770462278006\root\workspaces\ws-e1243a6c-9916-4ef4-bcc2-65b110143e80
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit6617236770462278006\root\workspaces\ws-e1243a6c-9916-4ef4-bcc2-65b110143e80
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit6617236770462278006\root\workspaces\ws-a79f6cfa-4068-4264-a082-4af0cfd48433
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit6617236770462278006\root\workspaces\ws-e1243a6c-9916-4ef4-bcc2-65b110143e80
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit6617236770462278006\root\workspaces\ws-e1243a6c-9916-4ef4-bcc2-65b110143e80
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit6617236770462278006\root\workspaces\ws-a79f6cfa-4068-4264-a082-4af0cfd48433
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit6617236770462278006\root\workspaces\ws-a79f6cfa-4068-4264-a082-4af0cfd48433
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit6617236770462278006\root\workspaces\ws-e1243a6c-9916-4ef4-bcc2-65b110143e80
+[E2E] account-switch+local-workspaces | trainingIsolated=true photoIsolated=true agentMemoryIsolated=true proposalIsolated=true draftIsolated=true cloudBindingsDistinct=true crossAccountWorkspaceStatus=403 tokenStoreKeysDistinct=true deviceSessionsBoundPerWorkspace=true
+[E2E] logout | endSessionStatus=302 tokensDeleted=true revocation=true postLogoutClient=UNAUTHORIZED oldDeviceSessionHttp=403/device_not_active mainDeviceSessionHttp=200 invalidTokenHttp=401
+[E2E] unbind-rebind | unbind=204 getAfterUnbind=404 rebindStatus=200 oldDeviceSession=403 freshLogin=ok reRegisterDevice=201 sameStableDeviceId=true getAfterReRegister=200 accountLevel=200
+[E2E] env | issuer=http://127.0.0.1:8180/realms/fitnessanalyzer browserDriver=external-chrome-edge-cdp userA=fa.t***@fitnessanalyzer.example userB=fa.t***@fitnessanalyzer.example
+[E2E] discovery | issuer=http://127.0.0.1:8180/realms/fitnessanalyzer authorizationHost=127.0.0.1:8180 jwksKeys=1
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=9028 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=9028 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\fa-wt\c-e2e\test\e2e\evidence\browser\20261207-091639-account-a\keycloak-login-page.png durationMs=35085
+[E2E] browser-A | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=9028 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=9028 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\fa-wt\c-e2e\test\e2e\evidence\browser\20261207-091639-account-a\keycloak-login-page.png durationMs=35085
+[E2E] signin-A | state=AUTHENTICATED accountKeyDerived=true emailVerified=true audContainsCloud=true azpMatch=true hasRefresh=true user=fa.t***@fitnessanalyzer.example
+[E2E] real-browser | ok=false browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=11620 headless=true devtoolsReady=true loginPageLoaded=false loginSubmitted=false callbackReached=false externalProcessObserved=true observedPid=11620 finalUrl= screenshot=none durationMs=46897 error=page.goto: Timeout 45000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:8180/realms/fitnessanalyzer/protocol/openid-connect/auth?response_type=code&client_id=fitnessanalyzer-desktop&redirect_uri=http%3A%2F%2F127.0.0.1%3A49213%2Fcallback&scope=openid%20profile%20email&state=UKZlKMGWL9bHRDNrXYvu3IOdeGZ0mW-SRFtDFkqSD14&nonce=Zkfz_MPY9RzEIbIxP1AXDj4HSafsk2EaP_aBUQuQKuo&code_challenge_method=S256&prompt=login&max_age=0&code_challenge=vvjWkfUvR38mmDRlb5Mna5URzw_a40-8ukk5MPZN0AA", waiting until "domcontentloaded"[22m
+
+[E2E] real-browser | ok=true browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=32828 headless=true devtoolsReady=true loginPageLoaded=true loginSubmitted=true callbackReached=true externalProcessObserved=true observedPid=32828 finalUrl=http://127.0.0.1:49213/callback screenshot=D:\Programs\fa-wt\c-e2e\test\e2e\evidence\browser\20261207-091812-session-state\keycloak-login-page.png durationMs=4310
+[E2E] session-expired | refreshRejected=invalid_grant state=EXPIRED refreshTokenDeleted=true acquire=NOT_AUTHENTICATED maskedUser=fa.t***@fitnessanalyzer.example
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-fee95807-96ca-4b0f-88f5-7e690619e239
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-fee95807-96ca-4b0f-88f5-7e690619e239
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8
+å·¥ä½œåŒºæ•°æ®ç›®å½•: C:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-fee95807-96ca-4b0f-88f5-7e690619e239
+[E2E] session-offline | idpUnreachable=OFFLINE_SESSION refreshKept=true cloudApi=NETWORK_ERROR localTraining/photo/memory/proposal/draft=readable
+[E2E] real-browser | ok=false browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=28836 headless=true devtoolsReady=true loginPageLoaded=false loginSubmitted=false callbackReached=false externalProcessObserved=true observedPid=28836 finalUrl= screenshot=none durationMs=65209 error=page.goto: Timeout 45000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:8180/realms/fitnessanalyzer/protocol/openid-connect/auth?response_type=code&client_id=fitnessanalyzer-desktop&redirect_uri=http%3A%2F%2F127.0.0.1%3A49213%2Fcallback&scope=openid%20profile%20email&state=R5sDOTdelLzUxoGoo3jHS4C7gApazj6DS7c2m8-Lcd8&nonce=FZNI4WU_2Our4YjH40ovW-Bgk9cML8O6qGvvMemhtl0&code_challenge_method=S256&prompt=login&max_age=0&code_challenge=G-gHOKWkqVIMYH9TNeeGzTV_1JeoM4yOwb739eWqyb8", waiting until "domcontentloaded"[22m
+
+[E2E] real-browser | ok=false browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=42348 headless=true devtoolsReady=true loginPageLoaded=false loginSubmitted=false callbackReached=false externalProcessObserved=true observedPid=42348 finalUrl= screenshot=none durationMs=131055 error=page.goto: Timeout 45000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:8180/realms/fitnessanalyzer/protocol/openid-connect/auth?response_type=code&client_id=fitnessanalyzer-desktop&redirect_uri=http%3A%2F%2F127.0.0.1%3A49213%2Fcallback&scope=openid%20profile%20email&state=Si0Gr2gUnnryMLbXRS4HQrP3_ZxPLg6CItHdn6GHs-s&nonce=4T09qBBEnBXqBFdN3HMqXAWoDYaUirXRFluoufHwKo0&code_challenge_method=S256&prompt=login&max_age=0&code_challenge=v2hfFlBb5AmWZEmJIOYnkNJeZcwPo6mCp55gYjmAOkw", waiting until "domcontentloaded"[22m
+
+[E2E] real-browser | ok=false browserLaunched=true product=Chrome/158.0.8127.37 exe=C:\Program Files\Google\Chrome\Application\chrome.exe pid=10424 headless=true devtoolsReady=true loginPageLoaded=false loginSubmitted=false callbackReached=false externalProcessObserved=true observedPid=10424 finalUrl= screenshot=none durationMs=71681 error=page.goto: Timeout 45000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:8180/realms/fitnessanalyzer/protocol/openid-connect/auth?response_type=code&client_id=fitnessanalyzer-desktop&redirect_uri=http%3A%2F%2F127.0.0.1%3A49213%2Fcallback&scope=openid%20profile%20email&state=c5nwrJDBanm8Pc4jlfFCKvzSk2M5AhI9LZrE5wMINNY&nonce=csOr0P5aMqXcqilyjubosn6T8X2k8tdlufZzyOAPPbs&code_challenge_method=S256&prompt=login&max_age=0&code_challenge=sIWe9jMsE3Zlh5CMZXZz-KgHcijdEEGSXXLaurYXc4w", waiting until "domcontentloaded"[22m
+
+
+Test run finished after 496409 ms
+[         8 containers found      ]
+[         0 containers skipped    ]
+[         8 containers started    ]
+[         1 containers aborted    ]
+[         5 containers successful ]
+[         2 containers failed     ]
+[        28 tests found           ]
+[         0 tests skipped         ]
+[        19 tests started         ]
+[         0 tests aborted         ]
+[        16 tests successful      ]
+[         3 tests failed          ]
+
+
+Failures (5):
+  JUnit Jupiter:RealIdentityE2ETest:çœŸå®žç™»å½•â†’CloudSession AUTHENTICATEDâ†’è´¦å·æŸ¥è¯¢ä¸Ž PATCH æ˜¾ç¤ºå
+    MethodSource [className = 'e2e.RealIdentityE2ETest', methodName = 'signInCreatesCloudAccountAndProfileUpdateWorks', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+       e2e.RealIdentityE2ETest.signInCreatesCloudAccountAndProfileUpdateWorks(RealIdentityE2ETest.java:173)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealBrowserIdentityE2ETest:è´¦å· Bï¼šç¬¬äºŒä¸ªç‹¬ç«‹çœŸå®žæµè§ˆå™¨ä¼šè¯ï¼›A/B è´¦å·é”®ä¸åŒä¸”äº’ä¸è¦†ç›–
+    MethodSource [className = 'e2e.RealBrowserIdentityE2ETest', methodName = 'accountBSignsInWithSecondRealBrowser', methodParameterTypes = '']
+    => application.cloud.oidc.OidcAuthorizationException: çœŸå®žæµè§ˆå™¨æŽˆæƒæœªå®Œæˆï¼špage.goto: Timeout 45000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:8180/realms/fitnessanalyzer/protocol/openid-connect/auth?response_type=code&client_id=fitnessanalyzer-desktop&redirect_uri=http%3A%2F%2F127.0.0.1%3A49213%2Fcallback&scope=openid%20profile%20email&state=UKZlKMGWL9bHRDNrXYvu3IOdeGZ0mW-SRFtDFkqSD14&nonce=Zkfz_MPY9RzEIbIxP1AXDj4HSafsk2EaP_aBUQuQKuo&code_challenge_method=S256&prompt=login&max_age=0&code_challenge=vvjWkfUvR38mmDRlb5Mna5URzw_a40-8ukk5MPZN0AA", waiting until "domcontentloaded"[22m
+
+       e2e.support.RealBrowserLauncher.open(RealBrowserLauncher.java:182)
+       application.cloud.oidc.OidcAuthorization.openInBrowser(OidcAuthorization.java:77)
+       application.cloud.oidc.OidcClient.authorize(OidcClient.java:106)
+       application.cloud.session.CloudSessionManager.signIn(CloudSessionManager.java:120)
+       e2e.RealBrowserIdentityE2ETest.lambda$accountBSignsInWithSecondRealBrowser$2(RealBrowserIdentityE2ETest.java:126)
+       e2e.support.E2EContext.retryPortUnavailable(E2EContext.java:96)
+       e2e.RealBrowserIdentityE2ETest.accountBSignsInWithSecondRealBrowser(RealBrowserIdentityE2ETest.java:124)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealDeviceSessionE2ETest
+    ClassSource [className = 'e2e.RealDeviceSessionE2ETest', filePosition = null]
+    => application.cloud.oidc.OidcAuthorizationException: çœŸå®žæµè§ˆå™¨æŽˆæƒæœªå®Œæˆï¼špage.goto: Timeout 45000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:8180/realms/fitnessanalyzer/protocol/openid-connect/auth?response_type=code&client_id=fitnessanalyzer-desktop&redirect_uri=http%3A%2F%2F127.0.0.1%3A49213%2Fcallback&scope=openid%20profile%20email&state=R5sDOTdelLzUxoGoo3jHS4C7gApazj6DS7c2m8-Lcd8&nonce=FZNI4WU_2Our4YjH40ovW-Bgk9cML8O6qGvvMemhtl0&code_challenge_method=S256&prompt=login&max_age=0&code_challenge=G-gHOKWkqVIMYH9TNeeGzTV_1JeoM4yOwb739eWqyb8", waiting until "domcontentloaded"[22m
+
+       e2e.support.RealBrowserLauncher.open(RealBrowserLauncher.java:182)
+       application.cloud.oidc.OidcAuthorization.openInBrowser(OidcAuthorization.java:77)
+       application.cloud.oidc.OidcClient.authorize(OidcClient.java:106)
+       application.cloud.session.CloudSessionManager.signIn(CloudSessionManager.java:120)
+       e2e.RealDeviceSessionE2ETest.lambda$browserLogin$7(RealDeviceSessionE2ETest.java:292)
+       e2e.support.E2EContext.retryPortUnavailable(E2EContext.java:96)
+       e2e.RealDeviceSessionE2ETest.browserLogin(RealDeviceSessionE2ETest.java:288)
+       e2e.RealDeviceSessionE2ETest.requireRealEnvironment(RealDeviceSessionE2ETest.java:82)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealAccountOwnershipE2ETest
+    ClassSource [className = 'e2e.RealAccountOwnershipE2ETest', filePosition = null]
+    => application.cloud.oidc.OidcAuthorizationException: çœŸå®žæµè§ˆå™¨æŽˆæƒæœªå®Œæˆï¼špage.goto: Timeout 45000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:8180/realms/fitnessanalyzer/protocol/openid-connect/auth?response_type=code&client_id=fitnessanalyzer-desktop&redirect_uri=http%3A%2F%2F127.0.0.1%3A49213%2Fcallback&scope=openid%20profile%20email&state=Si0Gr2gUnnryMLbXRS4HQrP3_ZxPLg6CItHdn6GHs-s&nonce=4T09qBBEnBXqBFdN3HMqXAWoDYaUirXRFluoufHwKo0&code_challenge_method=S256&prompt=login&max_age=0&code_challenge=v2hfFlBb5AmWZEmJIOYnkNJeZcwPo6mCp55gYjmAOkw", waiting until "domcontentloaded"[22m
+
+       e2e.support.RealBrowserLauncher.open(RealBrowserLauncher.java:182)
+       application.cloud.oidc.OidcAuthorization.openInBrowser(OidcAuthorization.java:77)
+       application.cloud.oidc.OidcClient.authorize(OidcClient.java:106)
+       application.cloud.session.CloudSessionManager.signIn(CloudSessionManager.java:120)
+       e2e.RealAccountOwnershipE2ETest.lambda$browserLogin$0(RealAccountOwnershipE2ETest.java:209)
+       e2e.support.E2EContext.retryPortUnavailable(E2EContext.java:96)
+       e2e.RealAccountOwnershipE2ETest.browserLogin(RealAccountOwnershipE2ETest.java:205)
+       e2e.RealAccountOwnershipE2ETest.requireRealEnvironment(RealAccountOwnershipE2ETest.java:64)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+  JUnit Jupiter:RealAccountLifecycleE2ETest:exportLogoutAllAndDeletionKeepLocalData()
+    MethodSource [className = 'e2e.RealAccountLifecycleE2ETest', methodName = 'exportLogoutAllAndDeletionKeepLocalData', methodParameterTypes = '']
+    => application.cloud.oidc.OidcAuthorizationException: çœŸå®žæµè§ˆå™¨æŽˆæƒæœªå®Œæˆï¼špage.goto: Timeout 45000ms exceeded.
+Call log:
+[2m  - navigating to "http://127.0.0.1:8180/realms/fitnessanalyzer/protocol/openid-connect/auth?response_type=code&client_id=fitnessanalyzer-desktop&redirect_uri=http%3A%2F%2F127.0.0.1%3A49213%2Fcallback&scope=openid%20profile%20email&state=c5nwrJDBanm8Pc4jlfFCKvzSk2M5AhI9LZrE5wMINNY&nonce=csOr0P5aMqXcqilyjubosn6T8X2k8tdlufZzyOAPPbs&code_challenge_method=S256&prompt=login&max_age=0&code_challenge=sIWe9jMsE3Zlh5CMZXZz-KgHcijdEEGSXXLaurYXc4w", waiting until "domcontentloaded"[22m
+
+       e2e.support.RealBrowserLauncher.open(RealBrowserLauncher.java:182)
+       application.cloud.oidc.OidcAuthorization.openInBrowser(OidcAuthorization.java:77)
+       application.cloud.oidc.OidcClient.authorize(OidcClient.java:106)
+       application.cloud.session.CloudSessionManager.signIn(CloudSessionManager.java:120)
+       e2e.RealAccountLifecycleE2ETest.login(RealAccountLifecycleE2ETest.java:24)
+       e2e.RealAccountLifecycleE2ETest.exportLogoutAllAndDeletionKeepLocalData(RealAccountLifecycleE2ETest.java:34)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+E2E_RESULT testsFound=28 started=19 succeeded=16 failed=3 skipped=0
+E2E_EXIT totalFailures=5 exitCode=1
+--- STDERR TAIL ---
+2026-12-07 09:18:29.814 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-fee95807-96ca-4b0f-88f5-7e690619e239\fitness_analyzer.db
+2026-12-07 09:18:31.162 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-fee95807-96ca-4b0f-88f5-7e690619e239\fitness_analyzer.db
+2026-12-07 09:18:31.851 [INFO] Êý¾Ý¿â»ùÏß½á¹¹ÒÑ´´½¨£ºv7£¨v8+ ½»¸ø MigrationRunner£©
+2026-12-07 09:18:32.135 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv8 v8-domain£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v8-20261207-091831-863.db£©
+2026-12-07 09:18:33.559 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv9 v9-exercise£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v9-20261207-091832-155.db£©
+2026-12-07 09:18:34.019 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv10 v10-progress-photo£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v10-20261207-091833-578.db£©
+2026-12-07 09:18:34.434 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv11 v11-agent-memory£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v11-20261207-091834-043.db£©
+2026-12-07 09:18:34.899 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv12 v12-sync-receipt£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v12-20261207-091834-452.db£©
+2026-12-07 09:18:35.379 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv13 v13-adaptive-loop-and-record-uuid£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v13-20261207-091834-916.db£©
+2026-12-07 09:18:35.821 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv14 v14-dataset-rehydrate£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v14-20261207-091835-397.db£©
+2026-12-07 09:18:36.694 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv15 v15-adaptive-hardening£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v15-20261207-091835-846.db£©
+2026-12-07 09:18:37.271 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv16 v16-adaptive-outcome-scope£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v16-20261207-091836-717.db£©
+2026-12-07 09:18:38.085 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv17 v17-outcome-intervention-split£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v17-20261207-091837-285.db£©
+2026-12-07 09:18:38.643 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv18 v18-outcome-execution-times£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v18-20261207-091838-111.db£©
+2026-12-07 09:18:39.718 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv19 v19-stable-execution-link£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v19-20261207-091838-666.db£©
+2026-12-07 09:18:40.855 [INFO] Êý¾Ý¿âÇ¨ÒÆÍê³É£ºv20 v20-workout-source-date£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v20-20261207-091839-746.db£©
+2026-12-07 09:18:41.128 [INFO] Êý¾Ý¿â½á¹¹Ç¨ÒÆÍê³É£ºv7 -> v20£ºv8 v8-domain£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v8-20261207-091831-863.db£©£¬v9 v9-exercise£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v9-20261207-091832-155.db£©£¬v10 v10-progress-photo£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v10-20261207-091833-578.db£©£¬v11 v11-agent-memory£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v11-20261207-091834-043.db£©£¬v12 v12-sync-receipt£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v12-20261207-091834-452.db£©£¬v13 v13-adaptive-loop-and-record-uuid£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v13-20261207-091834-916.db£©£¬v14 v14-dataset-rehydrate£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v14-20261207-091835-397.db£©£¬v15 v15-adaptive-hardening£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v15-20261207-091835-846.db£©£¬v16 v16-adaptive-outcome-scope£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v16-20261207-091836-717.db£©£¬v17 v17-outcome-intervention-split£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v17-20261207-091837-285.db£©£¬v18 v18-outcome-execution-times£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v18-20261207-091838-111.db£©£¬v19 v19-stable-execution-link£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v19-20261207-091838-666.db£©£¬v20 v20-workout-source-date£¨Ç¨ÒÆÇ°±¸·Ý£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\backup\migrations\pre-v20-20261207-091839-746.db£©
+2026-12-07 09:18:41.130 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-861f5e8e-6ab5-43c4-8783-ae4251dca8d8\fitness_analyzer.db
+2026-12-07 09:18:42.404 [INFO] Êý¾Ý¿â³õÊ¼»¯Íê³É£ºC:\Users\shenm\AppData\Local\Temp\junit5658975075930386291\root\workspaces\ws-fee95807-96ca-4b0f-88f5-7e690619e239\fitness_analyzer.db
+2026-12-07 09:18:42.584 [WARN] ¶¯×÷¿âÈ±ÉÙ¶¯×÷ "Éî¶×-A"£¬ÒÑ´´½¨Õ¼Î»¶¯×÷²¢±£ÁôÑµÁ·¼ÇÂ¼

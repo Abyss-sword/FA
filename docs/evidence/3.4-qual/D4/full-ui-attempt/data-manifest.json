@@ -1,0 +1,42 @@
+﻿[
+    {
+        "FullName":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\rc1\\accept-20261206-124321\\data-rc1\\app.lock",
+        "Length":  0,
+        "Sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+        "FullName":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\rc1\\accept-20261206-124321\\data-rc1\\identity.db",
+        "Length":  102400,
+        "Sha256":  "7f2b25dc52de30685a85c09c0dbba9a051a3aa96c85dd199b316a488a4fe1145"
+    },
+    {
+        "FullName":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\rc1\\accept-20261206-124321\\data-rc1\\rc1-acceptance-marker.txt",
+        "Length":  53,
+        "Sha256":  "813bf4414d224fb80c8b3c8f8d7c1045d4d36a0711495fa9a7a26a2c2cf670ca"
+    },
+    {
+        "FullName":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\rc1\\accept-20261206-124321\\data-rc1\\logs\\app.log",
+        "Length":  192,
+        "Sha256":  "cffd7c3f6ea5eea4185d74f0d03fc2d3703e5f7e115d7f67116dcf23c0aca821"
+    },
+    {
+        "FullName":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\rc1\\accept-20261206-124321\\data-rc1\\tmp\\sqlite-3.51.1.0-07cfb07c-1c05-4754-9097-1d59830c59eb-sqlitejdbc.dll",
+        "Length":  999424,
+        "Sha256":  "8b896dd6d02fe052a50a5584b09d1cf49affe2217448fcc8f35d607aceaec7f7"
+    },
+    {
+        "FullName":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\rc1\\accept-20261206-124321\\data-rc1\\tmp\\sqlite-3.51.1.0-07cfb07c-1c05-4754-9097-1d59830c59eb-sqlitejdbc.dll.lck",
+        "Length":  0,
+        "Sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+        "FullName":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\rc1\\accept-20261206-124321\\data-rc1\\tmp\\sqlite-3.51.1.0-2e34fd9c-4f8e-460c-a7b3-6540ee753c08-sqlitejdbc.dll",
+        "Length":  999424,
+        "Sha256":  "8b896dd6d02fe052a50a5584b09d1cf49affe2217448fcc8f35d607aceaec7f7"
+    },
+    {
+        "FullName":  "D:\\Programs\\FitnessAnalyzer\\.runtime-tmp\\rc1\\accept-20261206-124321\\data-rc1\\tmp\\sqlite-3.51.1.0-2e34fd9c-4f8e-460c-a7b3-6540ee753c08-sqlitejdbc.dll.lck",
+        "Length":  0,
+        "Sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+]

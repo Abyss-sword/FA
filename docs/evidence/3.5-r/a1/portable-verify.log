@@ -1,0 +1,7 @@
+﻿[10:29:28] mode=portable appDir=D:\Programs\FitnessAnalyzer\.runtime-tmp\verify\portable-3.5-beta\portable-extract\FitnessAnalyzer
+[10:29:28] started exe pid=31236
+[10:29:59] welcome automation attempted=True invoked=True windows=FitnessAnalyzer
+[10:30:05] rc4smoke create java=D:\Java\jdk-22\bin\java.exe
+[10:30:09] rc4smoke verify java=D:\Java\jdk-22\bin\java.exe
+[10:30:10] started exe pid=24560
+[10:30:13] ACCEPTANCE PASS mode=portable

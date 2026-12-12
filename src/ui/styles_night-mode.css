@@ -1,0 +1,760 @@
+.night-mode.root {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-background-color: #1a1a1a;
+    -fx-text-fill: #ffffff;
+}.night-mode .label {
+    -fx-text-fill: #ffffff;
+}.night-mode .title-header {
+    -fx-background-color: linear-gradient(to right, #1e3c72 0%, #2a5298 100%);
+}.night-mode .sidebar {
+    -fx-background-color: linear-gradient(to bottom, #0f0f0f 0%, #1a1a1a 100%);
+}.night-mode .sidebar-label {
+    -fx-text-fill: #ffffff;
+}.night-mode .sidebar-button {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #ffffff;
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+}.night-mode .sidebar-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}.night-mode .bottom-panel {
+    -fx-background-color: linear-gradient(to top, #1a1a1a 0%, #0f0f0f 100%);
+}.night-mode .bottom-toggle-button {
+    -fx-background-color: linear-gradient(to bottom, #1a1a1a 0%, #0f0f0f 100%);
+    -fx-text-fill: #ffffff;
+}.night-mode .bottom-toggle-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #2a2a2a 0%, #1a1a1a 100%);
+}.night-mode .bottom-toggle-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #0f0f0f 0%, #050505 100%);
+}.night-mode .table-view {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #404040;
+}.night-mode .table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #1e3c72 0%, #2a5298 100%);
+}.night-mode.dialog-pane .table-view .column-header-background,
+.night-mode .panel .table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #1e3c72 0%, #2a5298 100%);
+}.night-mode .table-view .table-cell {
+    -fx-text-fill: #ffffff;
+}.night-mode .table-row-cell {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #404040;
+}.night-mode .table-row-cell:odd {
+    -fx-background-color: #252525;
+}.night-mode .table-row-cell:selected {
+    -fx-background-color: linear-gradient(to right, #2a5298 0%, #1e3c72 100%);
+    -fx-text-background-color: white;
+}.night-mode .table-row-cell:hover {
+    -fx-background-color: #353535;
+}.night-mode .tab-pane {
+    -fx-background-color: #2a2a2a;
+}.night-mode .tab-pane .tab {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-background-color: #404040;
+    -fx-text-fill: #ffffff ;
+}.night-mode .tab-pane .tab .text {
+    -fx-fill: #ffffff ;
+}.night-mode .tab-pane .tab:selected {
+    -fx-background-color: linear-gradient(to bottom, #2a5298, #1e3c72);
+    -fx-text-fill: #ffffff ;
+}.night-mode .tab-pane .tab:selected .text {
+    -fx-fill: #ffffff ;
+}.night-mode .tab-pane .tab:hover {
+    -fx-background-color: #505050;
+    -fx-text-fill: #ffffff ;
+}.night-mode .tab-pane .tab:hover .text {
+    -fx-fill: #ffffff ;
+}.night-mode .tab-pane .tab-content-area {
+    -fx-background-color: #2a2a2a;
+}.night-mode.dialog-pane {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #404040;
+}.night-mode.dialog-pane .header-panel {
+    -fx-background-color: linear-gradient(to right, #1e3c72 0%, #2a5298 100%);
+}.night-mode.alert .header-panel {
+    -fx-background-color: linear-gradient(to right, #1e3c72 0%, #2a5298 100%);
+}.night-mode.dialog-pane .content {
+    -fx-background-color: #2a2a2a;
+}.night-mode.dialog-pane .button-bar {
+    -fx-background-color: #1a1a1a;
+    -fx-border-color: #404040;
+}.night-mode.dialog-pane .label {
+    -fx-text-fill: #ffffff;
+}.night-mode.dialog-pane .button.default {
+    -fx-background-color: linear-gradient(to right, #2a5298, #1e3c72);
+}.night-mode.dialog-pane .button.default:hover {
+    -fx-background-color: linear-gradient(to right, #3a62a8, #2e4c82);
+}.night-mode .list-view {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #404040;
+}.night-mode .list-cell {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #2a2a2a;
+}.night-mode .list-cell:odd {
+    -fx-background-color: #252525;
+}.night-mode .list-cell:selected {
+    -fx-background-color: linear-gradient(to right, #2a5298, #1e3c72);
+    -fx-text-fill: white;
+}.night-mode .list-cell:hover {
+    -fx-background-color: #353535;
+}.night-mode .text-area {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-background-color: #2a2a2a ;
+    -fx-border-color: #404040;
+    -fx-text-fill: #ffffff ;
+}.night-mode .text-area .content {
+    -fx-background-color: #2a2a2a ;
+}.night-mode .text-area:focused {
+    -fx-background-color: #2a2a2a ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .text-field,
+.night-mode .combo-box {
+    -fx-background-color: #2a2a2a ;
+    -fx-border-color: #404040;
+    -fx-text-fill: #ffffff ;
+}.night-mode .text-field:focused,
+.night-mode .combo-box:focused {
+    -fx-border-color: #2a5298;
+    -fx-background-color: #2a2a2a ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .date-picker {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #404040;
+    -fx-text-fill: #ffffff;
+}.night-mode .date-picker .text-field {
+    -fx-background-color: #2a2a2a ;
+    -fx-border-color: #404040;
+    -fx-text-fill: #ffffff ;
+}.night-mode .date-picker .arrow-button {
+    -fx-background-color: #404040;
+}.night-mode .date-picker .arrow-button:hover {
+    -fx-background-color: #505050;
+}.night-mode .date-picker:focused {
+    -fx-border-color: #2a5298;
+}.night-mode .date-picker:focused .text-field {
+    -fx-border-color: #2a5298;
+    -fx-background-color: #2a2a2a ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .date-picker-popup {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #404040;
+}.night-mode .date-picker-popup .month-year-pane {
+    -fx-background-color: #1a1a1a;
+}.night-mode .date-picker-popup .month-year-pane .label {
+    -fx-text-fill: #ffffff;
+}.night-mode .date-picker-popup .spinner {
+    -fx-background-color: #2a2a2a;
+}.night-mode .date-picker-popup .spinner .button {
+    -fx-background-color: #404040;
+    -fx-text-fill: #ffffff;
+}.night-mode .date-picker-popup .spinner .button:hover {
+    -fx-background-color: #505050;
+}.night-mode .date-picker-popup .calendar-grid {
+    -fx-background-color: #2a2a2a;
+}.night-mode .date-picker-popup .day-cell {
+    -fx-background-color: #2a2a2a;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: transparent;
+}.night-mode .date-picker-popup .day-cell:hover {
+    -fx-background-color: #353535;
+}.night-mode .date-picker-popup .day-cell:selected {
+    -fx-background-color: #2a5298;
+    -fx-text-fill: #ffffff;
+}.night-mode .date-picker-popup .day-cell:today {
+    -fx-border-color: #2a5298;
+    -fx-border-width: 2px;
+}.night-mode .date-picker-popup .day-cell:other-month {
+    -fx-text-fill: #666666;
+}.night-mode .dialog-combo-box {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #404040;
+    -fx-text-fill: #ffffff;
+}.night-mode .dialog-combo-box:focused {
+    -fx-border-color: #2a5298;
+}.night-mode .dialog-text-field {
+    -fx-background-color: #2a2a2a ;
+    -fx-border-color: #404040;
+    -fx-text-fill: #ffffff ;
+}.night-mode .dialog-text-field:focused {
+    -fx-border-color: #2a5298;
+    -fx-background-color: #2a2a2a ;
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .date-picker {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #404040;
+    -fx-text-fill: #ffffff;
+}.night-mode.dialog-pane .date-picker .text-field {
+    -fx-background-color: #2a2a2a ;
+    -fx-border-color: #404040;
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .date-picker .arrow-button {
+    -fx-background-color: #404040;
+}.night-mode.dialog-pane .date-picker .arrow-button:hover {
+    -fx-background-color: #505050;
+}.night-mode.dialog-pane .date-picker:focused {
+    -fx-border-color: #2a5298;
+}.night-mode.dialog-pane .date-picker:focused .text-field {
+    -fx-border-color: #2a5298;
+    -fx-background-color: #2a2a2a ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .label-title {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #ffffff ;
+}.night-mode .label-subtitle {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #f0f0f0 ;
+}.night-mode.dialog-pane .label {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .label-title {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .label-subtitle {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #e0e0e0 ;
+}.night-mode.dialog-pane .label[style*="#7f8c8d"],
+.night-mode.dialog-pane .label[style*="text-fill"] {
+    -fx-text-fill: #b0b0b0 ;
+}.night-mode .radio-button {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #ffffff ;
+}.night-mode .radio-button .text {
+    -fx-fill: #ffffff ;
+}.night-mode.dialog-pane .radio-button {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .radio-button .text {
+    -fx-fill: #ffffff ;
+}.night-mode .button {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .button {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #ffffff ;
+}.night-mode .button-dark {
+    -fx-background-color: #404040 ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .button-dark:hover {
+    -fx-background-color: #505050 ;
+}.night-mode .button-dark:pressed {
+    -fx-background-color: #353535 ;
+}.night-mode.dialog-pane .tab-pane .tab {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .tab-pane .tab .text {
+    -fx-fill: #ffffff ;
+}.night-mode.dialog-pane .tab-pane .tab:selected {
+    -fx-font-family: 'Noto Sans SC Medium';
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .tab-pane .tab:selected .text {
+    -fx-fill: #ffffff ;
+}.night-mode .panel {
+    -fx-background-color: #2a2a2a ;
+    -fx-border-color: #404040;
+}.night-mode.dialog-pane .panel {
+    -fx-background-color: #2a2a2a ;
+    -fx-border-color: #404040;
+}.night-mode .panel .label {
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .panel .label {
+    -fx-text-fill: #ffffff ;
+}.night-mode .panel .text-field {
+    -fx-background-color: #2a2a2a ;
+    -fx-border-color: #404040;
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .panel .text-field {
+    -fx-background-color: #2a2a2a ;
+    -fx-border-color: #404040;
+    -fx-text-fill: #ffffff ;
+}.night-mode .panel .text-field:focused {
+    -fx-border-color: #2a5298;
+    -fx-background-color: #2a2a2a ;
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane .panel .text-field:focused {
+    -fx-border-color: #2a5298;
+    -fx-background-color: #2a2a2a ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .scroll-bar {
+    -fx-background-color: #1a1a1a;
+}.night-mode .scroll-bar .thumb {
+    -fx-background-color: #505050;
+}.night-mode .scroll-bar .thumb:hover {
+    -fx-background-color: #606060;
+}.night-mode .scroll-bar .track {
+    -fx-background-color: #1a1a1a;
+}.night-mode.dialog-pane .scroll-pane {
+    -fx-background-color: #2a2a2a ;
+}.night-mode.dialog-pane .scroll-pane .viewport {
+    -fx-background-color: #2a2a2a ;
+}.night-mode.dialog-pane .scroll-pane .content {
+    -fx-background-color: #2a2a2a ;
+}.night-mode.dialog-pane VBox {
+    -fx-background-color: transparent;
+}.night-mode.dialog-pane .scroll-pane VBox {
+    -fx-background-color: #2a2a2a ;
+}.night-mode.dialog-pane .scroll-pane .viewport VBox,
+.night-mode.dialog-pane .scroll-pane .content VBox {
+    -fx-background-color: #2a2a2a ;
+}.night-mode.dialog-pane VBox .label,
+.night-mode.dialog-pane HBox .label {
+    -fx-text-fill: #ffffff ;
+}.night-mode.dialog-pane * {
+    -fx-text-fill: #ffffff;
+}.night-mode.dialog-pane Label[style*="#7f8c8d"] {
+    -fx-text-fill: #b0b0b0 ;
+}.night-mode .table-view .text-field {
+    -fx-background-color: #2a2a2a ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .table-view .text-field:focused {
+    -fx-background-color: #2a2a2a ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .combo-box .list-view {
+    -fx-background-color: #2a2a2a;
+}.night-mode .combo-box .list-cell {
+    -fx-background-color: #2a2a2a;
+    -fx-text-fill: #ffffff;
+}.night-mode .combo-box .list-cell:hover {
+    -fx-background-color: #353535;
+}.night-mode .combo-box .list-cell:selected {
+    -fx-background-color: #2a5298;
+    -fx-text-fill: #ffffff;
+}.night-mode .chart {
+    -fx-background-color: #2a2a2a;
+}.night-mode .chart-title {
+    -fx-text-fill: #ffffff ;
+    -fx-font-size: 14px;
+}.night-mode .chart-vertical-grid-lines {
+    -fx-stroke: #404040;
+}.night-mode .chart-horizontal-grid-lines {
+    -fx-stroke: #404040;
+}.night-mode .axis {
+    -fx-tick-label-fill: #ffffff ;
+    -fx-tick-mark-visible: true;
+}.night-mode .axis-label {
+    -fx-text-fill: #ffffff ;
+}.night-mode .chart-legend {
+    -fx-background-color: transparent;
+}.night-mode .chart-legend-item {
+    -fx-text-fill: #ffffff ;
+}.night-mode .chart-legend-item-text {
+    -fx-fill: #ffffff ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .chart .label {
+    -fx-text-fill: #ffffff ;
+}.night-mode .chart .text {
+    -fx-fill: #ffffff ;
+}.night-mode .area-chart .chart-legend-item {
+    -fx-text-fill: #ffffff ;
+}.night-mode .area-chart .chart-legend-item-text {
+    -fx-fill: #ffffff ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .pie-chart .chart-legend-item {
+    -fx-text-fill: #ffffff ;
+}.night-mode .pie-chart .chart-legend-item-text {
+    -fx-fill: #ffffff ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .bar-chart .chart-legend-item {
+    -fx-text-fill: #ffffff ;
+}.night-mode .bar-chart .chart-legend-item-text {
+    -fx-fill: #ffffff ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .line-chart .chart-legend-item {
+    -fx-text-fill: #ffffff ;
+}.night-mode .line-chart .chart-legend-item-text {
+    -fx-fill: #ffffff ;
+    -fx-text-fill: #ffffff ;
+}.night-mode .chart .axis {
+    -fx-tick-label-fill: #ffffff;
+}.night-mode .chart .axis-label {
+    -fx-text-fill: #ffffff;
+}.night-mode .chart .chart-horizontal-grid-lines {
+    -fx-stroke: #404040;
+}.night-mode .chart .chart-vertical-grid-lines {
+    -fx-stroke: #404040;
+}.night-mode .fatigue-heatmap-container {
+    -fx-background-color: #2a2a2a;
+}.night-mode .fatigue-heatmap-grid {
+    -fx-background-color: #2a2a2a;
+}.night-mode .fatigue-heatmap-cell {
+    
+    -fx-text-fill: transparent ;
+    -fx-border-color: transparent;
+}.night-mode .fatigue-heatmap-legend {
+    -fx-background-color: transparent;
+}.night-mode .fatigue-heatmap-legend-color {
+    -fx-text-fill: transparent ;
+    -fx-border-color: transparent;
+}.night-mode .fatigue-heatmap-legend-label {
+    -fx-text-fill: #ffffff ;
+    -fx-font-size: 12px;
+}.night-mode .label-dialog-title,
+.night-mode .label-info,
+.night-mode .label-12,
+.night-mode .label-14,
+.night-mode .label-16-bold,
+.night-mode .label-bold-13,
+.night-mode .label-tip,
+.night-mode .text-area-mono,
+.night-mode .text-area-guide,
+.night-mode .text-area-intro {
+    -fx-text-fill: #d0d7de;
+}.night-mode .label-count {
+ -fx-text-fill: #5dade2; 
+}.night-mode .label-danger {
+ -fx-text-fill: #ff6b6b; 
+}.night-mode .text-field-readonly {
+ -fx-background-color: #2f3338; 
+}.night-mode .chart-export-toolbar {
+ -fx-background-color: rgba(255, 255, 255, 0.04); 
+}
+
+/* 夜间：Tab 头部区域（原先为灰白色，和深色界面割裂） */
+.night-mode .tab-pane .tab-header-background {
+    -fx-background-color: #2a2a2a;
+}
+.night-mode .tab-pane .tab-header-area {
+    -fx-background-color: #2a2a2a;
+}
+.night-mode .tab-pane .tab-header-area .headers-region {
+    -fx-background-color: #2a2a2a;
+}
+
+/* 夜间：对话框按钮（原先浅色底+浅色字看不清） */
+.night-mode.dialog-pane .button {
+    -fx-background-color: #3a3f44;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #50555a;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+.night-mode.dialog-pane .button:hover {
+    -fx-background-color: #4a5056;
+}
+.night-mode.dialog-pane .button:pressed {
+    -fx-background-color: #2f3438;
+}
+.night-mode.dialog-pane .button.default {
+    -fx-background-color: linear-gradient(to bottom, #2a5298, #1e3c72);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #2a5298;
+}
+.night-mode.dialog-pane .button.default:hover {
+    -fx-background-color: linear-gradient(to bottom, #3a62a8, #2e4c82);
+}
+
+/* 夜间：无边框对话框需自己画一点圆角/阴影观感 */
+.night-mode.dialog-pane {
+    -fx-background-radius: 8px;
+}
+
+/* 夜间：自定义二级窗口 */
+.night-mode.custom-window-root {
+    -fx-background-color: #1a1a1a;
+}
+.night-mode .custom-window-titlebar {
+    -fx-background-color: linear-gradient(to right, #1e3c72 0%, #2a5298 100%);
+}
+.night-mode .custom-window-title {
+    -fx-text-fill: #ffffff;
+}
+
+/* 夜间：标题栏关闭按钮保持透明 */
+.night-mode.dialog-pane .dialog-window-close,
+.night-mode .custom-window-close {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #ffffff;
+}
+.night-mode.dialog-pane .dialog-window-close:hover,
+.night-mode .custom-window-close:hover {
+    -fx-background-color: rgba(255,255,255,0.18);
+}
+
+/* 夜间：分析图表 / TitledPane / 滚动区域（原为白底，与深色界面割裂） */
+.night-mode .titled-pane {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .titled-pane > .title {
+    -fx-background-color: #2f3338;
+    -fx-border-color: #404040;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.night-mode .titled-pane > .title > .text {
+    -fx-fill: #ffffff;
+}
+
+.night-mode .titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: #ffffff;
+}
+
+.night-mode .titled-pane > .content {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #404040;
+    -fx-background-radius: 0 0 6 6;
+}
+
+.night-mode .chart-plot-background {
+    -fx-background-color: #2a2a2a;
+}
+
+.night-mode .chart-content {
+    -fx-background-color: #2a2a2a;
+}
+
+.night-mode .chart-alternative-row-fill {
+    -fx-fill: #262626;
+    -fx-stroke: transparent;
+}
+
+.night-mode .chart-alternative-column-fill {
+    -fx-fill: transparent;
+    -fx-stroke: transparent;
+}
+
+.night-mode .pie-chart .chart-pie-label {
+    -fx-fill: #ffffff;
+}
+
+.night-mode .scroll-pane {
+    -fx-background-color: #1a1a1a;
+}
+
+.night-mode .scroll-pane > .viewport {
+    -fx-background-color: #1a1a1a;
+}
+
+.night-mode .analysis-toolbar {
+    -fx-background-color: transparent;
+}
+
+.night-mode .analysis-toolbar-button {
+    -fx-background-color: #3a3f45;
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .analysis-toolbar-button:hover {
+    -fx-background-color: #4a5058;
+}
+
+/* 夜间：顶部菜单栏与下拉菜单 */
+.night-mode .app-menu-bar {
+    -fx-background-color: #202020;
+    -fx-border-color: #333333;
+}
+
+.night-mode .app-menu-bar .menu > .label {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .context-menu {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #404040;
+}
+
+.night-mode .menu-item .label {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .menu-item:focused {
+    -fx-background-color: #2a5298;
+}
+
+.night-mode .menu-item:focused .label {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .separator .line {
+    -fx-border-color: #404040;
+}
+
+/* 夜间：无边框顶部栏 / 训练分析卡片 / AI 对话 */
+.night-mode .app-top-bar {
+    -fx-background-color: #181818;
+    -fx-border-color: #303030;
+}
+
+.night-mode .report-card {
+    -fx-background-color: #252a2f;
+    -fx-border-color: #3a3f45;
+}
+
+.night-mode .chat-bubble-ai {
+    -fx-background-color: #2f3338;
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .chat-bubble-user {
+    -fx-background-color: #3a62a8;
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .chat-scroll {
+    -fx-background-color: transparent;
+}
+
+.night-mode .check-box {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .check-box .text {
+    -fx-fill: #ffffff;
+}
+
+.night-mode .check-box .box {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #6a6a6a;
+}
+
+.night-mode .check-box:selected .mark {
+    -fx-background-color: #ffffff;
+}
+
+.night-mode .radio-button {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .radio-button .text {
+    -fx-fill: #ffffff;
+}
+
+.night-mode .radio-button .radio {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #6a6a6a;
+}
+
+.night-mode .radio-button:selected .dot {
+    -fx-background-color: #4f7cf7;
+}
+
+.night-mode .chat-plus-button {
+    -fx-background-color: #3a3f45;
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .chat-plus-button .label {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .chat-plus-button .arrow {
+    -fx-background-color: #ffffff;
+}
+
+.night-mode .sidebar-brand {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .report-config-pane > .title {
+    -fx-background-color: #2f3338;
+}
+
+/* 夜间：AI 分析（DeepSeek 风格） */
+.night-mode .ai-history-pane {
+    -fx-background-color: #1f1f1f;
+}
+
+.night-mode .ai-new-chat {
+    -fx-background-color: #2f3136;
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .ai-new-chat:hover {
+    -fx-background-color: #3a3d42;
+}
+
+.night-mode .ai-history-title,
+.night-mode .ai-history-group,
+.night-mode .ai-history-empty,
+.night-mode .ai-history-item,
+.night-mode .ai-welcome-title,
+.night-mode .ai-welcome-sub,
+.night-mode .ai-plus-button .label {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .ai-history-item:hover {
+    -fx-background-color: #2f3136;
+}
+
+.night-mode .ai-history-item-active {
+    -fx-background-color: #2a3a5f;
+}
+
+.night-mode .ai-input-card {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #3a3a3a;
+    -fx-border-radius: 22px;
+}
+
+.night-mode .ai-input-area {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .ai-input-area .content {
+    -fx-background-color: transparent;
+}
+
+.night-mode .ai-plus-button {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .analysis-sub-tabs .tab {
+    -fx-background-color: #2f3136;
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .analysis-sub-tabs .tab:selected {
+    -fx-background-color: #3a62a8;
+}
+
+.night-mode .analysis-sub-tabs .tab .tab-label {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .ai-plus-button > .arrow-button > .arrow {
+    -fx-background-color: transparent;
+    -fx-shape: " ";
+}
+
+.night-mode .ai-sidebar-toggle {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .ai-sidebar-toggle:hover {
+    -fx-background-color: #2f3136;
+}
+
+.night-mode .chat-md-text,
+.night-mode .chat-md-bold {
+    -fx-fill: #ffffff;
+}
+
+.night-mode .chat-md-heading {
+    -fx-fill: #f2f2f2;
+}
+
+.night-mode .chat-md-code {
+    -fx-fill: #9ecbff;
+}
+
+.night-mode .chat-md-muted {
+    -fx-fill: #b0b8c0;
+}
+
+.night-mode .ai-attachment-label {
+    -fx-text-fill: #cfd6de;
+}
+
+.night-mode .ai-attachment-remove {
+    -fx-text-fill: #ffffff;
+}
+
+.night-mode .today-card {
+    -fx-background-color: #25282c;
+    -fx-border-color: #353a40;
+}
+
+.night-mode .ai-undo-button {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #2f3136;
+}

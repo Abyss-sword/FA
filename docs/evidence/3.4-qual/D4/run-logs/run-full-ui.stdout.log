@@ -1,0 +1,9 @@
+[verify] temporary user: FA_RC1_124323
+[verify] worker profile: C:\Users\FA_RC1_124323
+[verify] installing from MSI (3.4.1) as temp user
+[verify] first launch of installed 3.4.1 (isolated data dir, UI automation)
+[verify] installing to MSI (3.4.2, upgrade) as temp user
+[verify] data snapshot after upgrade, before to-version launch
+[verify] launching upgraded to-version (existing workspace, same data dir)
+REPORT=D:\Programs\FitnessAnalyzer\.runtime-tmp\rc1\accept-20261206-124321\acceptance-report.json
+PASS=False

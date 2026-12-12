@@ -1,0 +1,5 @@
+{"ts":"2026-12-07T01:02:13.709Z","service":"website-bff","event":"server_started","bind":"127.0.0.1","port":18191,"origin":"http://127.0.0.1:18191","issuer":"http://127.0.0.1:8180/realms/fitnessanalyzer","client_id":"fitnessanalyzer-web","client_secret_configured":true,"cookie_secure":false,"cloud_api":"http://127.0.0.1:8081"}
+{"ts":"2026-12-07T01:02:13.890Z","service":"website-bff","event":"http_request","method":"GET","path":"/health","status":200,"duration_ms":5}
+{"ts":"2026-12-07T01:02:14.034Z","service":"website-bff","event":"http_request","method":"GET","path":"/api/releases","status":200,"duration_ms":15}
+{"ts":"2026-12-07T01:02:14.171Z","service":"website-bff","event":"http_request","method":"GET","path":"/download/latest","status":404,"duration_ms":1}
+{"ts":"2026-12-07T01:02:14.363Z","service":"website-bff","event":"http_request","method":"GET","path":"/download","status":200,"duration_ms":2}

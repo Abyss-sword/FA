@@ -1,0 +1,9 @@
+﻿=== Full cloud-server suite (integrations disabled) ===
+time=2026-12-07T06:38:33+08:00
+command=mvn -f cloud-server/pom.xml test
+env: FA_CLOUD_IT unset; local PostgreSQL 16.8 available (BackupFlowDatabaseTest runs)
+
+[WARNING] Tests run: 119, Failures: 0, Errors: 0, Skipped: 12
+[INFO] BUILD SUCCESS
+
+Note: PowerShell pipeline exit code can be 1 because mvn writes warnings to stderr; the Maven result line is BUILD SUCCESS.

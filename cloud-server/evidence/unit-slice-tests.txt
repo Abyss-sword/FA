@@ -1,0 +1,25 @@
+=== cloud-server unit + MVC slice tests (no external services) ===
+time=2026-12-05T15:45:17+08:00
+command=mvn -f cloud-server/pom.xml -B -s D:\Java\_m2settings.xml test
+java=22.0.2 maven=3.9.12 spring-boot=3.4.5
+
+Result: BUILD SUCCESS
+Tests run: 38, Failures: 0, Errors: 0, Skipped: 4
+
+Passing classes:
+  - JwtValidationTest (9): valid token, missing/wrong audience, wrong issuer, expired exp,
+    future nbf, wrong signature, missing subject, blank issuer config
+  - SecuritySliceTest (14): real SecurityFilterChain + real JWT validator (local RSA key);
+    401 for missing/malformed/expired/missing-aud/wrong-issuer token; 403 for non-member and
+    non-owner; request-body accountId/ownerAccountId/role/workspaceId ignored on workspace
+    registration and account PATCH; validation 400; anonymous /health; malformed workspace id 400
+  - WorkspaceAuthorizationTest (10): unit-level authorization/registration decisions:
+    404 missing/unbound workspace, 403 non-member + audit, member cannot act as owner,
+    owner unbind revokes membership/devices, 409 clientWorkspaceId owned by another account,
+    idempotent same-owner registration, create path with owner membership + default entitlements,
+    UNBOUND re-register rebinds same id, invalid client id rejected before DB work
+  - AuditServiceSanitizationTest (1): password/token/email/subject redacted, unknown key dropped,
+    value truncated to 160 chars
+
+Skipped: CloudApiIntegrationTest (4) — requires FA_CLOUD_IT=1 and local Keycloak/PostgreSQL.
+Full log: cloud-server/build-test.log (local build artifact)

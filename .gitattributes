@@ -1,0 +1,12 @@
+# 统一换行符，避免 Windows/Linux 提交差异
+* text=auto
+*.java text eol=lf
+*.properties text eol=lf
+*.md text eol=lf
+*.xml text eol=lf
+*.css text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.db binary
+*.dat binary
+deploy/production/*.sh text eol=lf

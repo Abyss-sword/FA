@@ -1,0 +1,38 @@
+﻿=== 3.5-A Flyway V5 / PostgreSQL evidence ===
+time=2026-12-07T06:40:00+08:00
+command=java JDBC query against jdbc:postgresql://127.0.0.1:55432/fitnessanalyzer (user fa)
+source=live PostgreSQL 16.8 (flyway_schema_history + information_schema + pg_indexes)
+
+server=PostgreSQL 16.8
+== flyway history ==
+1 | v1 | init | SQL | success=true | 2026-12-05 15:53:49.970383 | 114ms
+2 | v2 | device sessions | SQL | success=true | 2026-12-06 04:31:01.903855 | 101ms
+3 | v3 | session security | SQL | success=true | 2026-12-06 12:13:45.145332 | 125ms
+4 | v4 | account lifecycle | SQL | success=true | 2026-12-06 12:13:45.311305 | 30ms
+5 | v5 | cloud backup | SQL | success=true | 2026-12-07 06:11:26.778533 | 328ms
+== V5 tables (columns / constraints) ==
+fa_backup_manifest | columns=21 | constraints=23
+fa_backup_upload | columns=13 | constraints=23
+fa_backup_object | columns=7 | constraints=14
+fa_workspace_key_envelope | columns=15 | constraints=25
+fa_storage_quota | columns=5 | constraints=10
+fa_backup_retention_policy | columns=5 | constraints=10
+fa_backup_deletion_task | columns=11 | constraints=13
+== V5 indexes ==
+fa_backup_deletion_task | fa_backup_deletion_task_pkey
+fa_backup_deletion_task | idx_fa_backup_deletion_pending
+fa_backup_manifest | fa_backup_manifest_pkey
+fa_backup_manifest | idx_fa_backup_manifest_list
+fa_backup_manifest | ux_fa_backup_manifest_client
+fa_backup_object | fa_backup_object_pkey
+fa_backup_object | ux_fa_backup_object_chunk
+fa_backup_object | ux_fa_backup_object_key
+fa_backup_retention_policy | fa_backup_retention_policy_pkey
+fa_backup_upload | fa_backup_upload_pkey
+fa_backup_upload | idx_fa_backup_upload_state
+fa_backup_upload | ux_fa_backup_upload_backup
+fa_storage_quota | fa_storage_quota_pkey
+fa_workspace_key_envelope | fa_workspace_key_envelope_pkey
+fa_workspace_key_envelope | idx_fa_key_envelope_version
+
+Note: V5 was applied by the Spring/Flyway context test on 2026-12-07 06:11:26; subsequent runs report 'Schema public is up to date. No migration necessary.'
